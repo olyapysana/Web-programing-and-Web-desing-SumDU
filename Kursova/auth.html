@@ -1,1 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вхід та реєстрація — Магазин «Портативна електроніка»</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
+      <div class="header-overlay">
+        <h1>Магазин «Портативна електроніка»</h1>
+        <p class="header-subtitle">Авторизація та реєстрація користувачів</p>
+      </div>
+    </header>
 
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="auth.html" class="active">Вхід / Реєстрація</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content auth-container">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="tab-btn active">Вхід</button>
+          <button type="button" id="tabRegister" class="tab-btn">Реєстрація</button>
+        </div>
+
+        <div id="authStatusMessage" class="status-message" aria-live="polite"></div>
+
+        <!-- Форма входу -->
+        <form id="loginForm" class="auth-form active" novalidate>
+          <h2>Вхід до облікового запису</h2>
+          <p class="demo-hint">
+            Тестові акаунти: адмін — <strong>admin@electronics.ua</strong> / <strong>Admin123</strong>,
+            користувач — <strong>olga@electronics.ua</strong> / <strong>User123</strong>
+          </p>
+
+          <div class="form-group">
+            <label for="loginEmail">Електронна пошта:</label>
+            <input type="email" id="loginEmail" name="loginEmail" placeholder="Введіть email">
+            <small class="error-text" id="loginEmailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Пароль:</label>
+            <input type="password" id="loginPassword" name="loginPassword" placeholder="Введіть пароль">
+            <small class="error-text" id="loginPasswordError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Увійти</button>
+        </form>
+
+        <!-- Форма реєстрації -->
+        <form id="registerForm" class="auth-form" novalidate>
+          <h2>Реєстрація покупця</h2>
+
+          <div class="form-group">
+            <label for="registerLogin">Логін:</label>
+            <input type="text" id="registerLogin" name="registerLogin" placeholder="Мінімум 4 символи">
+            <small class="error-text" id="registerLoginError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Електронна пошта:</label>
+            <input type="email" id="registerEmail" name="registerEmail" placeholder="name@example.com">
+            <small class="error-text" id="registerEmailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Пароль:</label>
+            <input type="password" id="registerPassword" name="registerPassword" placeholder="Мінімум 6 символів, літера і цифра">
+            <small class="error-text" id="registerPasswordError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="registerConfirmPassword">Підтвердження пароля:</label>
+            <input type="password" id="registerConfirmPassword" name="registerConfirmPassword" placeholder="Повторіть пароль">
+            <small class="error-text" id="registerConfirmPasswordError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Зареєструватися</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      Писана Ольга &copy; 2026
+    </footer>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

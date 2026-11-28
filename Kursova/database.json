@@ -1,0 +1,146 @@
+{
+  "categories": [
+    { "id": "smartphones", "name": "Смартфони та планшети" },
+    { "id": "audio", "name": "Аудіо та відео" },
+    { "id": "power", "name": "Живлення та мережа" },
+    { "id": "gaming", "name": "Ігри та гаджети" }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Смартфон Galaxy A55 5G",
+      "categoryId": "smartphones",
+      "manufacturer": "Samsung",
+      "price": 15499,
+      "stock": 7,
+      "image": "images/smartphone.jpg",
+      "description": "Портативний смартфон з яскравим AMOLED-екраном, швидкою зарядкою та захистом від води."
+    },
+    {
+      "id": 2,
+      "name": "Ноутбук VivoBook Go 15",
+      "categoryId": "smartphones",
+      "manufacturer": "ASUS",
+      "price": 21900,
+      "stock": 4,
+      "image": "images/laptop.jpg",
+      "description": "Легкий портативний ноутбук для навчання, офісної роботи та поїздок."
+    },
+    {
+      "id": 3,
+      "name": "Планшет iPad 10.9",
+      "categoryId": "smartphones",
+      "manufacturer": "Apple",
+      "price": 18500,
+      "stock": 5,
+      "image": "images/tablet.jpg",
+      "description": "Мобільний планшет із великим дисплеєм, підтримкою стилуса та тривалою автономністю."
+    },
+    {
+      "id": 4,
+      "name": "Бездротові навушники SoundPro ANC",
+      "categoryId": "audio",
+      "manufacturer": "Sony",
+      "price": 4200,
+      "stock": 9,
+      "image": "images/headphones.jpg",
+      "description": "Компактні бездротові навушники з активним шумозаглушенням та зарядним кейсом."
+    },
+    {
+      "id": 5,
+      "name": "Портативна колонка Pulse Mini",
+      "categoryId": "audio",
+      "manufacturer": "JBL",
+      "price": 3650,
+      "stock": 6,
+      "image": "images/speaker.jpg",
+      "description": "Портативна акустика з чистим звучанням та зручним форматом для прогулянок."
+    },
+    {
+      "id": 6,
+      "name": "Екшн-камера ActionCam 4K",
+      "categoryId": "audio",
+      "manufacturer": "DJI",
+      "price": 11200,
+      "stock": 3,
+      "image": "images/actioncam.jpg",
+      "description": "Компактна камера для зйомки в русі, подорожей та активного відпочинку."
+    },
+    {
+      "id": 7,
+      "name": "PowerBank 20000mAh FastCharge",
+      "categoryId": "power",
+      "manufacturer": "Anker",
+      "price": 1890,
+      "stock": 12,
+      "image": "images/powerbank.jpg",
+      "description": "Ємний портативний акумулятор з підтримкою швидкої зарядки та індикатором заряду."
+    },
+    {
+      "id": 8,
+      "name": "Сонячна панель SolarGo 30W",
+      "categoryId": "power",
+      "manufacturer": "EcoFlow",
+      "price": 4950,
+      "stock": 4,
+      "image": "images/solar.jpg",
+      "description": "Складана портативна сонячна панель для підзарядки гаджетів поза домом."
+    },
+    {
+      "id": 9,
+      "name": "Мобільний роутер 4G/5G PocketWiFi",
+      "categoryId": "power",
+      "manufacturer": "TP-Link",
+      "price": 2750,
+      "stock": 8,
+      "image": "images/router.jpg",
+      "description": "Кишеньковий Wi-Fi роутер для стабільного інтернету в дорозі чи відрядженні."
+    },
+    {
+      "id": 10,
+      "name": "Смарт-годинник Watch Fit 3",
+      "categoryId": "gaming",
+      "manufacturer": "Xiaomi",
+      "price": 3100,
+      "stock": 10,
+      "image": "images/smartwatch.jpg",
+      "description": "Розумний годинник з моніторингом пульсу, сну та спортивних тренувань."
+    },
+    {
+      "id": 11,
+      "name": "Портативна консоль GamePocket",
+      "categoryId": "gaming",
+      "manufacturer": "Nintendo",
+      "price": 9800,
+      "stock": 5,
+      "image": "images/console.jpg",
+      "description": "Портативна ігрова консоль для розваг у дорозі та вдома."
+    },
+    {
+      "id": 12,
+      "name": "Міні-проєктор BeamGo HD",
+      "categoryId": "gaming",
+      "manufacturer": "Xiaomi",
+      "price": 6400,
+      "stock": 3,
+      "image": "images/projector.jpg",
+      "description": "Компактний портативний проєктор для перегляду фільмів і презентацій."
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "login": "admin",
+      "email": "admin@electronics.ua",
+      "password": "Admin123",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "login": "olga_user",
+      "email": "olga@electronics.ua",
+      "password": "User123",
+      "role": "user"
+    }
+  ]
+}

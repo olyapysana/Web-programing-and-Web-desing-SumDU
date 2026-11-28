@@ -13,6 +13,7 @@
       "manufacturer": "Samsung",
       "price": 15499,
       "stock": 7,
+      "isNew": false,
       "image": "images/smartphone.jpg",
       "description": "Портативний смартфон з яскравим AMOLED-екраном, швидкою зарядкою та захистом від води."
     },
@@ -23,6 +24,7 @@
       "manufacturer": "ASUS",
       "price": 21900,
       "stock": 4,
+      "isNew": false,
       "image": "images/laptop.jpg",
       "description": "Легкий портативний ноутбук для навчання, офісної роботи та поїздок."
     },
@@ -33,6 +35,7 @@
       "manufacturer": "Apple",
       "price": 18500,
       "stock": 5,
+      "isNew": false,
       "image": "images/tablet.jpg",
       "description": "Мобільний планшет із великим дисплеєм, підтримкою стилуса та тривалою автономністю."
     },
@@ -43,6 +46,7 @@
       "manufacturer": "Sony",
       "price": 4200,
       "stock": 9,
+      "isNew": false,
       "image": "images/headphones.jpg",
       "description": "Компактні бездротові навушники з активним шумозаглушенням та зарядним кейсом."
     },
@@ -53,6 +57,7 @@
       "manufacturer": "JBL",
       "price": 3650,
       "stock": 6,
+      "isNew": false,
       "image": "images/speaker.jpg",
       "description": "Портативна акустика з чистим звучанням та зручним форматом для прогулянок."
     },
@@ -63,6 +68,7 @@
       "manufacturer": "DJI",
       "price": 11200,
       "stock": 3,
+      "isNew": false,
       "image": "images/actioncam.jpg",
       "description": "Компактна камера для зйомки в русі, подорожей та активного відпочинку."
     },
@@ -73,6 +79,7 @@
       "manufacturer": "Anker",
       "price": 1890,
       "stock": 12,
+      "isNew": false,
       "image": "images/powerbank.jpg",
       "description": "Ємний портативний акумулятор з підтримкою швидкої зарядки та індикатором заряду."
     },
@@ -83,6 +90,7 @@
       "manufacturer": "EcoFlow",
       "price": 4950,
       "stock": 4,
+      "isNew": false,
       "image": "images/solar.jpg",
       "description": "Складана портативна сонячна панель для підзарядки гаджетів поза домом."
     },
@@ -93,6 +101,7 @@
       "manufacturer": "TP-Link",
       "price": 2750,
       "stock": 8,
+      "isNew": false,
       "image": "images/router.jpg",
       "description": "Кишеньковий Wi-Fi роутер для стабільного інтернету в дорозі чи відрядженні."
     },
@@ -103,6 +112,7 @@
       "manufacturer": "Xiaomi",
       "price": 3100,
       "stock": 10,
+      "isNew": false,
       "image": "images/smartwatch.jpg",
       "description": "Розумний годинник з моніторингом пульсу, сну та спортивних тренувань."
     },
@@ -113,6 +123,7 @@
       "manufacturer": "Nintendo",
       "price": 9800,
       "stock": 5,
+      "isNew": false,
       "image": "images/console.jpg",
       "description": "Портативна ігрова консоль для розваг у дорозі та вдома."
     },
@@ -123,8 +134,75 @@
       "manufacturer": "Xiaomi",
       "price": 6400,
       "stock": 3,
+      "isNew": false,
       "image": "images/projector.jpg",
       "description": "Компактний портативний проєктор для перегляду фільмів і презентацій."
+    },
+    {
+      "id": 13,
+      "name": "Портативний телевізор SmartTV Mini 14\"",
+      "categoryId": "audio",
+      "manufacturer": "Samsung",
+      "price": 8900,
+      "stock": 6,
+      "isNew": true,
+      "image": "images/TV1.jpg",
+      "description": "Компактний портативний телевізор з чітким екраном, вбудованими динаміками та зручним підключенням."
+    },
+    {
+      "id": 14,
+      "name": "Портативний телевізор TravelScreen 17\"",
+      "categoryId": "audio",
+      "manufacturer": "LG",
+      "price": 10600,
+      "stock": 4,
+      "isNew": true,
+      "image": "images/TV2.jpg",
+      "description": "Мобільний телевізор для кухні, дачі чи поїздок із підтримкою цифрового ТБ та медіаплеєра."
+    },
+    {
+      "id": 15,
+      "name": "Міні-ПК CompactBox Pro",
+      "categoryId": "smartphones",
+      "manufacturer": "ASUS",
+      "price": 16800,
+      "stock": 5,
+      "isNew": true,
+      "image": "images/comp.jpg",
+      "description": "Надкомпактний комп'ютер для роботи, навчання та мультимедіа з низьким енергоспоживанням."
+    },
+    {
+      "id": 16,
+      "name": "Смартфон EdgePhone X1",
+      "categoryId": "smartphones",
+      "manufacturer": "Xiaomi",
+      "price": 14200,
+      "stock": 8,
+      "isNew": true,
+      "image": "images/phone.jpg",
+      "description": "Сучасний смартфон із плавним дисплеєм, швидким процесором та ємною батареєю."
+    },
+    {
+      "id": 17,
+      "name": "Бездротова миша AirClick M1",
+      "categoryId": "gaming",
+      "manufacturer": "Logitech",
+      "price": 1350,
+      "stock": 14,
+      "isNew": true,
+      "image": "images/mouse1.jpg",
+      "description": "Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш."
+    },
+    {
+      "id": 18,
+      "name": "Портативна миша GlidePro M2",
+      "categoryId": "gaming",
+      "manufacturer": "ASUS",
+      "price": 1590,
+      "stock": 9,
+      "isNew": true,
+      "image": "images/mouse2.jpg",
+      "description": "Легка компактна миша для роботи з ноутбуком у дорозі та вдома."
     }
   ],
   "users": [
@@ -142,6 +220,5 @@
       "password": "User123",
       "role": "user"
     }
-    
   ]
 }

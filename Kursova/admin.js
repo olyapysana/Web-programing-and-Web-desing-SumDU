@@ -27,6 +27,36 @@ document.addEventListener("DOMContentLoaded", async () => {
   const categoryForm = document.getElementById("categoryForm");
   const resetDataBtn = document.getElementById("resetDataBtn");
 
+  // Заповнюємо datalist усіма доступними фото з папки images/
+  const datalist = document.getElementById("imageSuggestions");
+  if (datalist) {
+    const knownImages = [
+      "images/smartphone.jpg",
+      "images/phone.jpg",
+      "images/laptop.jpg",
+      "images/comp.jpg",
+      "images/tablet.jpg",
+      "images/smartwatch.jpg",
+      "images/headphones.jpg",
+      "images/powerbank.jpg",
+      "images/speaker.jpg",
+      "images/TV1.jpg",
+      "images/TV2.jpg",
+      "images/actioncam.jpg",
+      "images/camera.jpg",
+      "images/ereader.jpg",
+      "images/reader.jpg",
+      "images/console.jpg",
+      "images/gamepad.jpg",
+      "images/mouse1.jpg",
+      "images/mouse2.jpg",
+      "images/router.jpg",
+      "images/projector.jpg",
+      "images/solar.jpg"
+    ];
+    datalist.innerHTML = knownImages.map((src) => `<option value="${src}">`).join("");
+  }
+
   function showStatus(text, type = "success-msg") {
     statusMessage.textContent = text;
     statusMessage.className = `status-message ${type}`;
@@ -314,7 +344,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       showStatus("Товар успішно оновлено!", "success-msg");
     } else {
       const nextId = products.reduce((maxId, p) => Math.max(maxId, Number(p.id) || 0), 0) + 1;
-      products.push({ id: nextId, ...payload });
+      products.push({ id: nextId, isNew: true, ...payload });
       saveProducts(products);
       showStatus("Новий товар додано до каталогу!", "success-msg");
     }

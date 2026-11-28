@@ -18,9 +18,9 @@
 
     <nav class="main-nav">
       <ul class="nav-list" id="mainNavList">
-        <li><a href="index.html" class="active">Головна</a></li>
-        <li><a href="#" id="navAboutLink">Про нас</a></li>
-        <li><a href="#" id="navNewLink">Новинки</a></li>
+        <li><a href="#home" id="navHomeLink" class="active">Головна</a></li>
+        <li><a href="#about" id="navAboutLink">Про нас</a></li>
+        <li><a href="#new" id="navNewLink">Новинки</a></li>
         <li id="navCatalogItem" class="hidden"><a href="catalog.html">Каталог товарів</a></li>
         <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
         <li id="navAuthItem"><a href="auth.html">Вхід / Реєстрація</a></li>
@@ -29,88 +29,80 @@
     </nav>
 
     <main class="main-content">
-      <!-- Слайдер (варіант 12, ручне перегортання) -->
-      <section class="hero-slider" aria-label="Популярні категорії електроніки">
-        <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Попередній слайд">&#10094;</button>
+      <!-- Екран 1: Головна -->
+      <div id="viewHome">
+        <section class="hero-slider" aria-label="Популярні категорії електроніки">
+          <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Попередній слайд">&#10094;</button>
 
-        <div class="slider-track" id="sliderTrack">
-          <div class="slide active">
-            <div class="slide-image-wrap">
-              <img src="images/slide1.jpg" alt="Смартфони">
+          <div class="slider-track" id="sliderTrack">
+            <div class="slide active">
+              <div class="slide-image-wrap">
+                <img src="images/slide1.jpg" alt="Смартфони">
+              </div>
+              <div class="slide-text">
+                <h2>Смартфони</h2>
+                <p class="slide-tagline">Сучасні технології зв'язку</p>
+                <p class="slide-description">
+                  Потужні процесори, камери професійного рівня та яскраві AMOLED-екрани з високою частотою оновлення для роботи і розваг.
+                </p>
+              </div>
             </div>
-            <div class="slide-text">
-              <h2>Смартфони</h2>
-              <p class="slide-tagline">Сучасні технології зв'язку</p>
-              <p class="slide-description">
-                Потужні процесори, камери професійного рівня та яскраві AMOLED-екрани з високою частотою оновлення для роботи і розваг.
-              </p>
+
+            <div class="slide">
+              <div class="slide-image-wrap">
+                <img src="images/slide2.jpg" alt="Бездротові навушники">
+              </div>
+              <div class="slide-text">
+                <h2>Бездротові навушники</h2>
+                <p class="slide-tagline">Чистий звук та комфорт</p>
+                <p class="slide-description">
+                  Активне шумозаглушення, глибокий бас та автономність до 30 годин із зарядним кейсом для щоденного використання.
+                </p>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image-wrap">
+                <img src="images/slide3.jpg" alt="Смарт-годинники">
+              </div>
+              <div class="slide-text">
+                <h2>Смарт-годинники</h2>
+                <p class="slide-tagline">Ваш фітнес-тренер на зап'ясті</p>
+                <p class="slide-description">
+                  Цілодобовий моніторинг здоров'я, пульсу, рівня кисню в крові та безліч спортивних режимів для ефективних тренувань.
+                </p>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image-wrap">
+                <img src="images/slide4.jpg" alt="Планшети">
+              </div>
+              <div class="slide-text">
+                <h2>Планшети</h2>
+                <p class="slide-tagline">Для навчання та творчості</p>
+                <p class="slide-description">
+                  Легкі, тонкі та продуктивні пристрої з підтримкою стилусів для перегляду контенту, малювання та мобільного офісу.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="slide">
-            <div class="slide-image-wrap">
-              <img src="images/slide2.jpg" alt="Бездротові навушники">
-            </div>
-            <div class="slide-text">
-              <h2>Бездротові навушники</h2>
-              <p class="slide-tagline">Чистий звук та комфорт</p>
-              <p class="slide-description">
-                Активне шумозаглушення, глибокий бас та автономність до 30 годин із зарядним кейсом для щоденного використання.
-              </p>
-            </div>
+          <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="Наступний слайд">&#10095;</button>
+
+          <div class="slider-indicators" id="sliderIndicators">
+            <button type="button" class="indicator active" data-index="0" aria-label="Слайд 1"></button>
+            <button type="button" class="indicator" data-index="1" aria-label="Слайд 2"></button>
+            <button type="button" class="indicator" data-index="2" aria-label="Слайд 3"></button>
+            <button type="button" class="indicator" data-index="3" aria-label="Слайд 4"></button>
           </div>
+        </section>
 
-          <div class="slide">
-            <div class="slide-image-wrap">
-              <img src="images/slide3.jpg" alt="Смарт-годинники">
-            </div>
-            <div class="slide-text">
-              <h2>Смарт-годинники</h2>
-              <p class="slide-tagline">Ваш фітнес-тренер на зап'ясті</p>
-              <p class="slide-description">
-                Цілодобовий моніторинг здоров'я, пульсу, рівня кисню в крові та безліч спортивних режимів для ефективних тренувань.
-              </p>
-            </div>
-          </div>
-
-          <div class="slide">
-            <div class="slide-image-wrap">
-              <img src="images/slide4.jpg" alt="Планшети">
-            </div>
-            <div class="slide-text">
-              <h2>Планшети</h2>
-              <p class="slide-tagline">Для навчання та творчості</p>
-              <p class="slide-description">
-                Легкі, тонкі та продуктивні пристрої з підтримкою стилусів для перегляду контенту, малювання та мобільного офісу.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="Наступний слайд">&#10095;</button>
-
-        <div class="slider-indicators" id="sliderIndicators">
-          <button type="button" class="indicator active" data-index="0" aria-label="Слайд 1"></button>
-          <button type="button" class="indicator" data-index="1" aria-label="Слайд 2"></button>
-          <button type="button" class="indicator" data-index="2" aria-label="Слайд 3"></button>
-          <button type="button" class="indicator" data-index="3" aria-label="Слайд 4"></button>
-        </div>
-      </section>
-
-      <!-- Вкладки «Про нас» та «Новинки» -->
-      <section class="info-section" id="tabs-section">
-        <div class="auth-tabs" style="border-radius: 8px; overflow: hidden; margin-bottom: 20px; border: 1px solid #dce1e7;">
-          <button type="button" id="homeTabAbout" class="tab-btn active">Про нас</button>
-          <button type="button" id="homeTabNew" class="tab-btn">Новинки</button>
-        </div>
-
-        <!-- Вкладка «Про нас» -->
-        <div id="aboutPanel">
+        <section class="info-section">
           <div class="info-card">
-            <h2>Про магазин «Портативна електроніка»</h2>
+            <h2>Ласкаво просимо до електронного каталогу портативної електроніки</h2>
             <p>
-              Ми спеціалізуємося на зручному каталозі сучасної портативної техніки: смарт-годинники, бездротові навушники,
-              планшети, смартфони, міні-ПК, портативні телевізори, комп'ютерні миші, зовнішні акумулятори та мобільні пристрої.
+              Обирайте сучасну портативну техніку для навчання, роботи, подорожей та щоденного комфорту.
             </p>
             <p id="guestNoticeText" class="access-notice">
               Повний перегляд каталогу товарів із характеристиками, пошуком та фільтрацією за категоріями і виробниками
@@ -122,6 +114,24 @@
             <div class="info-actions hidden" id="userActions">
               <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
             </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Екран 2: Про нас -->
+      <div id="viewAbout" class="hidden">
+        <section class="info-section">
+          <div class="info-card">
+            <h2>Про нас</h2>
+            <p>
+              Магазин «Портативна електроніка» — це електронний каталог мобільних пристроїв, гаджетів та автономної техніки:
+              смартфонів, планшетів, ноутбуків, міні-ПК, смарт-годинників, бездротових навушників, портативних колонок,
+              міні-телевізорів, екшн-камер, павербанків, сонячних панелей, мобільних роутерів, консолей, проєкторів та мишей.
+            </p>
+            <p>
+              Зареєстровані користувачі можуть переглядати повний каталог, шукати товари за назвою та фільтрувати їх за
+              категоріями й виробниками, а адміністратор має доступ до керування асортиментом і категоріями.
+            </p>
           </div>
 
           <div class="preview-grid">
@@ -146,19 +156,21 @@
               <p>Смарт-годинники, портативні консолі, комп'ютерні миші та міні-проєктори.</p>
             </div>
           </div>
-        </div>
+        </section>
+      </div>
 
-        <!-- Вкладка «Новинки» -->
-        <div id="new-arrivals-section" class="hidden">
+      <!-- Екран 3: Новинки -->
+      <div id="viewNew" class="hidden">
+        <section class="info-section">
           <div class="info-card">
-            <h2>Новинки каталогу</h2>
+            <h2>Новинки</h2>
             <p>
               Останні надходження портативної електроніки: компактні телевізори, міні-ПК, нові смартфони та бездротові миші.
             </p>
           </div>
           <div class="products-grid" id="newArrivalsGrid"></div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -202,36 +214,53 @@
         });
       }
 
-      // Перемикання вкладок «Про нас» та «Новинки»
-      const homeTabAbout = document.getElementById("homeTabAbout");
-      const homeTabNew = document.getElementById("homeTabNew");
-      const aboutPanel = document.getElementById("aboutPanel");
-      const newArrivalsSection = document.getElementById("new-arrivals-section");
+      // Перемикання окремих екранів: Головна / Про нас / Новинки
+      const viewHome = document.getElementById("viewHome");
+      const viewAbout = document.getElementById("viewAbout");
+      const viewNew = document.getElementById("viewNew");
+      const navHomeLink = document.getElementById("navHomeLink");
       const navAboutLink = document.getElementById("navAboutLink");
       const navNewLink = document.getElementById("navNewLink");
 
-      function openTab(tabName) {
-        const isNew = tabName === "new";
-        homeTabAbout.classList.toggle("active", !isNew);
-        homeTabNew.classList.toggle("active", isNew);
-        navAboutLink.classList.toggle("active", !isNew);
-        navNewLink.classList.toggle("active", isNew);
-        aboutPanel.classList.toggle("hidden", isNew);
-        newArrivalsSection.classList.toggle("hidden", !isNew);
+      function showSectionView(sectionName) {
+        const activeSection = ["home", "about", "new"].includes(sectionName) ? sectionName : "home";
+
+        viewHome.classList.toggle("hidden", activeSection !== "home");
+        viewAbout.classList.toggle("hidden", activeSection !== "about");
+        viewNew.classList.toggle("hidden", activeSection !== "new");
+
+        navHomeLink.classList.toggle("active", activeSection === "home");
+        navAboutLink.classList.toggle("active", activeSection === "about");
+        navNewLink.classList.toggle("active", activeSection === "new");
+
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
 
-      homeTabAbout.addEventListener("click", () => openTab("about"));
-      homeTabNew.addEventListener("click", () => openTab("new"));
+      navHomeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        history.replaceState(null, "", "#home");
+        showSectionView("home");
+      });
 
       navAboutLink.addEventListener("click", (e) => {
         e.preventDefault();
-        openTab("about");
+        history.replaceState(null, "", "#about");
+        showSectionView("about");
       });
 
       navNewLink.addEventListener("click", (e) => {
         e.preventDefault();
-        openTab("new");
+        history.replaceState(null, "", "#new");
+        showSectionView("new");
       });
+
+      window.addEventListener("hashchange", () => {
+        const hash = window.location.hash.replace("#", "");
+        showSectionView(hash);
+      });
+
+      const initialHash = window.location.hash.replace("#", "");
+      showSectionView(initialHash);
 
       // Рендер новинок
       const products = getProducts();

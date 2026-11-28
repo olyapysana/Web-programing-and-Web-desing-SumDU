@@ -99,48 +99,47 @@
         </section>
 
         <section class="info-section">
+          <!-- Вітальний блок (основний опис і статус доступу) -->
           <div class="info-card">
             <h2>Ласкаво просимо до електронного каталогу портативної електроніки</h2>
             <p>
-              Це електронний каталог сучасної портативної техніки для тих, хто цінує мобільність, автономність і зручність у щоденному житті:
-              студентів, фахівців на віддаленій роботі, мандрівників та поціновувачів розумних гаджетів.
-            </p>
-            <p>
-              Тут зібрані смартфони, планшети, ноутбуки, міні-ПК, смарт-годинники, бездротові навушники, портативні колонки,
-              міні-телевізори, екшн-камери, павербанки, сонячні панелі, мобільні роутери, консолі, проєктори та миші з детальними характеристиками.
+              Цей вебдодаток об’єднує актуальний каталог мобільних пристроїв, гаджетів і автономної техніки зі зручним пошуком
+              за назвою та фільтрацією за категоріями й виробниками. Система підтримує розділення прав доступу: зареєстровані
+              користувачі працюють із повним каталогом товарів, а адміністратор керує даними в базі.
             </p>
             <p id="guestNoticeText" class="access-notice">
-              Щоб переглянути повний каталог товарів, скористатися пошуком за назвою та фільтрацією за категоріями і виробниками,
-              будь ласка, увійдіть у свій акаунт або зареєструйтеся.
+              Статус: ви переглядаєте сайт як гість. Перегляд каталогу товарів, пошук і фільтрація доступні лише після входу в систему.
             </p>
             <div class="info-actions" id="guestActions">
               <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
             </div>
             <div class="info-actions hidden" id="userActions">
               <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
+              <a href="#new" id="welcomeNewBtn" class="btn btn-secondary">Новинки</a>
             </div>
           </div>
 
+          <!-- 4 картки напрямків на головній -->
           <div class="preview-grid">
             <div class="preview-item">
-              <img src="images/tab1.jpg" alt="Смартфони та планшети">
-              <h3>Смартфони та планшети</h3>
-              <p>Флагманські та компактні мобільні пристрої для навчання, роботи й подорожей.</p>
+              <img src="images/tab1.jpg" alt="Смартфони, планшети та ПК">
+              <h3>Смартфони, планшети та ПК</h3>
+              <p>Смартфони, планшети, ноутбуки та міні-ПК для навчання, роботи й щоденних задач</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab2.jpg" alt="Аудіо та відео">
-              <h3>Аудіо та відео</h3>
-              <p>Бездротові навушники, портативні колонки, міні-телевізори та екшн-камери.</p>
+              <img src="images/tab2.jpg" alt="Аудіо, відео та ТБ">
+              <h3>Аудіо, відео та ТБ</h3>
+              <p>Бездротове аудіо, портативні телевізори, екшн-камери та компактні медіапристрої</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab5.jpg" alt="Живлення та мережа">
+              <img src="images/tab3.jpg" alt="Живлення та мережа">
               <h3>Живлення та мережа</h3>
-              <p>Ємні павербанки, портативні сонячні панелі та кишенькові 4G/5G роутери.</p>
+              <p>Павербанки, сонячні панелі та кишенькові роутери для роботи й поїздок</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab3.jpg" alt="Ігри та гаджети">
+              <img src="images/tab4.jpg" alt="Ігри та гаджети">
               <h3>Ігри та гаджети</h3>
-              <p>Смарт-годинники, портативні консолі, комп'ютерні миші та міні-проєктори.</p>
+              <p>Смарт-годинники, портативні консолі, проєктори та периферія</p>
             </div>
           </div>
         </section>
@@ -203,13 +202,13 @@
         navAuthItem.classList.add("hidden");
         guestActions.classList.add("hidden");
         userActions.classList.remove("hidden");
-        guestNoticeText.textContent = `Статус: ви увійшли як ${currentUser.login} (${currentUser.role === "admin" ? "адміністратор" : "зареєстрований користувач"}). Каталог товарів відкритий для перегляду.`;
+        guestNoticeText.textContent = "Статус: ви увійшли в систему. Повний каталог товарів, пошук і фільтри відкриті для перегляду.";
 
         if (currentUser.role === "admin") {
           navAdminItem.classList.remove("hidden");
         }
       } else {
-        guestNoticeText.textContent = "Статус: ви переглядаєте сайт як гість. Щоб відкрити каталог товарів, пошук і фільтри, будь ласка, увійдіть або зареєструйтеся.";
+        guestNoticeText.textContent = "Статус: ви переглядаєте сайт як гість. Перегляд каталогу товарів, пошук і фільтрація доступні лише після входу в систему.";
       }
 
       const logoutLink = document.getElementById("logoutLink");
@@ -228,6 +227,7 @@
       const navHomeLink = document.getElementById("navHomeLink");
       const navAboutLink = document.getElementById("navAboutLink");
       const navNewLink = document.getElementById("navNewLink");
+      const welcomeNewBtn = document.getElementById("welcomeNewBtn");
 
       function showSectionView(sectionName) {
         const activeSection = ["home", "about", "new"].includes(sectionName) ? sectionName : "home";
@@ -260,6 +260,14 @@
         history.replaceState(null, "", "#new");
         showSectionView("new");
       });
+
+      if (welcomeNewBtn) {
+        welcomeNewBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          history.replaceState(null, "", "#new");
+          showSectionView("new");
+        });
+      }
 
       window.addEventListener("hashchange", () => {
         const hash = window.location.hash.replace("#", "");

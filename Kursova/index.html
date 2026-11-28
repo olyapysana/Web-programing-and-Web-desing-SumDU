@@ -1,1 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин «Портативна електроніка» — Головна</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
+      <div class="header-overlay">
+        <h1>Магазин «Портативна електроніка»</h1>
+        <p class="header-subtitle">Сучасні гаджети, мобільні аксесуари та автономна техніка</p>
+      </div>
+    </header>
 
+    <nav class="main-nav">
+      <ul class="nav-list" id="mainNavList">
+        <li><a href="index.html" class="active">Головна</a></li>
+        <li id="navCatalogItem" class="hidden"><a href="catalog.html">Каталог товарів</a></li>
+        <li id="navAdminItem" class="hidden"><a href="administrator.html">Адмін-панель</a></li>
+        <li id="navAuthItem"><a href="auth.html">Вхід / Реєстрація</a></li>
+        <li id="navLogoutItem" class="hidden"><a href="#" id="logoutLink">Вийти</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <!-- Слайдер (варіант 12) -->
+      <section class="hero-slider" aria-label="Популярні категорії електроніки">
+        <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Попередній слайд">&#10094;</button>
+
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide active">
+            <div class="slide-image-wrap">
+              <img src="images/slide1.jpg" alt="Смартфони">
+            </div>
+            <div class="slide-text">
+              <h2>Смартфони</h2>
+              <p class="slide-tagline">Сучасні технології зв'язку</p>
+              <p class="slide-description">
+                Потужні процесори, камери професійного рівня та яскраві AMOLED-екрани з високою частотою оновлення для роботи і розваг.
+              </p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-image-wrap">
+              <img src="images/slide2.jpg" alt="Бездротові навушники">
+            </div>
+            <div class="slide-text">
+              <h2>Бездротові навушники</h2>
+              <p class="slide-tagline">Чистий звук та комфорт</p>
+              <p class="slide-description">
+                Активне шумозаглушення, глибокий бас та автономність до 30 годин із зарядним кейсом для щоденного використання.
+              </p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-image-wrap">
+              <img src="images/slide3.jpg" alt="Смарт-годинники">
+            </div>
+            <div class="slide-text">
+              <h2>Смарт-годинники</h2>
+              <p class="slide-tagline">Ваш фітнес-тренер на зап'ясті</p>
+              <p class="slide-description">
+                Цілодобовий моніторинг здоров'я, пульсу, рівня кисню в крові та безліч спортивних режимів для ефективних тренувань.
+              </p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-image-wrap">
+              <img src="images/slide4.jpg" alt="Планшети">
+            </div>
+            <div class="slide-text">
+              <h2>Планшети</h2>
+              <p class="slide-tagline">Для навчання та творчості</p>
+              <p class="slide-description">
+                Легкі, тонкі та продуктивні пристрої з підтримкою стилусів для перегляду контенту, малювання та мобільного офісу.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="Наступний слайд">&#10095;</button>
+
+        <div class="slider-indicators" id="sliderIndicators">
+          <button type="button" class="indicator active" data-index="0" aria-label="Слайд 1"></button>
+          <button type="button" class="indicator" data-index="1" aria-label="Слайд 2"></button>
+          <button type="button" class="indicator" data-index="2" aria-label="Слайд 3"></button>
+          <button type="button" class="indicator" data-index="3" aria-label="Слайд 4"></button>
+        </div>
+      </section>
+
+      <!-- Інформаційний блок про веб-ресурс -->
+      <section class="info-section">
+        <div class="info-card">
+          <h2>Ласкаво просимо до електронного каталогу портативної електроніки</h2>
+          <p>
+            На нашому сайті представлений зручний каталог сучасної портативної техніки: смарт-годинники, бездротові навушники,
+            планшети, смартфони, зовнішні акумулятори, екшн-камери, портативні консолі та мобільні мережеві пристрої.
+          </p>
+          <p id="guestNoticeText" class="access-notice">
+            Повний перегляд каталогу товарів із характеристиками, пошуком та фільтрацією за категоріями і виробниками
+            доступний лише для зареєстрованих користувачів.
+          </p>
+          <div class="info-actions" id="guestActions">
+            <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
+          </div>
+          <div class="info-actions hidden" id="userActions">
+            <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-item">
+            <img src="images/tab1.jpg" alt="Смартфони та планшети">
+            <h3>Смартфони та планшети</h3>
+            <p>Флагманські та компактні мобільні пристрої для навчання, роботи й подорожей.</p>
+          </div>
+          <div class="preview-item">
+            <img src="images/tab2.jpg" alt="Аудіо та відео">
+            <h3>Аудіо та відео</h3>
+            <p>Бездротові навушники, портативні колонки та екшн-камери високої чіткості.</p>
+          </div>
+          <div class="preview-item">
+            <img src="images/tab5.jpg" alt="Живлення та мережа">
+            <h3>Живлення та мережа</h3>
+            <p>Ємні павербанки, портативні сонячні панелі та кишенькові 4G/5G роутери.</p>
+          </div>
+          <div class="preview-item">
+            <img src="images/tab3.jpg" alt="Ігри та гаджети">
+            <h3>Ігри та гаджети</h3>
+            <p>Смарт-годинники, портативні ігрові консолі та компактні міні-проєктори.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Писана Ольга &copy; 2026
+    </footer>
+  </div>
+
+  <script src="storage.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      await initializeDatabase();
+
+      const currentUser = getCurrentUser();
+      const navCatalogItem = document.getElementById("navCatalogItem");
+      const navAdminItem = document.getElementById("navAdminItem");
+      const navAuthItem = document.getElementById("navAuthItem");
+      const navLogoutItem = document.getElementById("navLogoutItem");
+      const guestActions = document.getElementById("guestActions");
+      const userActions = document.getElementById("userActions");
+      const guestNoticeText = document.getElementById("guestNoticeText");
+
+      if (currentUser) {
+        navCatalogItem.classList.remove("hidden");
+        navLogoutItem.classList.remove("hidden");
+        navAuthItem.classList.add("hidden");
+        guestActions.classList.add("hidden");
+        userActions.classList.remove("hidden");
+        guestNoticeText.textContent = `Ви увійшли як ${currentUser.login}. Каталог товарів повністю відкритий для перегляду.`;
+
+        if (currentUser.role === "admin") {
+          navAdminItem.classList.remove("hidden");
+        }
+      }
+
+      const logoutLink = document.getElementById("logoutLink");
+      if (logoutLink) {
+        logoutLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          logoutCurrentUser();
+          window.location.reload();
+        });
+      }
+
+      // Логіка слайдера
+      const slides = document.querySelectorAll(".slide");
+      const indicators = document.querySelectorAll(".indicator");
+      const prevBtn = document.getElementById("sliderPrev");
+      const nextBtn = document.getElementById("sliderNext");
+      let currentSlide = 0;
+
+      function showSlide(index) {
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        currentSlide = index;
+
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("active", i === currentSlide);
+        });
+        indicators.forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentSlide);
+        });
+      }
+
+      prevBtn.addEventListener("click", () => showSlide(currentSlide - 1));
+      nextBtn.addEventListener("click", () => showSlide(currentSlide + 1));
+
+      indicators.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          showSlide(Number(dot.dataset.index));
+        });
+      });
+
+      setInterval(() => showSlide(currentSlide + 1), 6000);
+    });
+  </script>
+</body>
+</html>

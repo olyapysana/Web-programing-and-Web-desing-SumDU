@@ -19,8 +19,8 @@
     <nav class="main-nav">
       <ul class="nav-list" id="mainNavList">
         <li><a href="index.html" class="active">Головна</a></li>
-        <li><a href="#about-section" id="navAboutLink">Про нас</a></li>
-        <li><a href="#new-arrivals-section" id="navNewLink">Новинки</a></li>
+        <li><a href="#" id="navAboutLink">Про нас</a></li>
+        <li><a href="#" id="navNewLink">Новинки</a></li>
         <li id="navCatalogItem" class="hidden"><a href="catalog.html">Каталог товарів</a></li>
         <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
         <li id="navAuthItem"><a href="auth.html">Вхід / Реєстрація</a></li>
@@ -98,12 +98,13 @@
       </section>
 
       <!-- Вкладки «Про нас» та «Новинки» -->
-      <section class="info-section" id="about-section">
+      <section class="info-section" id="tabs-section">
         <div class="auth-tabs" style="border-radius: 8px; overflow: hidden; margin-bottom: 20px; border: 1px solid #dce1e7;">
           <button type="button" id="homeTabAbout" class="tab-btn active">Про нас</button>
           <button type="button" id="homeTabNew" class="tab-btn">Новинки</button>
         </div>
 
+        <!-- Вкладка «Про нас» -->
         <div id="aboutPanel">
           <div class="info-card">
             <h2>Про магазин «Портативна електроніка»</h2>
@@ -147,6 +148,7 @@
           </div>
         </div>
 
+        <!-- Вкладка «Новинки» -->
         <div id="new-arrivals-section" class="hidden">
           <div class="info-card">
             <h2>Новинки каталогу</h2>
@@ -200,7 +202,7 @@
         });
       }
 
-      // Вкладки «Про нас» та «Новинки»
+      // Перемикання вкладок «Про нас» та «Новинки»
       const homeTabAbout = document.getElementById("homeTabAbout");
       const homeTabNew = document.getElementById("homeTabNew");
       const aboutPanel = document.getElementById("aboutPanel");
@@ -208,29 +210,31 @@
       const navAboutLink = document.getElementById("navAboutLink");
       const navNewLink = document.getElementById("navNewLink");
 
-      function switchHomeTab(tabName) {
+      function openTab(tabName) {
         const isNew = tabName === "new";
         homeTabAbout.classList.toggle("active", !isNew);
         homeTabNew.classList.toggle("active", isNew);
+        navAboutLink.classList.toggle("active", !isNew);
+        navNewLink.classList.toggle("active", isNew);
         aboutPanel.classList.toggle("hidden", isNew);
         newArrivalsSection.classList.toggle("hidden", !isNew);
       }
 
-      homeTabAbout.addEventListener("click", () => switchHomeTab("about"));
-      homeTabNew.addEventListener("click", () => switchHomeTab("new"));
+      homeTabAbout.addEventListener("click", () => openTab("about"));
+      homeTabNew.addEventListener("click", () => openTab("new"));
 
-      navAboutLink.addEventListener("click", () => {
-        switchHomeTab("about");
+      navAboutLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        openTab("about");
       });
 
-      navNewLink.addEventListener("click", () => {
-        switchHomeTab("new");
+      navNewLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        openTab("new");
       });
 
       // Рендер новинок
       const products = getProducts();
-      const categories = getCategories();
-      const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
       const newProducts = products.filter((p) => p.isNew);
       const newGrid = document.getElementById("newArrivalsGrid");
 

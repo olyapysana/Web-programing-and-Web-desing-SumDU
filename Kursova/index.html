@@ -19,6 +19,8 @@
     <nav class="main-nav">
       <ul class="nav-list" id="mainNavList">
         <li><a href="index.html" class="active">Головна</a></li>
+        <li><a href="#about-section" id="navAboutLink">Про нас</a></li>
+        <li><a href="#new-arrivals-section" id="navNewLink">Новинки</a></li>
         <li id="navCatalogItem" class="hidden"><a href="catalog.html">Каталог товарів</a></li>
         <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
         <li id="navAuthItem"><a href="auth.html">Вхід / Реєстрація</a></li>
@@ -27,7 +29,7 @@
     </nav>
 
     <main class="main-content">
-      <!-- Слайдер (варіант 12) -->
+      <!-- Слайдер (варіант 12, ручне перегортання) -->
       <section class="hero-slider" aria-label="Популярні категорії електроніки">
         <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Попередній слайд">&#10094;</button>
 
@@ -95,47 +97,64 @@
         </div>
       </section>
 
-      <!-- Інформаційний блок про веб-ресурс -->
-      <section class="info-section">
-        <div class="info-card">
-          <h2>Ласкаво просимо до електронного каталогу портативної електроніки</h2>
-          <p>
-            На нашому сайті представлений зручний каталог сучасної портативної техніки: смарт-годинники, бездротові навушники,
-            планшети, смартфони, зовнішні акумулятори, екшн-камери, портативні консолі та мобільні мережеві пристрої.
-          </p>
-          <p id="guestNoticeText" class="access-notice">
-            Повний перегляд каталогу товарів із характеристиками, пошуком та фільтрацією за категоріями і виробниками
-            доступний лише для зареєстрованих користувачів.
-          </p>
-          <div class="info-actions" id="guestActions">
-            <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
+      <!-- Вкладки «Про нас» та «Новинки» -->
+      <section class="info-section" id="about-section">
+        <div class="auth-tabs" style="border-radius: 8px; overflow: hidden; margin-bottom: 20px; border: 1px solid #dce1e7;">
+          <button type="button" id="homeTabAbout" class="tab-btn active">Про нас</button>
+          <button type="button" id="homeTabNew" class="tab-btn">Новинки</button>
+        </div>
+
+        <div id="aboutPanel">
+          <div class="info-card">
+            <h2>Про магазин «Портативна електроніка»</h2>
+            <p>
+              Ми спеціалізуємося на зручному каталозі сучасної портативної техніки: смарт-годинники, бездротові навушники,
+              планшети, смартфони, міні-ПК, портативні телевізори, комп'ютерні миші, зовнішні акумулятори та мобільні пристрої.
+            </p>
+            <p id="guestNoticeText" class="access-notice">
+              Повний перегляд каталогу товарів із характеристиками, пошуком та фільтрацією за категоріями і виробниками
+              доступний лише для зареєстрованих користувачів.
+            </p>
+            <div class="info-actions" id="guestActions">
+              <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
+            </div>
+            <div class="info-actions hidden" id="userActions">
+              <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
+            </div>
           </div>
-          <div class="info-actions hidden" id="userActions">
-            <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
+
+          <div class="preview-grid">
+            <div class="preview-item">
+              <img src="images/tab1.jpg" alt="Смартфони та планшети">
+              <h3>Смартфони та планшети</h3>
+              <p>Флагманські та компактні мобільні пристрої для навчання, роботи й подорожей.</p>
+            </div>
+            <div class="preview-item">
+              <img src="images/tab2.jpg" alt="Аудіо та відео">
+              <h3>Аудіо та відео</h3>
+              <p>Бездротові навушники, портативні колонки, міні-телевізори та екшн-камери.</p>
+            </div>
+            <div class="preview-item">
+              <img src="images/tab5.jpg" alt="Живлення та мережа">
+              <h3>Живлення та мережа</h3>
+              <p>Ємні павербанки, портативні сонячні панелі та кишенькові 4G/5G роутери.</p>
+            </div>
+            <div class="preview-item">
+              <img src="images/tab3.jpg" alt="Ігри та гаджети">
+              <h3>Ігри та гаджети</h3>
+              <p>Смарт-годинники, портативні консолі, комп'ютерні миші та міні-проєктори.</p>
+            </div>
           </div>
         </div>
 
-        <div class="preview-grid">
-          <div class="preview-item">
-            <img src="images/tab1.jpg" alt="Смартфони та планшети">
-            <h3>Смартфони та планшети</h3>
-            <p>Флагманські та компактні мобільні пристрої для навчання, роботи й подорожей.</p>
+        <div id="new-arrivals-section" class="hidden">
+          <div class="info-card">
+            <h2>Новинки каталогу</h2>
+            <p>
+              Останні надходження портативної електроніки: компактні телевізори, міні-ПК, нові смартфони та бездротові миші.
+            </p>
           </div>
-          <div class="preview-item">
-            <img src="images/tab2.jpg" alt="Аудіо та відео">
-            <h3>Аудіо та відео</h3>
-            <p>Бездротові навушники, портативні колонки та екшн-камери високої чіткості.</p>
-          </div>
-          <div class="preview-item">
-            <img src="images/tab5.jpg" alt="Живлення та мережа">
-            <h3>Живлення та мережа</h3>
-            <p>Ємні павербанки, портативні сонячні панелі та кишенькові 4G/5G роутери.</p>
-          </div>
-          <div class="preview-item">
-            <img src="images/tab3.jpg" alt="Ігри та гаджети">
-            <h3>Ігри та гаджети</h3>
-            <p>Смарт-годинники, портативні ігрові консолі та компактні міні-проєктори.</p>
-          </div>
+          <div class="products-grid" id="newArrivalsGrid"></div>
         </div>
       </section>
     </main>
@@ -181,7 +200,94 @@
         });
       }
 
-      // Ручне перегортання слайдера лише при натисканні на стрілки або індикатори
+      // Вкладки «Про нас» та «Новинки»
+      const homeTabAbout = document.getElementById("homeTabAbout");
+      const homeTabNew = document.getElementById("homeTabNew");
+      const aboutPanel = document.getElementById("aboutPanel");
+      const newArrivalsSection = document.getElementById("new-arrivals-section");
+      const navAboutLink = document.getElementById("navAboutLink");
+      const navNewLink = document.getElementById("navNewLink");
+
+      function switchHomeTab(tabName) {
+        const isNew = tabName === "new";
+        homeTabAbout.classList.toggle("active", !isNew);
+        homeTabNew.classList.toggle("active", isNew);
+        aboutPanel.classList.toggle("hidden", isNew);
+        newArrivalsSection.classList.toggle("hidden", !isNew);
+      }
+
+      homeTabAbout.addEventListener("click", () => switchHomeTab("about"));
+      homeTabNew.addEventListener("click", () => switchHomeTab("new"));
+
+      navAboutLink.addEventListener("click", () => {
+        switchHomeTab("about");
+      });
+
+      navNewLink.addEventListener("click", () => {
+        switchHomeTab("new");
+      });
+
+      // Рендер новинок
+      const products = getProducts();
+      const categories = getCategories();
+      const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
+      const newProducts = products.filter((p) => p.isNew);
+      const newGrid = document.getElementById("newArrivalsGrid");
+
+      newProducts.forEach((product) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const badges = document.createElement("div");
+        badges.className = "product-badges";
+
+        const catBadge = document.createElement("span");
+        catBadge.className = "badge";
+        catBadge.textContent = "Новинка";
+
+        const manBadge = document.createElement("span");
+        manBadge.className = "badge badge-manufacturer";
+        manBadge.textContent = product.manufacturer;
+
+        badges.appendChild(catBadge);
+        badges.appendChild(manBadge);
+
+        const img = document.createElement("img");
+        img.src = product.image;
+        img.alt = product.name;
+
+        const title = document.createElement("h3");
+        title.className = "product-title";
+        title.textContent = product.name;
+
+        const desc = document.createElement("p");
+        desc.className = "product-short-desc";
+        desc.textContent = product.description;
+
+        const footer = document.createElement("div");
+        footer.className = "product-footer";
+
+        const priceEl = document.createElement("span");
+        priceEl.className = "product-price";
+        priceEl.textContent = `${Number(product.price).toLocaleString("uk-UA")} грн`;
+
+        const linkBtn = document.createElement("a");
+        linkBtn.href = currentUser ? "catalog.html" : "auth.html";
+        linkBtn.className = "btn btn-primary btn-sm";
+        linkBtn.textContent = currentUser ? "У каталог" : "Увійти для перегляду";
+
+        footer.appendChild(priceEl);
+        footer.appendChild(linkBtn);
+
+        card.appendChild(badges);
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(desc);
+        card.appendChild(footer);
+        newGrid.appendChild(card);
+      });
+
+      // Ручне перегортання слайдера
       const slides = document.querySelectorAll(".slide");
       const indicators = document.querySelectorAll(".indicator");
       const prevBtn = document.getElementById("sliderPrev");

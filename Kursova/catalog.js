@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const resultsCountEl = document.getElementById("catalogResultsCount");
   const activeFiltersSummaryEl = document.getElementById("activeFiltersSummary");
 
-  // Модальне вікно
   const modal = document.getElementById("productModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
   const modalOkBtn = document.getElementById("modalOkBtn");
@@ -150,7 +149,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const catBadge = document.createElement("span");
       catBadge.className = "badge";
-      catBadge.textContent = categoryName;
+      catBadge.textContent = product.isNew ? `${categoryName} • Новинка` : categoryName;
 
       const manBadge = document.createElement("span");
       manBadge.className = "badge badge-manufacturer";

@@ -25,6 +25,29 @@ document.addEventListener("DOMContentLoaded", async () => {
   const productsGrid = document.getElementById("productsGrid");
   const resultsCountEl = document.getElementById("catalogResultsCount");
   const activeFiltersSummaryEl = document.getElementById("activeFiltersSummary");
+  const navCatalogNewLink = document.getElementById("navCatalogNewLink");
+  const navCatalogAllLink = document.getElementById("navCatalogAllLink");
+
+  let onlyNewArrivals = false;
+
+  function syncNavActiveState() {
+    navCatalogNewLink.classList.toggle("active", onlyNewArrivals);
+    navCatalogAllLink.classList.toggle("active", !onlyNewArrivals);
+  }
+
+  navCatalogNewLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    onlyNewArrivals = true;
+    syncNavActiveState();
+    renderFilteredProducts();
+  });
+
+  navCatalogAllLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    onlyNewArrivals = false;
+    syncNavActiveState();
+    renderFilteredProducts();
+  });
 
   const modal = document.getElementById("productModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
@@ -103,23 +126,33 @@ document.addEventListener("DOMContentLoaded", async () => {
     const categories = getCategories();
     const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
 
+    // Новинки завжди йдуть першими
+    const sortedProducts = [...products].sort((a, b) => {
+      const aNew = a.isNew ? 1 : 0;
+      const bNew = b.isNew ? 1 : 0;
+      if (bNew !== aNew) return bNew - aNew;
+      return (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
+
     const query = searchInput.value.trim().toLowerCase();
     const selectedCategory = categorySelect.value;
     const selectedManufacturer = manufacturerSelect.value;
 
-    const filtered = products.filter((item) => {
+    const filtered = sortedProducts.filter((item) => {
+      const matchesNew = !onlyNewArrivals || Boolean(item.isNew);
       const matchesName = !query || String(item.name || "").toLowerCase().includes(query);
       const matchesCategory = selectedCategory === "all" || item.categoryId === selectedCategory;
       const matchesManufacturer =
         selectedManufacturer === "all" ||
         String(item.manufacturer || "").toLowerCase() === selectedManufacturer.toLowerCase();
 
-      return matchesName && matchesCategory && matchesManufacturer;
+      return matchesNew && matchesName && matchesCategory && matchesManufacturer;
     });
 
     resultsCountEl.textContent = `Знайдено товарів: ${filtered.length}`;
 
     const parts = [];
+    if (onlyNewArrivals) parts.push("тільки новинки");
     if (query) parts.push(`пошук: "${searchInput.value.trim()}"`);
     if (selectedCategory !== "all") parts.push(`категорія: ${categoryMap.get(selectedCategory) || selectedCategory}`);
     if (selectedManufacturer !== "all") parts.push(`виробник: ${selectedManufacturer}`);
@@ -206,12 +239,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   manufacturerSelect.addEventListener("change", renderFilteredProducts);
 
   resetFiltersBtn.addEventListener("click", () => {
+    onlyNewArrivals = false;
+    syncNavActiveState();
     searchInput.value = "";
     categorySelect.value = "all";
     manufacturerSelect.value = "all";
     renderFilteredProducts();
   });
 
+  syncNavActiveState();
   populateFilterOptions();
   renderFilteredProducts();
 });

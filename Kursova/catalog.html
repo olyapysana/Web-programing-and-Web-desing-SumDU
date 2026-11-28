@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товарів — Магазин «Портативна електроніка»</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
+      <div class="header-overlay">
+        <h1>Магазин «Портативна електроніка»</h1>
+        <p class="header-subtitle">Каталог товарів, пошук та фільтрація</p>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="catalog.html" class="active">Каталог товарів</a></li>
+        <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
+        <li><a href="#" id="logoutLink">Вийти</a></li>
+        <li class="nav-user-badge" id="userBadge"></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <!-- Пошук та фільтри -->
+      <section class="catalog-toolbar" aria-label="Пошук і фільтрація товарів">
+        <div class="form-group">
+          <label for="searchNameInput">Пошук за назвою товару:</label>
+          <input type="text" id="searchNameInput" placeholder="Наприклад: Смартфон, PowerBank, Anker...">
+        </div>
+
+        <div class="form-group">
+          <label for="categoryFilterSelect">Категорія товару:</label>
+          <select id="categoryFilterSelect">
+            <option value="all">Усі категорії</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="manufacturerFilterSelect">Виробник:</label>
+          <select id="manufacturerFilterSelect">
+            <option value="all">Усі виробники</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Скинути</button>
+        </div>
+      </section>
+
+      <div class="catalog-meta">
+        <span id="catalogResultsCount">Знайдено товарів: 0</span>
+        <span id="activeFiltersSummary"></span>
+      </div>
+
+      <!-- Сітка товарів -->
+      <section class="products-grid" id="productsGrid" aria-label="Список товарів">
+        <!-- Картки рендеряться через catalog.js -->
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Писана Ольга &copy; 2026
+    </footer>
+  </div>
+
+  <!-- Модальне вікно детальної інформації про товар -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрити вікно">&times;</button>
+      <div class="modal-body">
+        <img id="modalProductImage" src="images/smartphone.jpg" alt="">
+        <div class="modal-details">
+          <h2 id="modalProductTitle"></h2>
+          <ul class="modal-meta-list">
+            <li><strong>Категорія:</strong> <span id="modalProductCategory"></span></li>
+            <li><strong>Виробник:</strong> <span id="modalProductManufacturer"></span></li>
+            <li><strong>Ціна:</strong> <span id="modalProductPrice"></span></li>
+            <li><strong>Наявність:</strong> <span id="modalProductStock"></span></li>
+          </ul>
+          <p class="modal-description" id="modalProductDescription"></p>
+          <button type="button" class="btn btn-primary" id="modalOkBtn">Закрити</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>

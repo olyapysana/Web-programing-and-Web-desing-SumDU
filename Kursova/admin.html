@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адмін-панель — Магазин «Портативна електроніка»</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
+      <div class="header-overlay">
+        <h1>Магазин «Портативна електроніка»</h1>
+        <p class="header-subtitle">Модуль адміністратора: редагування товарів та категорій</p>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="catalog.html">Каталог товарів</a></li>
+        <li><a href="admin.html" class="active">Адмін-панель</a></li>
+        <li><a href="#" id="logoutLink">Вийти</a></li>
+        <li class="nav-user-badge" id="userBadge"></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <div id="adminStatusMessage" class="status-message" aria-live="polite"></div>
+
+      <div class="admin-grid">
+        <!-- Форма додавання / редагування товару -->
+        <section class="admin-panel-card">
+          <h2 id="productFormTitle">Додати новий товар</h2>
+
+          <form id="productForm" novalidate>
+            <input type="hidden" id="editProductId">
+
+            <div class="form-group">
+              <label for="productName">Назва товару:</label>
+              <input type="text" id="productName" placeholder="Наприклад: Павербанк Anker 10000mAh">
+              <small class="error-text" id="productNameError"></small>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="productCategory">Категорія:</label>
+                <select id="productCategory"></select>
+                <small class="error-text" id="productCategoryError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="productManufacturer">Виробник:</label>
+                <input type="text" id="productManufacturer" placeholder="Наприклад: Apple, Samsung, JBL">
+                <small class="error-text" id="productManufacturerError"></small>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="productPrice">Ціна (грн):</label>
+                <input type="number" id="productPrice" min="1" step="1" placeholder="Наприклад: 2500">
+                <small class="error-text" id="productPriceError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="productStock">Кількість на складі (шт.):</label>
+                <input type="number" id="productStock" min="0" step="1" placeholder="Наприклад: 5">
+                <small class="error-text" id="productStockError"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="productImage">Шлях до зображення (.jpg):</label>
+              <input type="text" id="productImage" list="imageSuggestions" placeholder="Наприклад: images/powerbank.jpg">
+              <datalist id="imageSuggestions">
+                <option value="images/smartphone.jpg">
+                <option value="images/laptop.jpg">
+                <option value="images/tablet.jpg">
+                <option value="images/smartwatch.jpg">
+                <option value="images/headphones.jpg">
+                <option value="images/powerbank.jpg">
+                <option value="images/speaker.jpg">
+                <option value="images/actioncam.jpg">
+                <option value="images/camera.jpg">
+                <option value="images/ereader.jpg">
+                <option value="images/reader.jpg">
+                <option value="images/console.jpg">
+                <option value="images/gamepad.jpg">
+                <option value="images/router.jpg">
+                <option value="images/projector.jpg">
+                <option value="images/solar.jpg">
+              </datalist>
+              <small class="error-text" id="productImageError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="productDescription">Опис товару:</label>
+              <textarea id="productDescription" rows="3" placeholder="Короткі характеристики та опис..."></textarea>
+              <small class="error-text" id="productDescriptionError"></small>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveProductBtn">Зберегти товар</button>
+              <button type="button" class="btn btn-secondary hidden" id="cancelEditBtn">Скасувати редагування</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Керування категоріями -->
+        <section class="admin-panel-card">
+          <h2>Керування категоріями</h2>
+
+          <form id="categoryForm" novalidate>
+            <div class="form-group">
+              <label for="categoryNameInput">Назва нової категорії:</label>
+              <input type="text" id="categoryNameInput" placeholder="Наприклад: Портативні колонки">
+              <small class="error-text" id="categoryNameError"></small>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Додати категорію</button>
+              <button type="button" class="btn btn-secondary" id="resetDataBtn">Скинути дані до початкових</button>
+            </div>
+          </form>
+
+          <ul class="category-list" id="adminCategoryList"></ul>
+        </section>
+      </div>
+
+      <!-- Таблиця всіх товарів -->
+      <section class="admin-panel-card">
+        <h2>Список товарів у каталозі (<span id="adminProductsCount">0</span>)</h2>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Фото</th>
+                <th>Назва</th>
+                <th>Категорія</th>
+                <th>Виробник</th>
+                <th>Ціна</th>
+                <th>Наявність</th>
+                <th>Дії</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Писана Ольга &copy; 2026
+    </footer>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

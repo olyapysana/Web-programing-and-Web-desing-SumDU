@@ -198,8 +198,16 @@
             <p>
               Останні надходження портативної електроніки: компактні телевізори, міні-ПК, нові смартфони та бездротові миші.
             </p>
+            <div id="newGuestNotice" class="hidden">
+              <p class="access-notice">
+                Статус: ви переглядаєте сайт як гість. Перегляд новинок доступний лише після входу в систему.
+              </p>
+              <div class="info-actions">
+                <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
+              </div>
+            </div>
           </div>
-          <div class="products-grid" id="newArrivalsGrid"></div>
+          <div class="products-grid hidden" id="newArrivalsGrid"></div>
         </section>
       </div>
     </main>
@@ -211,9 +219,89 @@
 
   <script src="storage.js"></script>
   <script>
+    const FALLBACK_CATEGORIES = [
+      { id: "smartphones", name: "Смартфони, планшети та ПК" },
+      { id: "audio", name: "Аудіо, відео та ТБ" },
+      { id: "power", name: "Живлення та мережа" },
+      { id: "gaming", name: "Ігри та гаджети" }
+    ];
+
+    const FALLBACK_NEW_PRODUCTS = [
+      {
+        id: 13,
+        name: "Портативний телевізор SmartTV Mini 14\"",
+        categoryId: "audio",
+        manufacturer: "Samsung",
+        price: 8900,
+        stock: 6,
+        isNew: true,
+        image: "images/TV1.jpg",
+        description: "Компактний портативний телевізор з чітким екраном, вбудованими динаміками та зручним підключенням."
+      },
+      {
+        id: 14,
+        name: "Портативний телевізор TravelScreen 17\"",
+        categoryId: "audio",
+        manufacturer: "LG",
+        price: 10600,
+        stock: 4,
+        isNew: true,
+        image: "images/TV2.jpg",
+        description: "Мобільний телевізор для кухні, дачі чи поїздок із підтримкою цифрового ТБ та медіаплеєра."
+      },
+      {
+        id: 15,
+        name: "Міні-ПК CompactBox Pro",
+        categoryId: "smartphones",
+        manufacturer: "ASUS",
+        price: 16800,
+        stock: 5,
+        isNew: true,
+        image: "images/comp.jpg",
+        description: "Надкомпактний комп'ютер для роботи, навчання та мультимедіа з низьким енергоспоживанням."
+      },
+      {
+        id: 16,
+        name: "Смартфон EdgePhone X1",
+        categoryId: "smartphones",
+        manufacturer: "Xiaomi",
+        price: 14200,
+        stock: 8,
+        isNew: true,
+        image: "images/phone.jpg",
+        description: "Сучасний смартфон із плавним дисплеєм, швидким процесором та ємною батареєю."
+      },
+      {
+        id: 17,
+        name: "Бездротова миша AirClick M1",
+        categoryId: "gaming",
+        manufacturer: "Logitech",
+        price: 1350,
+        stock: 14,
+        isNew: true,
+        image: "images/mouse1.jpg",
+        description: "Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш."
+      },
+      {
+        id: 18,
+        name: "Портативна миша GlidePro M2",
+        categoryId: "gaming",
+        manufacturer: "ASUS",
+        price: 1590,
+        stock: 9,
+        isNew: true,
+        image: "images/mouse2.jpg",
+        description: "Легка компактна миша для роботи з ноутбуком у дорозі та вдома."
+      }
+    ];
+
     document.addEventListener("DOMContentLoaded", async () => {
-      if (typeof initializeDatabase === "function") {
-        await initializeDatabase();
+      try {
+        if (typeof initializeDatabase === "function") {
+          await initializeDatabase();
+        }
+      } catch (err) {
+        console.warn("Помилка ініціалізації бази даних:", err);
       }
 
       const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
@@ -224,6 +312,8 @@
       const guestActions = document.getElementById("guestActions");
       const userActions = document.getElementById("userActions");
       const guestNoticeText = document.getElementById("guestNoticeText");
+      const newGuestNotice = document.getElementById("newGuestNotice");
+      const newGrid = document.getElementById("newArrivalsGrid");
 
       if (currentUser) {
         navCatalogItem.classList.remove("hidden");
@@ -231,12 +321,16 @@
         navAuthItem.classList.add("hidden");
         guestActions.classList.add("hidden");
         userActions.classList.remove("hidden");
+        newGuestNotice.classList.add("hidden");
+        newGrid.classList.remove("hidden");
         guestNoticeText.textContent = "Статус: ви увійшли в систему. Повний каталог товарів, пошук і фільтри відкриті для перегляду.";
 
         if (currentUser.role === "admin") {
           navAdminItem.classList.remove("hidden");
         }
       } else {
+        newGuestNotice.classList.remove("hidden");
+        newGrid.classList.add("hidden");
         guestNoticeText.textContent = "Статус: ви переглядаєте сайт як гість. Перегляд каталогу товарів, пошук і фільтрація доступні лише після входу в систему.";
       }
 
@@ -308,86 +402,94 @@
       const initialHash = window.location.hash.replace("#", "");
       showSectionView(initialHash);
 
-      // Завантаження даних для новинок (з localStorage або напряму з database.json як резерв)
-      let dbData = null;
-      let products = typeof getProducts === "function" ? getProducts() : [];
-      let categories = typeof getCategories === "function" ? getCategories() : [];
+      // Рендеримо картки новинок лише для авторизованого користувача
+      if (currentUser) {
+        let products = typeof getProducts === "function" ? getProducts() : [];
+        let categories = typeof getCategories === "function" ? getCategories() : [];
 
-      if (!Array.isArray(products) || products.length === 0) {
-        try {
-          const res = await fetch("database.json");
-          if (res.ok) {
-            dbData = await res.json();
-            products = dbData.products || [];
-            categories = dbData.categories || [];
+        if (!Array.isArray(products) || products.length === 0) {
+          try {
+            const res = await fetch("database.json");
+            if (res.ok) {
+              const db = await res.json();
+              products = db.products || [];
+              categories = db.categories || [];
+            }
+          } catch (_) {
+            // Ігноруємо помилку fetch при file://, використаємо резервний список
           }
-        } catch (err) {
-          console.error("Не вдалося завантажити database.json:", err);
         }
+
+        const finalCategories = Array.isArray(categories) && categories.length > 0
+          ? categories
+          : FALLBACK_CATEGORIES;
+        const categoryMap = new Map(finalCategories.map((c) => [c.id, c.name]));
+
+        const filteredNew = Array.isArray(products)
+          ? products.filter((p) => Boolean(p && p.isNew))
+          : [];
+        const newProducts = filteredNew.length > 0 ? filteredNew : FALLBACK_NEW_PRODUCTS;
+
+        newGrid.innerHTML = "";
+
+        newProducts.forEach((product) => {
+          const card = document.createElement("article");
+          card.className = "product-card";
+
+          const badges = document.createElement("div");
+          badges.className = "product-badges";
+
+          const newBadge = document.createElement("span");
+          newBadge.className = "badge";
+          newBadge.textContent = "Новинка";
+
+          const catBadge = document.createElement("span");
+          catBadge.className = "badge badge-category";
+          catBadge.textContent = categoryMap.get(product.categoryId) || product.categoryId;
+
+          const manBadge = document.createElement("span");
+          manBadge.className = "badge badge-manufacturer";
+          manBadge.textContent = product.manufacturer;
+
+          badges.appendChild(newBadge);
+          badges.appendChild(catBadge);
+          badges.appendChild(manBadge);
+
+          const img = document.createElement("img");
+          img.src = product.image;
+          img.alt = product.name;
+
+          const title = document.createElement("h3");
+          title.className = "product-title";
+          title.textContent = product.name;
+
+          const desc = document.createElement("p");
+          desc.className = "product-short-desc";
+          desc.textContent = product.description;
+
+          const footer = document.createElement("div");
+          footer.className = "product-footer";
+
+          const priceEl = document.createElement("span");
+          priceEl.className = "product-price";
+          priceEl.textContent = `${Number(product.price).toLocaleString("uk-UA")} грн`;
+
+          const linkBtn = document.createElement("a");
+          linkBtn.href = "catalog.html";
+          linkBtn.className = "btn btn-primary btn-sm";
+          linkBtn.textContent = "У каталог";
+
+          footer.appendChild(priceEl);
+          footer.appendChild(linkBtn);
+
+          card.appendChild(badges);
+          card.appendChild(img);
+          card.appendChild(title);
+          card.appendChild(desc);
+          card.appendChild(footer);
+          newGrid.appendChild(card);
+        });
       }
-
-      const categoryMap = new Map((categories || []).map((c) => [c.id, c.name]));
-      const newProducts = (products || []).filter((p) => Boolean(p.isNew));
-      const newGrid = document.getElementById("newArrivalsGrid");
-      newGrid.innerHTML = "";
-
-      newProducts.forEach((product) => {
-        const card = document.createElement("article");
-        card.className = "product-card";
-
-        const badges = document.createElement("div");
-        badges.className = "product-badges";
-
-        const newBadge = document.createElement("span");
-        newBadge.className = "badge";
-        newBadge.textContent = "Новинка";
-
-        const catBadge = document.createElement("span");
-        catBadge.className = "badge badge-category";
-        catBadge.textContent = categoryMap.get(product.categoryId) || product.categoryId;
-
-        const manBadge = document.createElement("span");
-        manBadge.className = "badge badge-manufacturer";
-        manBadge.textContent = product.manufacturer;
-
-        badges.appendChild(newBadge);
-        badges.appendChild(catBadge);
-        badges.appendChild(manBadge);
-
-        const img = document.createElement("img");
-        img.src = product.image;
-        img.alt = product.name;
-
-        const title = document.createElement("h3");
-        title.className = "product-title";
-        title.textContent = product.name;
-
-        const desc = document.createElement("p");
-        desc.className = "product-short-desc";
-        desc.textContent = product.description;
-
-        const footer = document.createElement("div");
-        footer.className = "product-footer";
-
-        const priceEl = document.createElement("span");
-        priceEl.className = "product-price";
-        priceEl.textContent = `${Number(product.price).toLocaleString("uk-UA")} грн`;
-
-        const linkBtn = document.createElement("a");
-        linkBtn.href = currentUser ? "catalog.html" : "auth.html";
-        linkBtn.className = "btn btn-primary btn-sm";
-        linkBtn.textContent = currentUser ? "У каталог" : "Увійти для перегляду";
-
-        footer.appendChild(priceEl);
-        footer.appendChild(linkBtn);
-
-        card.appendChild(badges);
-        card.appendChild(img);
-        card.appendChild(title);
-        card.appendChild(desc);
-        card.appendChild(footer);
-        newGrid.appendChild(card);
-      });
 
       // Ручне перегортання слайдера
       const slides = document.querySelectorAll(".slide");

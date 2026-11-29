@@ -133,6 +133,17 @@
         loginSection.classList.add("hidden");
       });
 
+      function isAuthSuccess(result) {
+        if (result && typeof result === "object") {
+          if (result.success === true) return true;
+          if (result.ok === true) return true;
+          if (result.user || result.id) return true;
+          return false;
+        }
+        if (result === true) return true;
+        return Boolean(typeof getCurrentUser === "function" && getCurrentUser());
+      }
+
       const loginForm = document.getElementById("loginForm");
       const loginMessage = document.getElementById("loginMessage");
       loginForm?.addEventListener("submit", (e) => {
@@ -146,18 +157,24 @@
           return;
         }
 
-        if (typeof loginUser === "function") {
-          const result = loginUser(email, password);
-          if (result && result.success) {
-            loginMessage.textContent = "Вхід виконано успішно! Перенаправлення...";
-            loginMessage.style.color = "#166534";
-            setTimeout(() => {
-              window.location.href = result.user?.role === "admin" ? "admin.html" : "index.html#home";
-            }, 400);
-          } else {
-            loginMessage.textContent = result?.message || "Невірний email або пароль.";
-            loginMessage.style.color = "#991b1b";
-          }
+        if (typeof loginUser !== "function") {
+          loginMessage.textContent = "Не знайдено функцію входу в storage.js.";
+          loginMessage.style.color = "#991b1b";
+          return;
+        }
+
+        const result = loginUser(email, password);
+        if (isAuthSuccess(result)) {
+          const user = result?.user || (typeof getCurrentUser === "function" ? getCurrentUser() : null);
+          loginMessage.textContent = "Вхід виконано успішно! Перенаправлення...";
+          loginMessage.style.color = "#166534";
+          const targetUrl = user?.role === "admin" ? "admin.html" : "index.html#home";
+          setTimeout(() => {
+            window.location.assign(targetUrl);
+          }, 500);
+        } else {
+          loginMessage.textContent = result?.message || "Невірний email або пароль.";
+          loginMessage.style.color = "#991b1b";
         }
       });
 
@@ -191,22 +208,26 @@
           return;
         }
 
-        if (typeof registerUser === "function") {
-          const result = registerUser({ login, email, password });
-          if (result && result.success) {
-            if (typeof getCurrentUser === "function" && !getCurrentUser() && typeof loginUser === "function") {
-              loginUser(email, password);
-            }
-            registerMessage.textContent = "Реєстрація успішна! Виконується вхід...";
-            registerMessage.style.color = "#166534";
-            registerForm.reset();
-            setTimeout(() => {
-              window.location.href = "index.html#home";
-            }, 400);
-          } else {
-            registerMessage.textContent = result?.message || "Помилка реєстрації.";
-            registerMessage.style.color = "#991b1b";
+        if (typeof registerUser !== "function") {
+          registerMessage.textContent = "Не знайдено функцію реєстрації в storage.js.";
+          registerMessage.style.color = "#991b1b";
+          return;
+        }
+
+        const result = registerUser({ login, email, password });
+        if (isAuthSuccess(result)) {
+          if (typeof getCurrentUser === "function" && !getCurrentUser() && typeof loginUser === "function") {
+            loginUser(email, password);
           }
+          registerMessage.textContent = "Реєстрація успішна! Виконується вхід...";
+          registerMessage.style.color = "#166534";
+          registerForm.reset();
+          setTimeout(() => {
+            window.location.assign("index.html#home");
+          }, 500);
+        } else {
+          registerMessage.textContent = result?.message || "Помилка реєстрації.";
+          registerMessage.style.color = "#991b1b";
         }
       });
     });

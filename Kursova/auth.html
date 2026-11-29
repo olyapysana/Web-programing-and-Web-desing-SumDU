@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вхід та реєстрація — Магазин «Портативна електроніка»</title>
+  <title>Вхід / Реєстрація — Портативна електроніка</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,77 +12,82 @@
       <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
       <div class="header-overlay">
         <h1>Магазин «Портативна електроніка»</h1>
-        <p class="header-subtitle">Авторизація та реєстрація користувачів</p>
+        <p class="header-subtitle">Сучасні гаджети, мобільні аксесуари та автономна техніка</p>
       </div>
     </header>
 
     <nav class="main-nav">
       <ul class="nav-list">
-        <li><a href="index.html">Головна</a></li>
+        <li><a href="index.html#home">Головна</a></li>
+        <li><a href="index.html#about">Про нас</a></li>
+        <li><a href="index.html#new">Новинки</a></li>
+        <li id="navCatalogItem" class="hidden"><a href="catalog.html">Каталог товарів</a></li>
+        <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
         <li><a href="auth.html" class="active">Вхід / Реєстрація</a></li>
+        <li id="navLogoutItem" class="hidden"><a href="#" id="logoutLink">Вийти</a></li>
       </ul>
     </nav>
 
-    <main class="main-content auth-container">
-      <div class="auth-card">
+    <main class="main-content">
+      <div class="auth-container">
         <div class="auth-tabs">
-          <button type="button" id="tabLogin" class="tab-btn active">Вхід</button>
-          <button type="button" id="tabRegister" class="tab-btn">Реєстрація</button>
+          <button type="button" id="tabLoginBtn" class="auth-tab-btn active">Вхід</button>
+          <button type="button" id="tabRegisterBtn" class="auth-tab-btn">Реєстрація</button>
         </div>
 
-        <div id="authStatusMessage" class="status-message" aria-live="polite"></div>
-
-        <form id="loginForm" class="auth-form active" novalidate>
+        <!-- Форма входу -->
+        <section id="loginSection" class="auth-box">
           <h2>Вхід до облікового запису</h2>
-          <p class="demo-hint">
+          <p class="auth-hint">
             Тестові акаунти: адмін — <strong>admin@electronics.ua</strong> / <strong>Admin123</strong>,
             користувач — <strong>olga@electronics.ua</strong> / <strong>User123</strong>
           </p>
 
-          <div class="form-group">
-            <label for="loginEmail">Електронна пошта:</label>
-            <input type="email" id="loginEmail" name="loginEmail" placeholder="Введіть email">
-            <small class="error-text" id="loginEmailError"></small>
-          </div>
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">Електронна пошта:</label>
+              <input type="email" id="loginEmail" placeholder="Введіть email" required>
+            </div>
 
-          <div class="form-group">
-            <label for="loginPassword">Пароль:</label>
-            <input type="password" id="loginPassword" name="loginPassword" placeholder="Введіть пароль">
-            <small class="error-text" id="loginPasswordError"></small>
-          </div>
+            <div class="form-group">
+              <label for="loginPassword">Пароль:</label>
+              <input type="password" id="loginPassword" placeholder="Введіть пароль" required>
+            </div>
 
-          <button type="submit" class="btn btn-primary">Увійти</button>
-        </form>
+            <button type="submit" class="btn btn-primary auth-submit-btn">Увійти</button>
+            <p id="loginMessage" class="auth-message"></p>
+          </form>
+        </section>
 
-        <form id="registerForm" class="auth-form" novalidate>
+        <!-- Форма реєстрації -->
+        <section id="registerSection" class="auth-box hidden">
           <h2>Реєстрація покупця</h2>
 
-          <div class="form-group">
-            <label for="registerLogin">Логін:</label>
-            <input type="text" id="registerLogin" name="registerLogin" placeholder="Мінімум 4 символи">
-            <small class="error-text" id="registerLoginError"></small>
-          </div>
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label for="regLogin">Логін:</label>
+              <input type="text" id="regLogin" placeholder="Мінімум 4 символи" required>
+            </div>
 
-          <div class="form-group">
-            <label for="registerEmail">Електронна пошта:</label>
-            <input type="email" id="registerEmail" name="registerEmail" placeholder="name@example.com">
-            <small class="error-text" id="registerEmailError"></small>
-          </div>
+            <div class="form-group">
+              <label for="regEmail">Електронна пошта:</label>
+              <input type="email" id="regEmail" placeholder="name@example.com" required>
+            </div>
 
-          <div class="form-group">
-            <label for="registerPassword">Пароль:</label>
-            <input type="password" id="registerPassword" name="registerPassword" placeholder="Мінімум 6 символів, літера і цифра">
-            <small class="error-text" id="registerPasswordError"></small>
-          </div>
+            <div class="form-group">
+              <label for="regPassword">Пароль:</label>
+              <input type="password" id="regPassword" placeholder="Мінімум 6 символів, літера і цифра" required>
+            </div>
 
-          <div class="form-group">
-            <label for="registerConfirmPassword">Підтвердження пароля:</label>
-            <input type="password" id="registerConfirmPassword" name="registerConfirmPassword" placeholder="Повторіть пароль">
-            <small class="error-text" id="registerConfirmPasswordError"></small>
-          </div>
+            <div class="form-group">
+              <label for="regConfirmPassword">Підтвердження пароля:</label>
+              <input type="password" id="regConfirmPassword" placeholder="Повторіть пароль" required>
+            </div>
 
-          <button type="submit" class="btn btn-primary">Зареєструватися</button>
-        </form>
+            <button type="submit" class="btn btn-primary auth-submit-btn">Зареєструватися</button>
+            <p id="registerMessage" class="auth-message"></p>
+          </form>
+        </section>
       </div>
     </main>
 
@@ -92,6 +97,117 @@
   </div>
 
   <script src="storage.js"></script>
-  <script src="auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (typeof initializeDatabase === "function") {
+        await initializeDatabase();
+      }
+
+      const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+      if (currentUser) {
+        document.getElementById("navCatalogItem")?.classList.remove("hidden");
+        document.getElementById("navLogoutItem")?.classList.remove("hidden");
+        if (currentUser.role === "admin") {
+          document.getElementById("navAdminItem")?.classList.remove("hidden");
+        }
+      }
+
+      document.getElementById("logoutLink")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (typeof logoutCurrentUser === "function") logoutCurrentUser();
+        window.location.reload();
+      });
+
+      const tabLoginBtn = document.getElementById("tabLoginBtn");
+      const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+      const loginSection = document.getElementById("loginSection");
+      const registerSection = document.getElementById("registerSection");
+
+      tabLoginBtn.addEventListener("click", () => {
+        tabLoginBtn.classList.add("active");
+        tabRegisterBtn.classList.remove("active");
+        loginSection.classList.remove("hidden");
+        registerSection.classList.add("hidden");
+      });
+
+      tabRegisterBtn.addEventListener("click", () => {
+        tabRegisterBtn.classList.add("active");
+        tabLoginBtn.classList.remove("active");
+        registerSection.classList.remove("hidden");
+        loginSection.classList.add("hidden");
+      });
+
+      const loginForm = document.getElementById("loginForm");
+      const loginMessage = document.getElementById("loginMessage");
+      loginForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        if (!email || !password) {
+          loginMessage.textContent = "Заповніть email та пароль.";
+          loginMessage.style.color = "#991b1b";
+          return;
+        }
+
+        if (typeof loginUser === "function") {
+          const result = loginUser(email, password);
+          if (result && result.success) {
+            loginMessage.textContent = "Вхід виконано успішно! Перенаправлення...";
+            loginMessage.style.color = "#166534";
+            setTimeout(() => {
+              window.location.href = result.user?.role === "admin" ? "admin.html" : "catalog.html";
+            }, 500);
+          } else {
+            loginMessage.textContent = result?.message || "Невірний email або пароль.";
+            loginMessage.style.color = "#991b1b";
+          }
+        }
+      });
+
+      const registerForm = document.getElementById("registerForm");
+      const registerMessage = document.getElementById("registerMessage");
+      registerForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const login = document.getElementById("regLogin").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const confirmPassword = document.getElementById("regConfirmPassword").value;
+
+        if (login.length < 4) {
+          registerMessage.textContent = "Логін має містити щонайменше 4 символи.";
+          registerMessage.style.color = "#991b1b";
+          return;
+        }
+        if (!email) {
+          registerMessage.textContent = "Введіть електронну пошту.";
+          registerMessage.style.color = "#991b1b";
+          return;
+        }
+        if (password.length < 6 || !/[A-Za-zА-Яа-яІіЇїЄє]/.test(password) || !/\d/.test(password)) {
+          registerMessage.textContent = "Пароль має бути від 6 символів і містити літери та цифри.";
+          registerMessage.style.color = "#991b1b";
+          return;
+        }
+        if (password !== confirmPassword) {
+          registerMessage.textContent = "Паролі не збігаються.";
+          registerMessage.style.color = "#991b1b";
+          return;
+        }
+
+        if (typeof registerUser === "function") {
+          const result = registerUser({ login, email, password });
+          if (result && result.success) {
+            registerMessage.textContent = "Реєстрація успішна! Тепер ви можете увійти.";
+            registerMessage.style.color = "#166534";
+            registerForm.reset();
+          } else {
+            registerMessage.textContent = result?.message || "Помилка реєстрації.";
+            registerMessage.style.color = "#991b1b";
+          }
+        }
+      });
+    });
+  </script>
 </body>
 </html>

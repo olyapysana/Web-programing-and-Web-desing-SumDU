@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -107,10 +106,6 @@
             <a href="auth.html" class="btn btn-primary">Увійти в обліковий запис</a>
             <a href="about.html" class="btn btn-secondary">Дізнатися більше про магазин</a>
           </div>
-          <div class="info-actions hidden" id="userActions">
-            <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
-            <a href="new.html" class="btn btn-secondary">Переглянути новинки</a>
-          </div>
         </div>
 
         <div class="preview-grid">
@@ -186,7 +181,6 @@
       const navLogoutItem = document.getElementById("navLogoutItem");
       const guestNotice = document.getElementById("guestNotice");
       const guestActions = document.getElementById("guestActions");
-      const userActions = document.getElementById("userActions");
       const previewCatalogBtn = document.getElementById("previewCatalogBtn");
 
       if (currentUser) {
@@ -195,7 +189,6 @@
         navLogoutItem?.classList.remove("hidden");
         guestNotice?.classList.add("hidden");
         guestActions?.classList.add("hidden");
-        userActions?.classList.remove("hidden");
         if (previewCatalogBtn) previewCatalogBtn.textContent = "Відкрити в каталозі";
         if (currentUser.role === "admin") navAdminItem?.classList.remove("hidden");
       }

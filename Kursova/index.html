@@ -212,9 +212,11 @@
   <script src="storage.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
-      await initializeDatabase();
+      if (typeof initializeDatabase === "function") {
+        await initializeDatabase();
+      }
 
-      const currentUser = getCurrentUser();
+      const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
       const navCatalogItem = document.getElementById("navCatalogItem");
       const navAdminItem = document.getElementById("navAdminItem");
       const navAuthItem = document.getElementById("navAuthItem");
@@ -242,7 +244,9 @@
       if (logoutLink) {
         logoutLink.addEventListener("click", (e) => {
           e.preventDefault();
-          logoutCurrentUser();
+          if (typeof logoutCurrentUser === "function") {
+            logoutCurrentUser();
+          }
           window.location.reload();
         });
       }
@@ -304,13 +308,28 @@
       const initialHash = window.location.hash.replace("#", "");
       showSectionView(initialHash);
 
-      // Рендер новинок
-      const products = getProducts();
-      const categories = typeof getCategories === "function" ? getCategories() : [];
-      const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
+      // Завантаження даних для новинок (з localStorage або напряму з database.json як резерв)
+      let dbData = null;
+      let products = typeof getProducts === "function" ? getProducts() : [];
+      let categories = typeof getCategories === "function" ? getCategories() : [];
 
-      const newProducts = products.filter((p) => p.isNew);
+      if (!Array.isArray(products) || products.length === 0) {
+        try {
+          const res = await fetch("database.json");
+          if (res.ok) {
+            dbData = await res.json();
+            products = dbData.products || [];
+            categories = dbData.categories || [];
+          }
+        } catch (err) {
+          console.error("Не вдалося завантажити database.json:", err);
+        }
+      }
+
+      const categoryMap = new Map((categories || []).map((c) => [c.id, c.name]));
+      const newProducts = (products || []).filter((p) => Boolean(p.isNew));
       const newGrid = document.getElementById("newArrivalsGrid");
+      newGrid.innerHTML = "";
 
       newProducts.forEach((product) => {
         const card = document.createElement("article");

@@ -12,7 +12,7 @@ body {
 }
 
 .hidden {
-  display: none !important;
+  display: none;
 }
 
 .page-wrapper {
@@ -272,7 +272,7 @@ body {
   border-left: 4px solid #2563eb;
   padding: 12px 16px;
   border-radius: 6px;
-  color: #1e3a8a !important;
+  color: #1e3a8a;
   font-weight: 500;
 }
 

@@ -110,7 +110,11 @@
 
       document.getElementById("logoutLink")?.addEventListener("click", (e) => {
         e.preventDefault();
-        if (typeof logoutCurrentUser === "function") logoutCurrentUser();
+        if (typeof logoutCurrentUser === "function") {
+          logoutCurrentUser();
+        } else {
+          localStorage.removeItem("portable_electronics_current_user");
+        }
         window.location.reload();
       });
 
@@ -133,15 +137,97 @@
         loginSection.classList.add("hidden");
       });
 
-      function isAuthSuccess(result) {
-        if (result && typeof result === "object") {
-          if (result.success === true) return true;
-          if (result.ok === true) return true;
-          if (result.user || result.id) return true;
-          return false;
+      function readUsersList() {
+        if (typeof getUsers === "function") {
+          const users = getUsers();
+          if (Array.isArray(users)) return users;
         }
-        if (result === true) return true;
-        return Boolean(typeof getCurrentUser === "function" && getCurrentUser());
+        try {
+          const raw = localStorage.getItem("portable_electronics_users");
+          return raw ? JSON.parse(raw) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function writeUsersList(users) {
+        if (typeof saveUsers === "function") {
+          saveUsers(users);
+        } else {
+          localStorage.setItem("portable_electronics_users", JSON.stringify(users));
+        }
+      }
+
+      function persistSessionUser(user) {
+        if (typeof setCurrentUser === "function") {
+          setCurrentUser(user);
+        } else {
+          localStorage.setItem("portable_electronics_current_user", JSON.stringify(user));
+        }
+      }
+
+      function handleLogin(email, password) {
+        const users = readUsersList();
+        const found = users.find(
+          (u) =>
+            u &&
+            typeof u.email === "string" &&
+            u.email.trim().toLowerCase() === email.toLowerCase() &&
+            u.password === password
+        );
+
+        if (!found) {
+          return { success: false, message: "Невірна електронна пошта або пароль." };
+        }
+
+        const sessionUser = {
+          id: found.id ?? Date.now(),
+          login: found.login || found.name || found.email.split("@")[0],
+          email: found.email,
+          role: found.role || "user"
+        };
+
+        persistSessionUser(sessionUser);
+        return { success: true, user: sessionUser };
+      }
+
+      function handleRegister({ login, email, password }) {
+        const users = readUsersList();
+        const emailExists = users.some(
+          (u) => u && typeof u.email === "string" && u.email.trim().toLowerCase() === email.toLowerCase()
+        );
+        if (emailExists) {
+          return { success: false, message: "Користувач з такою електронною поштою вже зареєстрований." };
+        }
+
+        const loginExists = users.some(
+          (u) => u && typeof u.login === "string" && u.login.trim().toLowerCase() === login.toLowerCase()
+        );
+        if (loginExists) {
+          return { success: false, message: "Цей логін уже зайнятий." };
+        }
+
+        const maxId = users.reduce((max, u) => Math.max(max, Number(u?.id) || 0), 0);
+        const newUser = {
+          id: maxId + 1,
+          login,
+          email,
+          password,
+          role: "user"
+        };
+
+        users.push(newUser);
+        writeUsersList(users);
+
+        const sessionUser = {
+          id: newUser.id,
+          login: newUser.login,
+          email: newUser.email,
+          role: newUser.role
+        };
+        persistSessionUser(sessionUser);
+
+        return { success: true, user: sessionUser };
       }
 
       const loginForm = document.getElementById("loginForm");
@@ -152,28 +238,21 @@
         const password = document.getElementById("loginPassword").value;
 
         if (!email || !password) {
-          loginMessage.textContent = "Заповніть email та пароль.";
+          loginMessage.textContent = "Заповніть електронну пошту та пароль.";
           loginMessage.style.color = "#991b1b";
           return;
         }
 
-        if (typeof loginUser !== "function") {
-          loginMessage.textContent = "Не знайдено функцію входу в storage.js.";
-          loginMessage.style.color = "#991b1b";
-          return;
-        }
-
-        const result = loginUser(email, password);
-        if (isAuthSuccess(result)) {
-          const user = result?.user || (typeof getCurrentUser === "function" ? getCurrentUser() : null);
+        const result = handleLogin(email, password);
+        if (result.success) {
           loginMessage.textContent = "Вхід виконано успішно! Перенаправлення...";
           loginMessage.style.color = "#166534";
-          const targetUrl = user?.role === "admin" ? "admin.html" : "index.html#home";
+          const targetUrl = result.user?.role === "admin" ? "admin.html" : "index.html#home";
           setTimeout(() => {
             window.location.assign(targetUrl);
-          }, 500);
+          }, 400);
         } else {
-          loginMessage.textContent = result?.message || "Невірний email або пароль.";
+          loginMessage.textContent = result.message;
           loginMessage.style.color = "#991b1b";
         }
       });
@@ -208,25 +287,16 @@
           return;
         }
 
-        if (typeof registerUser !== "function") {
-          registerMessage.textContent = "Не знайдено функцію реєстрації в storage.js.";
-          registerMessage.style.color = "#991b1b";
-          return;
-        }
-
-        const result = registerUser({ login, email, password });
-        if (isAuthSuccess(result)) {
-          if (typeof getCurrentUser === "function" && !getCurrentUser() && typeof loginUser === "function") {
-            loginUser(email, password);
-          }
+        const result = handleRegister({ login, email, password });
+        if (result.success) {
           registerMessage.textContent = "Реєстрація успішна! Виконується вхід...";
           registerMessage.style.color = "#166534";
           registerForm.reset();
           setTimeout(() => {
             window.location.assign("index.html#home");
-          }, 500);
+          }, 400);
         } else {
-          registerMessage.textContent = result?.message || "Помилка реєстрації.";
+          registerMessage.textContent = result.message;
           registerMessage.style.color = "#991b1b";
         }
       });

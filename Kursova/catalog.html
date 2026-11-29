@@ -5,127 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог товарів — Магазин «Портативна електроніка»</title>
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .filters-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .filter-field {
-      flex: 1 1 190px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 0;
-    }
-
-    .filter-field--search {
-      flex: 1.5 1 230px;
-    }
-
-    .filter-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 40px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .filter-check input {
-      width: auto;
-      margin: 0;
-    }
-
-    .catalog-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 16px 0 12px;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .cart-panel {
-      margin-top: 24px;
-    }
-
-    .cart-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      background: #f9fafb;
-    }
-
-    .cart-item-main {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .cart-thumb {
-      width: 60px;
-      height: 44px;
-      max-width: none !important;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid #e5e7eb;
-    }
-
-    .cart-qty-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .qty-btn {
-      width: 30px;
-      height: 30px;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      background: #ffffff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .qty-btn:hover {
-      background: #f3f4f6;
-    }
-
-    .cart-footer {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #e5e7eb;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .filter-field,
-      .filter-field--search {
-        flex: 1 1 100%;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="catalog.css">
 </head>
 <body>
   <div class="page-wrapper">
@@ -199,17 +79,19 @@
           <a href="#cartSection" class="btn btn-secondary btn-sm">Кошик (<span id="barCartCount">0</span>)</a>
         </div>
 
-        <div class="products-grid" id="catalogGrid"></div>
+        <div class="catalog-layout">
+          <div class="products-grid" id="catalogGrid"></div>
 
-        <section class="info-card cart-panel" id="cartSection">
-          <h2>Кошик</h2>
-          <div id="cartItemsBox"></div>
-          <div class="cart-footer">
-            <strong id="cartTotalText">Разом: 0 грн</strong>
-            <button type="button" id="clearCartBtn" class="btn btn-secondary btn-sm">Очистити кошик</button>
-          </div>
-          <p id="cartMessage" style="margin-top: 10px; font-weight: 600;"></p>
-        </section>
+          <aside class="info-card cart-panel" id="cartSection">
+            <h2>Кошик</h2>
+            <div id="cartItemsBox"></div>
+            <div class="cart-footer">
+              <strong id="cartTotalText">Разом: 0 грн</strong>
+              <button type="button" id="clearCartBtn" class="btn btn-secondary btn-sm">Очистити кошик</button>
+            </div>
+            <p id="cartMessage" style="margin-top: 10px; font-weight: 600; font-size: 0.9rem;"></p>
+          </aside>
+        </div>
       </section>
     </main>
 
@@ -220,93 +102,6 @@
 
   <script src="storage.js"></script>
   <script>
-    const DEFAULT_CATEGORIES = [
-      { id: "smartphones", name: "Смартфони, планшети та ПК" },
-      { id: "audio", name: "Аудіо, відео та ТБ" },
-      { id: "power", name: "Живлення та мережа" },
-      { id: "gaming", name: "Ігри та гаджети" }
-    ];
-
-    const DEFAULT_PRODUCTS = [
-      {
-        id: 1,
-        name: "Xiaomi PowerBank 20000mAh FastCharge",
-        categoryId: "power",
-        manufacturer: "Xiaomi",
-        price: 1850,
-        stock: 12,
-        isNew: false,
-        image: "images/powerbank.jpg",
-        description: "Ємний повербанк зі швидкою зарядкою для смартфонів, планшетів та інших гаджетів у дорозі."
-      },
-      {
-        id: 13,
-        name: "Портативний телевізор SmartTV Mini 14\"",
-        categoryId: "audio",
-        manufacturer: "Samsung",
-        price: 8900,
-        stock: 6,
-        isNew: true,
-        image: "images/TV1.jpg",
-        description: "Компактний портативний телевізор з чітким екраном, вбудованими динаміками та зручним підключенням."
-      },
-      {
-        id: 14,
-        name: "Портативний телевізор TravelScreen 17\"",
-        categoryId: "audio",
-        manufacturer: "LG",
-        price: 10600,
-        stock: 4,
-        isNew: true,
-        image: "images/TV2.jpg",
-        description: "Мобільний телевізор для кухні, дачі чи поїздок із підтримкою цифрового ТБ та медіаплеєра."
-      },
-      {
-        id: 15,
-        name: "Міні-ПК Apple Compact Mini",
-        categoryId: "smartphones",
-        manufacturer: "Apple",
-        price: 24500,
-        stock: 5,
-        isNew: true,
-        image: "images/comp.jpg",
-        description: "Компактний настільний міні-ПК Apple з тихою роботою, високою продуктивністю та акуратним корпусом."
-      },
-      {
-        id: 16,
-        name: "Смартфон Google Pixel Pro",
-        categoryId: "smartphones",
-        manufacturer: "Google",
-        price: 26900,
-        stock: 8,
-        isNew: true,
-        image: "images/phone.jpg",
-        description: "Сучасний смартфон із фірмовою горизонтальною панеллю камер, плавним дисплеєм та розумною обробкою фото."
-      },
-      {
-        id: 17,
-        name: "Бездротова миша AirClick M1",
-        categoryId: "gaming",
-        manufacturer: "Logitech",
-        price: 1350,
-        stock: 14,
-        isNew: true,
-        image: "images/mouse1.jpg",
-        description: "Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш."
-      },
-      {
-        id: 18,
-        name: "Чорна бездротова миша Logitech Dark M2",
-        categoryId: "gaming",
-        manufacturer: "Logitech",
-        price: 1590,
-        stock: 9,
-        isNew: true,
-        image: "images/mouse2.jpg",
-        description: "Компактна чорна бездротова миша для зручної роботи з ноутбуком удома та в поїздках."
-      }
-    ];
-
     function normalizePowerbank(product) {
       if (!product) return product;
       const isAnkerPowerbank =
@@ -321,11 +116,9 @@
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
-      try {
-        if (typeof initializeDatabase === "function") {
-          await initializeDatabase();
-        }
-      } catch (_) {}
+      if (typeof initializeDatabase === "function") {
+        await initializeDatabase();
+      }
 
       const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
       if (!currentUser) return;
@@ -340,53 +133,14 @@
 
       document.getElementById("logoutLink")?.addEventListener("click", (e) => {
         e.preventDefault();
-        if (typeof logoutCurrentUser === "function") {
-          logoutCurrentUser();
-        }
+        if (typeof logoutCurrentUser === "function") logoutCurrentUser();
         window.location.href = "index.html#home";
       });
 
-      let categories = typeof getCategories === "function" ? getCategories() : [];
-      let products = typeof getProducts === "function" ? getProducts() : [];
-
-      try {
-        const res = await fetch("database.json");
-        if (res.ok) {
-          const db = await res.json();
-          if ((!Array.isArray(categories) || categories.length === 0) && Array.isArray(db.categories)) {
-            categories = db.categories;
-          }
-          if (Array.isArray(db.products) && db.products.length > 0) {
-            const existingIds = new Set(products.map((p) => Number(p.id)));
-            db.products.forEach((p) => {
-              if (!existingIds.has(Number(p.id))) {
-                products.push(p);
-              }
-            });
-          }
-        }
-      } catch (_) {}
-
-      if (!Array.isArray(categories) || categories.length === 0) {
-        categories = [...DEFAULT_CATEGORIES];
-      }
-
-      if (!Array.isArray(products) || products.length === 0) {
-        products = [...DEFAULT_PRODUCTS];
-      } else {
-        const existingIds = new Set(products.map((p) => Number(p.id)));
-        DEFAULT_PRODUCTS.forEach((item) => {
-          if (!existingIds.has(Number(item.id))) {
-            products.push(item);
-          }
-        });
-      }
-
-      products = products.map(normalizePowerbank);
+      const categories = typeof getCategories === "function" ? getCategories() : [];
+      let products = (typeof getProducts === "function" ? getProducts() : []).map(normalizePowerbank);
       products.sort((a, b) => Number(Boolean(b?.isNew)) - Number(Boolean(a?.isNew)));
-      if (typeof saveProducts === "function") {
-        saveProducts(products);
-      }
+      if (typeof saveProducts === "function") saveProducts(products);
 
       const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
       const categoryFilter = document.getElementById("categoryFilter");
@@ -443,16 +197,18 @@
               <div class="cart-item-main">
                 <img src="${product.image}" alt="${product.name}" class="cart-thumb">
                 <div>
-                  <strong>${product.name}</strong>
-                  <div style="font-size: 0.86rem; color: #4b5563;">
+                  <div style="font-weight: 700; font-size: 0.9rem;">${product.name}</div>
+                  <div style="font-size: 0.82rem; color: #4b5563;">
                     ${price.toLocaleString("uk-UA")} грн × ${qty} = ${lineSum.toLocaleString("uk-UA")} грн
                   </div>
                 </div>
               </div>
               <div class="cart-qty-group">
-                <button type="button" class="qty-btn" data-dec="${product.id}">−</button>
-                <span style="min-width: 24px; text-align: center; font-weight: 700;">${qty}</span>
-                <button type="button" class="qty-btn" data-inc="${product.id}">+</button>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <button type="button" class="qty-btn" data-dec="${product.id}">−</button>
+                  <span style="min-width: 20px; text-align: center; font-weight: 700;">${qty}</span>
+                  <button type="button" class="qty-btn" data-inc="${product.id}">+</button>
+                </div>
                 <button type="button" class="btn btn-secondary btn-sm" data-rem="${product.id}">Видалити</button>
               </div>
             </div>
@@ -464,9 +220,7 @@
         cartItemsBox.querySelectorAll("[data-dec]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const cur = cart.find((x) => Number(x.productId) === Number(btn.dataset.dec));
-            if (typeof updateCartItemQty === "function") {
-              updateCartItemQty(btn.dataset.dec, (cur?.qty || 1) - 1);
-            }
+            if (typeof updateCartItemQty === "function") updateCartItemQty(btn.dataset.dec, (cur?.qty || 1) - 1);
             cartMessage.textContent = "";
             renderCart();
           });
@@ -480,9 +234,7 @@
               cartMessage.textContent = "Досягнуто максимум наявного товару.";
               return;
             }
-            if (typeof updateCartItemQty === "function") {
-              updateCartItemQty(btn.dataset.inc, (cur?.qty || 0) + 1);
-            }
+            if (typeof updateCartItemQty === "function") updateCartItemQty(btn.dataset.inc, (cur?.qty || 0) + 1);
             cartMessage.textContent = "";
             renderCart();
           });
@@ -490,9 +242,7 @@
 
         cartItemsBox.querySelectorAll("[data-rem]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            if (typeof removeFromCart === "function") {
-              removeFromCart(btn.dataset.rem);
-            }
+            if (typeof removeFromCart === "function") removeFromCart(btn.dataset.rem);
             cartMessage.textContent = "";
             renderCart();
           });
@@ -549,7 +299,12 @@
           `;
 
           card.querySelector("[data-info]")?.addEventListener("click", () => {
-            alert(`${product.name}\n\n${product.description}\n\nЦіна: ${Number(product.price).toLocaleString("uk-UA")} грн\nВ наявності: ${stock} шт.`);
+            alert(`${product.name}
+
+${product.description}
+
+Ціна: ${Number(product.price).toLocaleString("uk-UA")} грн
+В наявності: ${stock} шт.`);
           });
 
           card.querySelector("[data-add]")?.addEventListener("click", () => {
@@ -564,9 +319,7 @@
       }
 
       document.getElementById("clearCartBtn")?.addEventListener("click", () => {
-        if (typeof clearCart === "function") {
-          clearCart();
-        }
+        if (typeof clearCart === "function") clearCart();
         cartMessage.textContent = "Кошик очищено.";
         renderCart();
       });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> Каталог товарів — Магазин «Портативна електроніка»</title>
+  <title>Каталог товарів — Магазин «Портативна електроніка»</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,57 +12,70 @@
       <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
       <div class="header-overlay">
         <h1>Магазин «Портативна електроніка»</h1>
-        <p class="header-subtitle">Каталог товарів, пошук та фільтрація</p>
+        <p class="header-subtitle">Сучасні гаджети, мобільні аксесуари та автономна техніка</p>
       </div>
     </header>
 
     <nav class="main-nav">
       <ul class="nav-list">
-        <li><a href="index.html">Головна</a></li>
-        <li><a href="index.html#about-section">Про нас</a></li>
-        <li><a href="#" id="navCatalogNewLink">Новинки</a></li>
-        <li><a href="catalog.html" class="active" id="navCatalogAllLink">Каталог товарів</a></li>
+        <li><a href="index.html#home">Головна</a></li>
+        <li><a href="index.html#about">Про нас</a></li>
+        <li><a href="index.html#new">Новинки</a></li>
+        <li><a href="catalog.html" class="active">Каталог товарів</a></li>
         <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
-        <li><a href="#" id="logoutLink">Вийти</a></li>
-        <li class="nav-user-badge" id="userBadge"></li>
+        <li id="navAuthItem"><a href="auth.html">Вхід / Реєстрація</a></li>
+        <li id="navLogoutItem" class="hidden"><a href="#" id="logoutLink">Вийти</a></li>
       </ul>
     </nav>
 
     <main class="main-content">
-      <!-- Пошук та фільтри -->
-      <section class="catalog-toolbar" aria-label="Пошук і фільтрація товарів">
-        <div class="form-group">
-          <label for="searchNameInput">Пошук за назвою товару:</label>
-          <input type="text" id="searchNameInput" placeholder="Наприклад: Смартфон, PowerBank, Anker...">
-        </div>
-
-        <div class="form-group">
-          <label for="categoryFilterSelect">Категорія товару:</label>
-          <select id="categoryFilterSelect">
-            <option value="all">Усі категорії</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="manufacturerFilterSelect">Виробник:</label>
-          <select id="manufacturerFilterSelect">
-            <option value="all">Усі виробники</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Скинути</button>
+      <section class="info-card" id="guestCatalogBox" class="hidden">
+        <h2>Каталог товарів</h2>
+        <p class="access-notice">
+          Статус: ви переглядаєте сайт як гість. Перегляд каталогу товарів, пошук і фільтрація доступні лише після входу в систему.
+        </p>
+        <div class="info-actions">
+          <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
         </div>
       </section>
 
-      <div class="catalog-meta">
-        <span id="catalogResultsCount">Знайдено товарів: 0</span>
-        <span id="activeFiltersSummary"></span>
-      </div>
+      <section id="catalogContent" class="hidden">
+        <div class="info-card">
+          <h2>Каталог товарів</h2>
 
-      <!-- Сітка товарів -->
-      <section class="products-grid" id="productsGrid" aria-label="Список товарів">
-        <!-- Картки рендеряться через catalog.js -->
+          <div class="form-group">
+            <label for="searchInput">Пошук за назвою товару:</label>
+            <input type="text" id="searchInput" placeholder="Наприклад: Смартфон, Міні-ПК, Телевізор...">
+          </div>
+
+          <div class="form-group">
+            <label for="categoryFilter">Категорія товару:</label>
+            <select id="categoryFilter">
+              <option value="all">Усі категорії</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="manufacturerFilter">Виробник:</label>
+            <select id="manufacturerFilter">
+              <option value="all">Усі виробники</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="onlyNewCheckbox" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="onlyNewCheckbox" style="width: auto;">
+              <span>Показувати лише новинки</span>
+            </label>
+          </div>
+
+          <div class="info-actions">
+            <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Скинути</button>
+          </div>
+        </div>
+
+        <p id="catalogCountText" style="margin: 16px 0 12px; font-weight: 600; color: #1f2937;"></p>
+        <div class="products-grid" id="catalogGrid"></div>
       </section>
     </main>
 
@@ -71,28 +84,290 @@
     </footer>
   </div>
 
-  <!-- Модальне вікно детальної інформації про товар -->
-  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрити вікно">&times;</button>
-      <div class="modal-body">
-        <img id="modalProductImage" src="images/smartphone.jpg" alt="">
-        <div class="modal-details">
-          <h2 id="modalProductTitle"></h2>
-          <ul class="modal-meta-list">
-            <li><strong>Категорія:</strong> <span id="modalProductCategory"></span></li>
-            <li><strong>Виробник:</strong> <span id="modalProductManufacturer"></span></li>
-            <li><strong>Ціна:</strong> <span id="modalProductPrice"></span></li>
-            <li><strong>Наявність:</strong> <span id="modalProductStock"></span></li>
-          </ul>
-          <p class="modal-description" id="modalProductDescription"></p>
-          <button type="button" class="btn btn-primary" id="modalOkBtn">Закрити</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script src="storage.js"></script>
-  <script src="catalog.js"></script>
+  <script>
+    const FALLBACK_CATEGORIES = [
+      { id: "smartphones", name: "Смартфони, планшети та ПК" },
+      { id: "audio", name: "Аудіо, відео та ТБ" },
+      { id: "power", name: "Живлення та мережа" },
+      { id: "gaming", name: "Ігри та гаджети" }
+    ];
+
+    const EXTRA_NEW_PRODUCTS = [
+      {
+        id: 13,
+        name: "Портативний телевізор SmartTV Mini 14\"",
+        categoryId: "audio",
+        manufacturer: "Samsung",
+        price: 8900,
+        stock: 6,
+        isNew: true,
+        image: "images/TV1.jpg",
+        description: "Компактний портативний телевізор з чітким екраном, вбудованими динаміками та зручним підключенням."
+      },
+      {
+        id: 14,
+        name: "Портативний телевізор TravelScreen 17\"",
+        categoryId: "audio",
+        manufacturer: "LG",
+        price: 10600,
+        stock: 4,
+        isNew: true,
+        image: "images/TV2.jpg",
+        description: "Мобільний телевізор для кухні, дачі чи поїздок із підтримкою цифрового ТБ та медіаплеєра."
+      },
+      {
+        id: 15,
+        name: "Міні-ПК CompactBox Pro",
+        categoryId: "smartphones",
+        manufacturer: "ASUS",
+        price: 16800,
+        stock: 5,
+        isNew: true,
+        image: "images/comp.jpg",
+        description: "Надкомпактний комп'ютер для роботи, навчання та мультимедіа з низьким енергоспоживанням."
+      },
+      {
+        id: 16,
+        name: "Смартфон EdgePhone X1",
+        categoryId: "smartphones",
+        manufacturer: "Xiaomi",
+        price: 14200,
+        stock: 8,
+        isNew: true,
+        image: "images/phone.jpg",
+        description: "Сучасний смартфон із плавним дисплеєм, швидким процесором та ємною батареєю."
+      },
+      {
+        id: 17,
+        name: "Бездротова миша AirClick M1",
+        categoryId: "gaming",
+        manufacturer: "Logitech",
+        price: 1350,
+        stock: 14,
+        isNew: true,
+        image: "images/mouse1.jpg",
+        description: "Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш."
+      },
+      {
+        id: 18,
+        name: "Портативна миша GlidePro M2",
+        categoryId: "gaming",
+        manufacturer: "ASUS",
+        price: 1590,
+        stock: 9,
+        isNew: true,
+        image: "images/mouse2.jpg",
+        description: "Легка компактна миша для роботи з ноутбуком у дорозі та вдома."
+      }
+    ];
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        if (typeof initializeDatabase === "function") {
+          await initializeDatabase();
+        }
+      } catch (_) {}
+
+      const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+      const guestCatalogBox = document.getElementById("guestCatalogBox");
+      const catalogContent = document.getElementById("catalogContent");
+      const navAuthItem = document.getElementById("navAuthItem");
+      const navLogoutItem = document.getElementById("navLogoutItem");
+      const navAdminItem = document.getElementById("navAdminItem");
+
+      if (!currentUser) {
+        guestCatalogBox.classList.remove("hidden");
+        catalogContent.classList.add("hidden");
+        return;
+      }
+
+      guestCatalogBox.classList.add("hidden");
+      catalogContent.classList.remove("hidden");
+      navAuthItem?.classList.add("hidden");
+      navLogoutItem?.classList.remove("hidden");
+      if (currentUser.role === "admin") {
+        navAdminItem?.classList.remove("hidden");
+      }
+
+      document.getElementById("logoutLink")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (typeof logoutCurrentUser === "function") {
+          logoutCurrentUser();
+        }
+        window.location.href = "index.html#home";
+      });
+
+      let products = typeof getProducts === "function" ? getProducts() : [];
+      let categories = typeof getCategories === "function" ? getCategories() : [];
+
+      try {
+        const res = await fetch("database.json");
+        if (res.ok) {
+          const db = await res.json();
+          if (Array.isArray(db.categories) && db.categories.length > 0) {
+            categories = db.categories;
+          }
+          if (Array.isArray(db.products) && db.products.length > 0) {
+            const existingById = new Map(products.map((p) => [p.id, p]));
+            db.products.forEach((p) => {
+              if (!existingById.has(p.id)) {
+                products.push(p);
+              }
+            });
+          }
+        }
+      } catch (_) {}
+
+      const existingIds = new Set(products.map((p) => p.id));
+      EXTRA_NEW_PRODUCTS.forEach((item) => {
+        if (!existingIds.has(item.id)) {
+          products.push(item);
+        }
+      });
+
+      if (typeof saveProducts === "function" && products.length > 0) {
+        saveProducts(products);
+      }
+
+      const finalCategories = Array.isArray(categories) && categories.length > 0
+        ? categories
+        : FALLBACK_CATEGORIES;
+      const categoryMap = new Map(finalCategories.map((c) => [c.id, c.name]));
+
+      const categoryFilter = document.getElementById("categoryFilter");
+      finalCategories.forEach((cat) => {
+        const option = document.createElement("option");
+        option.value = cat.id;
+        option.textContent = cat.name;
+        categoryFilter.appendChild(option);
+      });
+
+      const manufacturerFilter = document.getElementById("manufacturerFilter");
+      const manufacturers = [...new Set(products.map((p) => p.manufacturer).filter(Boolean))].sort();
+      manufacturers.forEach((man) => {
+        const option = document.createElement("option");
+        option.value = man;
+        option.textContent = man;
+        manufacturerFilter.appendChild(option);
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      const onlyNewCheckbox = document.getElementById("onlyNewCheckbox");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const catalogGrid = document.getElementById("catalogGrid");
+      const catalogCountText = document.getElementById("catalogCountText");
+
+      function renderCatalog() {
+        const query = searchInput.value.trim().toLowerCase();
+        const selectedCat = categoryFilter.value;
+        const selectedMan = manufacturerFilter.value;
+        const onlyNew = onlyNewCheckbox.checked;
+
+        const filtered = products.filter((p) => {
+          const matchName = !query || String(p.name || "").toLowerCase().includes(query) ||
+            String(p.description || "").toLowerCase().includes(query);
+          const matchCat = selectedCat === "all" || p.categoryId === selectedCat;
+          const matchMan = selectedMan === "all" || p.manufacturer === selectedMan;
+          const matchNew = !onlyNew || Boolean(p.isNew);
+          return matchName && matchCat && matchMan && matchNew;
+        });
+
+        catalogCountText.textContent = `Знайдено товарів: ${filtered.length}`;
+        catalogGrid.innerHTML = "";
+
+        if (filtered.length === 0) {
+          catalogGrid.innerHTML = `<div class="info-card"><p>За обраними параметрами товарів не знайдено.</p></div>`;
+          return;
+        }
+
+        filtered.forEach((product) => {
+          const card = document.createElement("article");
+          card.className = "product-card";
+
+          const badges = document.createElement("div");
+          badges.className = "product-badges";
+
+          if (product.isNew) {
+            const newBadge = document.createElement("span");
+            newBadge.className = "badge";
+            newBadge.textContent = "Новинка";
+            badges.appendChild(newBadge);
+          }
+
+          const catBadge = document.createElement("span");
+          catBadge.className = "badge badge-category";
+          catBadge.textContent = categoryMap.get(product.categoryId) || product.categoryId;
+          badges.appendChild(catBadge);
+
+          if (product.manufacturer) {
+            const manBadge = document.createElement("span");
+            manBadge.className = "badge badge-manufacturer";
+            manBadge.textContent = product.manufacturer;
+            badges.appendChild(manBadge);
+          }
+
+          const img = document.createElement("img");
+          img.src = product.image;
+          img.alt = product.name;
+
+          const title = document.createElement("h3");
+          title.className = "product-title";
+          title.textContent = product.name;
+
+          const desc = document.createElement("p");
+          desc.className = "product-short-desc";
+          desc.textContent = product.description;
+
+          const stockEl = document.createElement("p");
+          stockEl.style.fontSize = "0.88rem";
+          stockEl.style.color = "#4b5563";
+          stockEl.textContent = `В наявності: ${product.stock ?? 0} шт.`;
+
+          const footer = document.createElement("div");
+          footer.className = "product-footer";
+
+          const priceEl = document.createElement("span");
+          priceEl.className = "product-price";
+          priceEl.textContent = `${Number(product.price).toLocaleString("uk-UA")} грн`;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-primary btn-sm";
+          btn.textContent = "Детальніше";
+          btn.addEventListener("click", () => {
+            alert(`${product.name}\n\n${product.description}\n\nЦіна: ${Number(product.price).toLocaleString("uk-UA")} грн\nВ наявності: ${product.stock ?? 0} шт.`);
+          });
+
+          footer.appendChild(priceEl);
+          footer.appendChild(btn);
+
+          card.appendChild(badges);
+          card.appendChild(img);
+          card.appendChild(title);
+          card.appendChild(desc);
+          card.appendChild(stockEl);
+          card.appendChild(footer);
+
+          catalogGrid.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener("input", renderCatalog);
+      categoryFilter.addEventListener("change", renderCatalog);
+      manufacturerFilter.addEventListener("change", renderCatalog);
+      onlyNewCheckbox.addEventListener("change", renderCatalog);
+
+      resetFiltersBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        categoryFilter.value = "all";
+        manufacturerFilter.value = "all";
+        onlyNewCheckbox.checked = false;
+        renderCatalog();
+      });
+
+      renderCatalog();
+    });
+  </script>
 </body>
 </html>

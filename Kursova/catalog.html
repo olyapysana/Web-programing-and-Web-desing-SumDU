@@ -101,7 +101,7 @@
           <div class="filters-bar">
             <div class="form-group filter-field filter-field--search">
               <label for="searchInput">Пошук за назвою:</label>
-              <input type="text" id="searchInput" placeholder="Смартфон, Pixel, Logitech...">
+              <input type="text" id="searchInput" placeholder="Смартфон, Pixel, Logitech, Xiaomi...">
             </div>
 
             <div class="form-group filter-field">
@@ -217,6 +217,23 @@
       }
     ];
 
+    function normalizeProductBrand(product) {
+      if (!product || typeof product !== "object") return product;
+      const nameStr = String(product.name || "");
+      const manStr = String(product.manufacturer || "");
+      if (
+        (manStr.toLowerCase() === "anker" && /powerbank|павербанк|акумулятор/i.test(nameStr)) ||
+        /powerbank\s*20000mah\s*fastcharge/i.test(nameStr)
+      ) {
+        return {
+          ...product,
+          manufacturer: "Xiaomi",
+          name: nameStr.replace(/^Anker\s+/i, "") || "Xiaomi PowerBank 20000mAh FastCharge"
+        };
+      }
+      return product;
+    }
+
     document.addEventListener("DOMContentLoaded", async () => {
       try {
         if (typeof initializeDatabase === "function") {
@@ -273,6 +290,8 @@
           }
         }
       } catch (_) {}
+
+      products = products.map(normalizeProductBrand);
 
       const updatedById = new Map(EXTRA_NEW_PRODUCTS.map((item) => [item.id, item]));
       products = products.map((p) => (updatedById.has(p.id) ? updatedById.get(p.id) : p));

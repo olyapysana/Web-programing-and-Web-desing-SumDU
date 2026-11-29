@@ -1,7 +1,6 @@
 {
   "categories": [
-    { "id": "smartphones", "name": "Смартфони та планшети" },
-    { "id": "computers", "name": "Ноутбуки та міні-ПК" },
+    { "id": "smartphones", "name": "Смартфони, планшети та ПК" },
     { "id": "audio", "name": "Аудіо, відео та ТБ" },
     { "id": "power", "name": "Живлення та мережа" },
     { "id": "gaming", "name": "Ігри та гаджети" }
@@ -21,7 +20,7 @@
     {
       "id": 2,
       "name": "Ноутбук VivoBook Go 15",
-      "categoryId": "computers",
+      "categoryId": "smartphones",
       "manufacturer": "ASUS",
       "price": 21900,
       "stock": 4,
@@ -164,7 +163,7 @@
     {
       "id": 15,
       "name": "Міні-ПК CompactBox Pro",
-      "categoryId": "computers",
+      "categoryId": "smartphones",
       "manufacturer": "ASUS",
       "price": 16800,
       "stock": 5,

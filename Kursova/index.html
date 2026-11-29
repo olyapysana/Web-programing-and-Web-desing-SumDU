@@ -11,7 +11,7 @@
     <header class="site-header">
       <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
       <div class="header-overlay">
-        <h1>Магазин «Портативна  електроніка»</h1>
+        <h1>Магазин «Портативна електроніка»</h1>
         <p class="header-subtitle">Сучасні гаджети, мобільні аксесуари та автономна техніка</p>
       </div>
     </header>
@@ -119,27 +119,32 @@
             </div>
           </div>
 
-          <!-- 4 картки напрямків на головній -->
+          <!-- 5 карток напрямків на головній -->
           <div class="preview-grid">
             <div class="preview-item">
-              <img src="images/tab1.jpg" alt="Смартфони, планшети та ПК">
-              <h3>Смартфони, планшети та ПК</h3>
-              <p>Сучасні технології зв'язку та роботи: смартфони, планшети, ноутбуки та міні-ПК для навчання, роботи й щоденних задач.</p>
+              <img src="images/tab1.jpg" alt="Смартфони та планшети">
+              <h3>Смартфони та планшети</h3>
+              <p>Сучасні смартфони та планшети для зв'язку, навчання, читання й мобільної роботи</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab2.jpg" alt="Аудіо, відео та ТБ">
+              <img src="images/tab2.jpg" alt="Ноутбуки та міні-ПК">
+              <h3>Ноутбуки та міні-ПК</h3>
+              <p>Легкі ноутбуки та компактні міні-ПК для навчання, офісних і щоденних задач</p>
+            </div>
+            <div class="preview-item">
+              <img src="images/tab3.jpg" alt="Аудіо, відео та ТБ">
               <h3>Аудіо, відео та ТБ</h3>
-              <p>Чистий звук та мобільне відео: бездротове аудіо, портативні телевізори, екшн-камери та компактні медіапристрої.</p>
+              <p>Бездротове аудіо, портативні телевізори, екшн-камери та компактні медіапристрої</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab3.jpg" alt="Живлення та мережа">
+              <img src="images/tab4.jpg" alt="Живлення та мережа">
               <h3>Живлення та мережа</h3>
-              <p>Автономність у будь-якій поїздці: павербанки, сонячні панелі та кишенькові роутери для роботи й поїздок.</p>
+              <p>Павербанки, сонячні панелі та кишенькові роутери для роботи й поїздок</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab4.jpg" alt="Ігри та гаджети">
+              <img src="images/tab5.jpg" alt="Ігри та гаджети">
               <h3>Ігри та гаджети</h3>
-              <p>Розумні пристрої та периферія: смарт-годинники, портативні консолі, проєктори та периферія.</p>
+              <p>Смарт-годинники, портативні консолі, проєктори та периферія</p>
             </div>
           </div>
         </section>
@@ -279,8 +284,11 @@
       const initialHash = window.location.hash.replace("#", "");
       showSectionView(initialHash);
 
-      // Рендер новинок
+      // Рендер новинок із відповідною категорією та виробником
       const products = getProducts();
+      const categories = typeof getCategories === "function" ? getCategories() : [];
+      const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
+
       const newProducts = products.filter((p) => p.isNew);
       const newGrid = document.getElementById("newArrivalsGrid");
 
@@ -291,14 +299,19 @@
         const badges = document.createElement("div");
         badges.className = "product-badges";
 
+        const newBadge = document.createElement("span");
+        newBadge.className = "badge";
+        newBadge.textContent = "Новинка";
+
         const catBadge = document.createElement("span");
-        catBadge.className = "badge";
-        catBadge.textContent = "Новинка";
+        catBadge.className = "badge badge-category";
+        catBadge.textContent = categoryMap.get(product.categoryId) || product.categoryId;
 
         const manBadge = document.createElement("span");
         manBadge.className = "badge badge-manufacturer";
         manBadge.textContent = product.manufacturer;
 
+        badges.appendChild(newBadge);
         badges.appendChild(catBadge);
         badges.appendChild(manBadge);
 

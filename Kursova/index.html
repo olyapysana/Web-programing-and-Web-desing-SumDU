@@ -430,6 +430,8 @@
         ind.addEventListener("click", () => showSlide(Number(ind.dataset.slide || 0)));
       });
 
+      // Таби tab1 - tab4 (делегування кліку, щоб перемикалися незалежно від внутрішніх елементів)
+      const categoryTabsGrid = document.getElementById("categoryTabsGrid");
       const tabCards = Array.from(document.querySelectorAll("#categoryTabsGrid .preview-item"));
       const tabDetailTitle = document.getElementById("tabDetailTitle");
       const tabDetailDesc = document.getElementById("tabDetailDesc");
@@ -444,13 +446,16 @@
         if (tabDetailTitle) tabDetailTitle.textContent = info.title;
         if (tabDetailDesc) tabDetailDesc.textContent = info.desc;
         if (tabCatalogLink) {
-          tabCatalogLink.href = currentUser ? "catalog.html" : "auth.html";
-          tabCatalogLink.textContent = currentUser ? "Перейти в каталог" : "Увійти для перегляду каталогу";
+          const targetUrl = currentUser ? `catalog.html?category=${encodeURIComponent(info.category)}` : "auth.html";
+          tabCatalogLink.setAttribute("href", targetUrl);
+          tabCatalogLink.textContent = currentUser ? "Відкрити в каталозі" : "Увійти для перегляду каталогу";
         }
       }
 
-      tabCards.forEach((card) => {
-        card.addEventListener("click", () => selectTab(card.dataset.tab));
+      categoryTabsGrid?.addEventListener("click", (e) => {
+        const card = e.target.closest(".preview-item");
+        if (!card || !categoryTabsGrid.contains(card)) return;
+        selectTab(card.dataset.tab);
       });
       selectTab("tab1");
 

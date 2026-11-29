@@ -220,6 +220,93 @@
 
   <script src="storage.js"></script>
   <script>
+    const DEFAULT_CATEGORIES = [
+      { id: "smartphones", name: "Смартфони, планшети та ПК" },
+      { id: "audio", name: "Аудіо, відео та ТБ" },
+      { id: "power", name: "Живлення та мережа" },
+      { id: "gaming", name: "Ігри та гаджети" }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: "Xiaomi PowerBank 20000mAh FastCharge",
+        categoryId: "power",
+        manufacturer: "Xiaomi",
+        price: 1850,
+        stock: 12,
+        isNew: false,
+        image: "images/powerbank.jpg",
+        description: "Ємний повербанк зі швидкою зарядкою для смартфонів, планшетів та інших гаджетів у дорозі."
+      },
+      {
+        id: 13,
+        name: "Портативний телевізор SmartTV Mini 14\"",
+        categoryId: "audio",
+        manufacturer: "Samsung",
+        price: 8900,
+        stock: 6,
+        isNew: true,
+        image: "images/TV1.jpg",
+        description: "Компактний портативний телевізор з чітким екраном, вбудованими динаміками та зручним підключенням."
+      },
+      {
+        id: 14,
+        name: "Портативний телевізор TravelScreen 17\"",
+        categoryId: "audio",
+        manufacturer: "LG",
+        price: 10600,
+        stock: 4,
+        isNew: true,
+        image: "images/TV2.jpg",
+        description: "Мобільний телевізор для кухні, дачі чи поїздок із підтримкою цифрового ТБ та медіаплеєра."
+      },
+      {
+        id: 15,
+        name: "Міні-ПК Apple Compact Mini",
+        categoryId: "smartphones",
+        manufacturer: "Apple",
+        price: 24500,
+        stock: 5,
+        isNew: true,
+        image: "images/comp.jpg",
+        description: "Компактний настільний міні-ПК Apple з тихою роботою, високою продуктивністю та акуратним корпусом."
+      },
+      {
+        id: 16,
+        name: "Смартфон Google Pixel Pro",
+        categoryId: "smartphones",
+        manufacturer: "Google",
+        price: 26900,
+        stock: 8,
+        isNew: true,
+        image: "images/phone.jpg",
+        description: "Сучасний смартфон із фірмовою горизонтальною панеллю камер, плавним дисплеєм та розумною обробкою фото."
+      },
+      {
+        id: 17,
+        name: "Бездротова миша AirClick M1",
+        categoryId: "gaming",
+        manufacturer: "Logitech",
+        price: 1350,
+        stock: 14,
+        isNew: true,
+        image: "images/mouse1.jpg",
+        description: "Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш."
+      },
+      {
+        id: 18,
+        name: "Чорна бездротова миша Logitech Dark M2",
+        categoryId: "gaming",
+        manufacturer: "Logitech",
+        price: 1590,
+        stock: 9,
+        isNew: true,
+        image: "images/mouse2.jpg",
+        description: "Компактна чорна бездротова миша для зручної роботи з ноутбуком удома та в поїздках."
+      }
+    ];
+
     function normalizePowerbank(product) {
       if (!product) return product;
       const isAnkerPowerbank =
@@ -234,9 +321,11 @@
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
-      if (typeof initializeDatabase === "function") {
-        await initializeDatabase();
-      }
+      try {
+        if (typeof initializeDatabase === "function") {
+          await initializeDatabase();
+        }
+      } catch (_) {}
 
       const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
       if (!currentUser) return;
@@ -257,8 +346,43 @@
         window.location.href = "index.html#home";
       });
 
-      const categories = typeof getCategories === "function" ? getCategories() : [];
-      let products = (typeof getProducts === "function" ? getProducts() : []).map(normalizePowerbank);
+      let categories = typeof getCategories === "function" ? getCategories() : [];
+      let products = typeof getProducts === "function" ? getProducts() : [];
+
+      try {
+        const res = await fetch("database.json");
+        if (res.ok) {
+          const db = await res.json();
+          if ((!Array.isArray(categories) || categories.length === 0) && Array.isArray(db.categories)) {
+            categories = db.categories;
+          }
+          if (Array.isArray(db.products) && db.products.length > 0) {
+            const existingIds = new Set(products.map((p) => Number(p.id)));
+            db.products.forEach((p) => {
+              if (!existingIds.has(Number(p.id))) {
+                products.push(p);
+              }
+            });
+          }
+        }
+      } catch (_) {}
+
+      if (!Array.isArray(categories) || categories.length === 0) {
+        categories = [...DEFAULT_CATEGORIES];
+      }
+
+      if (!Array.isArray(products) || products.length === 0) {
+        products = [...DEFAULT_PRODUCTS];
+      } else {
+        const existingIds = new Set(products.map((p) => Number(p.id)));
+        DEFAULT_PRODUCTS.forEach((item) => {
+          if (!existingIds.has(Number(item.id))) {
+            products.push(item);
+          }
+        });
+      }
+
+      products = products.map(normalizePowerbank);
       products.sort((a, b) => Number(Boolean(b?.isNew)) - Number(Boolean(a?.isNew)));
       if (typeof saveProducts === "function") {
         saveProducts(products);

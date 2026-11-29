@@ -29,7 +29,7 @@
     </nav>
 
     <main class="main-content">
-      <section class="info-card" id="guestCatalogBox" class="hidden">
+      <section class="info-card" id="guestCatalogBox">
         <h2>Каталог товарів</h2>
         <p class="access-notice">
           Статус: ви переглядаєте сайт як гість. Перегляд каталогу товарів, пошук і фільтрація доступні лише після входу в систему.
@@ -226,6 +226,9 @@
         }
       });
 
+      // Новинки на початок списку
+      products.sort((a, b) => Number(Boolean(b?.isNew)) - Number(Boolean(a?.isNew)));
+
       if (typeof saveProducts === "function" && products.length > 0) {
         saveProducts(products);
       }
@@ -264,14 +267,16 @@
         const selectedMan = manufacturerFilter.value;
         const onlyNew = onlyNewCheckbox.checked;
 
-        const filtered = products.filter((p) => {
-          const matchName = !query || String(p.name || "").toLowerCase().includes(query) ||
-            String(p.description || "").toLowerCase().includes(query);
-          const matchCat = selectedCat === "all" || p.categoryId === selectedCat;
-          const matchMan = selectedMan === "all" || p.manufacturer === selectedMan;
-          const matchNew = !onlyNew || Boolean(p.isNew);
-          return matchName && matchCat && matchMan && matchNew;
-        });
+        const filtered = products
+          .filter((p) => {
+            const matchName = !query || String(p.name || "").toLowerCase().includes(query) ||
+              String(p.description || "").toLowerCase().includes(query);
+            const matchCat = selectedCat === "all" || p.categoryId === selectedCat;
+            const matchMan = selectedMan === "all" || p.manufacturer === selectedMan;
+            const matchNew = !onlyNew || Boolean(p.isNew);
+            return matchName && matchCat && matchMan && matchNew;
+          })
+          .sort((a, b) => Number(Boolean(b?.isNew)) - Number(Boolean(a?.isNew)));
 
         catalogCountText.textContent = `Знайдено товарів: ${filtered.length}`;
         catalogGrid.innerHTML = "";

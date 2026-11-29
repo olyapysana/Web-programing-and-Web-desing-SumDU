@@ -38,10 +38,6 @@
         <!-- Форма входу -->
         <section id="loginSection" class="auth-box">
           <h2>Вхід до облікового запису</h2>
-          <p class="auth-hint">
-            Тестові акаунти: адмін — <strong>admin@electronics.ua</strong> / <strong>Admin123</strong>,
-            користувач — <strong>olga@electronics.ua</strong> / <strong>User123</strong>
-          </p>
 
           <form id="loginForm" novalidate>
             <div class="form-group">
@@ -156,8 +152,8 @@
             loginMessage.textContent = "Вхід виконано успішно! Перенаправлення...";
             loginMessage.style.color = "#166534";
             setTimeout(() => {
-              window.location.href = result.user?.role === "admin" ? "admin.html" : "catalog.html";
-            }, 500);
+              window.location.href = result.user?.role === "admin" ? "admin.html" : "index.html#home";
+            }, 400);
           } else {
             loginMessage.textContent = result?.message || "Невірний email або пароль.";
             loginMessage.style.color = "#991b1b";
@@ -198,9 +194,15 @@
         if (typeof registerUser === "function") {
           const result = registerUser({ login, email, password });
           if (result && result.success) {
-            registerMessage.textContent = "Реєстрація успішна! Тепер ви можете увійти.";
+            if (typeof getCurrentUser === "function" && !getCurrentUser() && typeof loginUser === "function") {
+              loginUser(email, password);
+            }
+            registerMessage.textContent = "Реєстрація успішна! Виконується вхід...";
             registerMessage.style.color = "#166534";
             registerForm.reset();
+            setTimeout(() => {
+              window.location.href = "index.html#home";
+            }, 400);
           } else {
             registerMessage.textContent = result?.message || "Помилка реєстрації.";
             registerMessage.style.color = "#991b1b";

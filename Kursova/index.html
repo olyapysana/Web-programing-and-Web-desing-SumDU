@@ -119,30 +119,25 @@
             </div>
           </div>
 
-          <!-- 5 карток напрямків на головній -->
+          <!-- 4 картки категорій на головній -->
           <div class="preview-grid">
             <div class="preview-item">
-              <img src="images/tab1.jpg" alt="Смартфони та планшети">
-              <h3>Смартфони та планшети</h3>
-              <p>Сучасні смартфони та планшети для зв'язку, навчання, читання й мобільної роботи</p>
+              <img src="images/tab1.jpg" alt="Смартфони, планшети та ПК">
+              <h3>Смартфони, планшети та ПК</h3>
+              <p>Смартфони, планшети, ноутбуки та міні-ПК для навчання, роботи й щоденних задач</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab2.jpg" alt="Ноутбуки та міні-ПК">
-              <h3>Ноутбуки та міні-ПК</h3>
-              <p>Легкі ноутбуки та компактні міні-ПК для навчання, офісних і щоденних задач</p>
-            </div>
-            <div class="preview-item">
-              <img src="images/tab3.jpg" alt="Аудіо, відео та ТБ">
+              <img src="images/tab2.jpg" alt="Аудіо, відео та ТБ">
               <h3>Аудіо, відео та ТБ</h3>
               <p>Бездротове аудіо, портативні телевізори, екшн-камери та компактні медіапристрої</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab4.jpg" alt="Живлення та мережа">
+              <img src="images/tab3.jpg" alt="Живлення та мережа">
               <h3>Живлення та мережа</h3>
               <p>Павербанки, сонячні панелі та кишенькові роутери для роботи й поїздок</p>
             </div>
             <div class="preview-item">
-              <img src="images/tab5.jpg" alt="Ігри та гаджети">
+              <img src="images/tab4.jpg" alt="Ігри та гаджети">
               <h3>Ігри та гаджети</h3>
               <p>Смарт-годинники, портативні консолі, проєктори та периферія</p>
             </div>
@@ -284,7 +279,7 @@
       const initialHash = window.location.hash.replace("#", "");
       showSectionView(initialHash);
 
-      // Рендер новинок із відповідною категорією та виробником
+      // Рендер новинок
       const products = getProducts();
       const categories = typeof getCategories === "function" ? getCategories() : [];
       const categoryMap = new Map(categories.map((c) => [c.id, c.name]));

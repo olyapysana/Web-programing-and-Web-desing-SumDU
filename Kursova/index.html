@@ -1,44 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Магазин «Портативна електроніка»</title>
+  <title>Головна — Магазин «Портативна електроніка»</title>
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .preview-item {
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .preview-item:hover {
-      transform: translateY(-2px);
-    }
-
-    .preview-item.active-tab {
-      outline: 2px solid #1f2937;
-      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12);
-    }
-
-    .tab-detail-panel {
-      margin-top: 16px;
-      padding: 16px 20px;
-      background: #ffffff;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .tab-detail-panel p {
-      margin: 4px 0 0;
-      color: #4b5563;
-      font-size: 0.95rem;
-    }
-  </style>
 </head>
 <body>
   <div class="page-wrapper">
@@ -52,9 +19,9 @@
 
     <nav class="main-nav">
       <ul class="nav-list">
-        <li><a href="#home" id="navHome" class="active">Головна</a></li>
-        <li><a href="#about" id="navAbout">Про нас</a></li>
-        <li><a href="#new" id="navNew">Новинки</a></li>
+        <li><a href="index.html" class="active">Головна</a></li>
+        <li><a href="about.html">Про нас</a></li>
+        <li><a href="new.html">Новинки</a></li>
         <li id="navCatalogItem" class="hidden"><a href="catalog.html">Каталог товарів</a></li>
         <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
         <li id="navAuthItem"><a href="auth.html">Вхід / Реєстрація</a></li>
@@ -63,175 +30,120 @@
     </nav>
 
     <main class="main-content">
-      <!-- ГОЛОВНА -->
-      <section id="homeView">
-        <div class="hero-slider" id="heroSlider">
-          <div class="slider-track">
-            <div class="slide active">
-              <div class="slide-image-wrap">
-                <img src="images/slide1.jpg" alt="Смартфони">
-              </div>
-              <div class="slide-text">
-                <h2>Смартфони</h2>
-                <p class="slide-tagline">Сучасні технології зв'язку</p>
-                <p class="slide-description">Потужні процесори, багатокамерні системи професійного рівня та яскраві AMOLED-екрани з високою частотою оновлення для роботи й розваг.</p>
-              </div>
+      <section class="hero-slider" id="heroSlider">
+        <button type="button" class="slider-arrow slider-prev" id="prevSlideBtn" aria-label="Попередній слайд">&#10094;</button>
+        <div class="slider-track">
+          <div class="slide active">
+            <div class="slide-image-wrap">
+              <img src="images/slide-smartphones.jpg" alt="Смартфони">
             </div>
-
-            <div class="slide">
-              <div class="slide-image-wrap">
-                <img src="images/slide2.jpg" alt="Бездротові навушники">
-              </div>
-              <div class="slide-text">
-                <h2>Бездротові навушники</h2>
-                <p class="slide-tagline">Чистий звук та комфорт</p>
-                <p class="slide-description">Активне шумозаглушення, глибокий бас та тривала автономність до 30 годин з зарядним кейсом для щоденного використання.</p>
-              </div>
-            </div>
-
-            <div class="slide">
-              <div class="slide-image-wrap">
-                <img src="images/slide3.jpg" alt="Смарт-годинники">
-              </div>
-              <div class="slide-text">
-                <h2>Смарт-годинники</h2>
-                <p class="slide-tagline">Ваш фітнес-тренер на зап'ясті</p>
-                <p class="slide-description">Цілодобовий моніторинг здоров'я, пульсу, рівня кисню в крові та безліч спортивних режимів для ефективних тренувань.</p>
-              </div>
-            </div>
-
-            <div class="slide">
-              <div class="slide-image-wrap">
-                <img src="images/slide4.jpg" alt="Планшети">
-              </div>
-              <div class="slide-text">
-                <h2>Планшети</h2>
-                <p class="slide-tagline">Для навчання та творчості</p>
-                <p class="slide-description">Легкі, тонкі та продуктивні пристрої з підтримкою стилусів для перегляду контенту, малювання та мобільного офісу.</p>
-              </div>
+            <div class="slide-text">
+              <h2>Смартфони</h2>
+              <p class="slide-tagline">Сучасні технології зв'язку</p>
+              <p class="slide-description">
+                Потужні процесори, багатокамерні системи професійного рівня та яскраві AMOLED-екрани з високою частотою оновлення для роботи й розваг.
+              </p>
             </div>
           </div>
 
-          <button type="button" class="slider-arrow slider-prev" id="prevSlideBtn" aria-label="Попередній слайд">&#10094;</button>
-          <button type="button" class="slider-arrow slider-next" id="nextSlideBtn" aria-label="Наступний слайд">&#10095;</button>
+          <div class="slide">
+            <div class="slide-image-wrap">
+              <img src="images/slide-audio.jpg" alt="Навушники та аудіо">
+            </div>
+            <div class="slide-text">
+              <h2>Аудіо та відео</h2>
+              <p class="slide-tagline">Чистий звук і портативне зображення</p>
+              <p class="slide-description">
+                Бездротові навушники, компактні аудіопристрої та портативні екрани для музики, фільмів і поїздок.
+              </p>
+            </div>
+          </div>
 
-          <div class="slider-indicators" id="sliderIndicators">
-            <button type="button" class="indicator active" data-slide="0" aria-label="Слайд 1"></button>
-            <button type="button" class="indicator" data-slide="1" aria-label="Слайд 2"></button>
-            <button type="button" class="indicator" data-slide="2" aria-label="Слайд 3"></button>
-            <button type="button" class="indicator" data-slide="3" aria-label="Слайд 4"></button>
+          <div class="slide">
+            <div class="slide-image-wrap">
+              <img src="images/slide-power.jpg" alt="Павербанки та зарядні пристрої">
+            </div>
+            <div class="slide-text">
+              <h2>Живлення та мережа</h2>
+              <p class="slide-tagline">Автономність у будь-якому місці</p>
+              <p class="slide-description">
+                Швидкі павербанки, зарядні адаптери та мережеві рішення для стабільної роботи гаджетів щодня.
+              </p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-image-wrap">
+              <img src="images/slide-gadgets.jpg" alt="Смарт-годинники та аксесуари">
+            </div>
+            <div class="slide-text">
+              <h2>Ігри та гаджети</h2>
+              <p class="slide-tagline">Зручні пристрої на кожен день</p>
+              <p class="slide-description">
+                Бездротові миші, смарт-годинники та корисні аксесуари для комфортної роботи й дозвілля.
+              </p>
+            </div>
           </div>
         </div>
-
-        <div class="info-section">
-          <div class="info-card">
-            <h2>Ласкаво просимо до магазину «Портативна електроніка»</h2>
-            <p id="authStatusText" class="access-notice">
-              Статус: ви переглядаєте сайт як гість. Частина розділів доступна лише після входу в систему.
-            </p>
-            <p>
-              Тут зібрана портативна електроніка на кожен день: смартфони, планшети, ноутбуки, навушники, павербанки та розумні гаджети. Знаходьте потрібну модель за назвою, обирайте за виробником і категорією та порівнюйте варіанти в одному місці.
-            </p>
-            <div class="info-actions" id="homeGuestActions">
-              <a href="auth.html" class="btn btn-primary">Увійти в обліковий запис</a>
-              <a href="#about" class="btn btn-secondary">Дізнатися більше про магазин</a>
-            </div>
-            <div class="info-actions hidden" id="homeUserActions">
-              <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
-              <a href="#new" class="btn btn-secondary">Переглянути новинки</a>
-            </div>
-          </div>
-
-          <div class="preview-grid" id="categoryTabsGrid">
-            <article class="preview-item active-tab" data-tab="tab1" data-category="smartphones">
-              <img src="images/tab1.jpg" alt="Смартфони та ПК">
-              <h3>Смартфони та ПК</h3>
-              <p>Мобільні телефони, планшети та компактні комп'ютери для роботи й навчання.</p>
-            </article>
-
-            <article class="preview-item" data-tab="tab2" data-category="audio">
-              <img src="images/tab2.jpg" alt="Аудіо та відео">
-              <h3>Аудіо та відео</h3>
-              <p>Навушники, портативні медіапристрої та компактні екрани для відпочинку.</p>
-            </article>
-
-            <article class="preview-item" data-tab="tab3" data-category="power">
-              <img src="images/tab3.jpg" alt="Живлення та мережа">
-              <h3>Живлення та мережа</h3>
-              <p>Повербанки, зарядні пристрої та рішення для автономної роботи техніки.</p>
-            </article>
-
-            <article class="preview-item" data-tab="tab4" data-category="gaming">
-              <img src="images/tab4.jpg" alt="Ігри та гаджети">
-              <h3>Ігри та гаджети</h3>
-              <p>Бездротові миші, аксесуари та розумні гаджети на кожен день.</p>
-            </article>
-          </div>
-
-          <div class="tab-detail-panel" id="tabDetailPanel">
-            <div>
-              <strong id="tabDetailTitle">Смартфони та ПК</strong>
-              <p id="tabDetailDesc">Смартфони, планшети, ноутбуки та міні-ПК для щоденної роботи, навчання й подорожей.</p>
-            </div>
-            <a href="catalog.html" class="btn btn-primary btn-sm" id="tabCatalogLink">Відкрити в каталозі</a>
-          </div>
+        <button type="button" class="slider-arrow slider-next" id="nextSlideBtn" aria-label="Наступний слайд">&#10095;</button>
+        <div class="slider-indicators" id="sliderIndicators">
+          <button type="button" class="indicator active" data-slide="0" aria-label="Слайд 1"></button>
+          <button type="button" class="indicator" data-slide="1" aria-label="Слайд 2"></button>
+          <button type="button" class="indicator" data-slide="2" aria-label="Слайд 3"></button>
+          <button type="button" class="indicator" data-slide="3" aria-label="Слайд 4"></button>
         </div>
       </section>
 
-      <!-- ПРО НАС -->
-      <section id="aboutView" class="info-section hidden">
+      <section class="info-section">
         <div class="info-card">
-          <h2>Про нас</h2>
+          <h2>Ласкаво просимо до магазину «Портативна електроніка»</h2>
+          <p class="access-notice" id="guestNotice">
+            Статус: ви переглядаєте сайт як гість. Частина розділів доступна лише після входу в систему.
+          </p>
           <p>
-            Магазин «Портативна електроніка» — це електронний каталог мобільних пристроїв, комп'ютерної техніки та автономних гаджетів. В асортименті представлені смартфони, планшети, ноутбуки та міні-ПК, а також телевізори, аудіопристрої, засоби живлення, мережеві рішення та аксесуари для роботи й поїздок.
+            Тут зібрана портативна електроніка на кожен день: смартфони, планшети, ноутбуки, навушники, павербанки та розумні гаджети. Знаходьте потрібну модель за назвою, обирайте за виробником і категорією та порівнюйте варіанти в одному місці.
           </p>
-
-          <h3>Історія магазину</h3>
-          <p>
-            Ми розпочали роботу з простої ідеї — зібрати в одному зручному місці компактні та автономні пристрої, які допомагають залишатися на зв'язку, навчатися й працювати будь-де. З моменту запуску ми пройшли шлях від невеликої добірки мобільних гаджетів до повноцінного каталогу сучасної портативної електроніки та вже допомогли тисячам клієнтів підібрати техніку під власні потреби.
-          </p>
-
-          <h3>Чому обирають нас</h3>
-          <ul>
-            <li>Офіційна гарантія на всі товари</li>
-            <li>Швидка доставка по Україні</li>
-            <li>Консультація перед покупкою</li>
-            <li>Чесні ціни та акції</li>
-            <li>Сервісна підтримка після продажу</li>
-          </ul>
-
-          <h3>Гарантія та повернення</h3>
-          <p>
-            На всі пристрої в каталозі діє офіційна гарантія виробника (від 12 до 24 місяців залежно від категорії та моделі). Обмін або повернення товару належної якості можливі протягом 14 календарних днів з моменту отримання за умови збереження товарного вигляду, повної комплектації, заводського пакування та розрахункового документа.
-          </p>
-
-          <h3>Контакти</h3>
-          <ul>
-            <li><strong>Email:</strong> info@electronic.ua</li>
-            <li><strong>Телефон:</strong> +38 (099) 000-00-00</li>
-            <li><strong>Графік роботи:</strong> Пн–Пт, 09:00–18:00</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- НОВИНКИ -->
-      <section id="newView" class="info-section hidden">
-        <div class="info-card" id="guestNewNotice">
-          <h2>Новинки магазину</h2>
-          <p class="access-notice">
-            Статус: ви переглядаєте сайт як гість. Повний список новинок і каталог товарів відкриваються після входу в обліковий запис.
-          </p>
-          <div class="info-actions">
-            <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
+          <div class="info-actions" id="guestActions">
+            <a href="auth.html" class="btn btn-primary">Увійти в обліковий запис</a>
+            <a href="about.html" class="btn btn-secondary">Дізнатися більше про магазин</a>
+          </div>
+          <div class="info-actions hidden" id="userActions">
+            <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
+            <a href="new.html" class="btn btn-secondary">Переглянути новинки</a>
           </div>
         </div>
 
-        <div id="newProductsContainer" class="hidden">
-          <div class="info-card" style="margin-bottom: 18px;">
-            <h2>Новинки</h2>
-            <p>Останні надходження портативної електроніки: компактні телевізори, міні-ПК, нові смартфони та бездротові миші.</p>
+        <div class="preview-grid">
+          <div class="preview-item" data-category="smartphones">
+            <img src="images/cat-smartphones.jpg" alt="Смартфони та ПК">
+            <h3>Смартфони та ПК</h3>
+            <p>Мобільні телефони, планшети та компактні комп'ютери для роботи й навчання.</p>
           </div>
-          <div class="products-grid" id="newProductsGrid"></div>
+          <div class="preview-item" data-category="audio">
+            <img src="images/cat-audio.jpg" alt="Аудіо та відео">
+            <h3>Аудіо та відео</h3>
+            <p>Навушники, портативні медіапристрої та компактні екрани для відпочинку.</p>
+          </div>
+          <div class="preview-item" data-category="power">
+            <img src="images/cat-power.jpg" alt="Живлення та мережа">
+            <h3>Живлення та мережа</h3>
+            <p>Павербанки, зарядні пристрої та рішення для автономної роботи техніки.</p>
+          </div>
+          <div class="preview-item" data-category="gaming">
+            <img src="images/cat-gadgets.jpg" alt="Ігри та гаджети">
+            <h3>Ігри та гаджети</h3>
+            <p>Бездротові миші, аксесуари та розумні гаджети на кожен день.</p>
+          </div>
+        </div>
+
+        <div class="info-card hidden" id="categoryPreviewBox">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <h3 id="previewCategoryTitle" style="margin-top: 0;"></h3>
+              <p id="previewCategoryDesc" style="margin-bottom: 0;"></p>
+            </div>
+            <a href="catalog.html" class="btn btn-primary btn-sm" id="previewCatalogBtn">Увійти для перегляду каталогу</a>
+          </div>
         </div>
       </section>
     </main>
@@ -243,319 +155,86 @@
 
   <script src="storage.js"></script>
   <script>
-    const FALLBACK_CATEGORIES = [
-      { id: "smartphones", name: "Смартфони, планшети та ПК" },
-      { id: "audio", name: "Аудіо, відео та ТБ" },
-      { id: "power", name: "Живлення та мережа" },
-      { id: "gaming", name: "Ігри та гаджети" }
-    ];
-
-    const NEW_PRODUCTS = [
-      {
-        id: 13,
-        name: "Портативний телевізор SmartTV Mini 14\"",
-        categoryId: "audio",
-        manufacturer: "Samsung",
-        price: 8900,
-        stock: 6,
-        isNew: true,
-        image: "images/TV1.jpg",
-        description: "Компактний портативний телевізор з чітким екраном, вбудованими динаміками та зручним підключенням."
-      },
-      {
-        id: 14,
-        name: "Портативний телевізор TravelScreen 17\"",
-        categoryId: "audio",
-        manufacturer: "LG",
-        price: 10600,
-        stock: 4,
-        isNew: true,
-        image: "images/TV2.jpg",
-        description: "Мобільний телевізор для кухні, дачі чи поїздок із підтримкою цифрового ТБ та медіаплеєра."
-      },
-      {
-        id: 15,
-        name: "Міні-ПК Apple Compact Mini",
-        categoryId: "smartphones",
-        manufacturer: "Apple",
-        price: 24500,
-        stock: 5,
-        isNew: true,
-        image: "images/comp.jpg",
-        description: "Компактний настільний міні-ПК Apple з тихою роботою, високою продуктивністю та акуратним корпусом."
-      },
-      {
-        id: 16,
-        name: "Смартфон Google Pixel Pro",
-        categoryId: "smartphones",
-        manufacturer: "Google",
-        price: 26900,
-        stock: 8,
-        isNew: true,
-        image: "images/phone.jpg",
-        description: "Сучасний смартфон із фірмовою горизонтальною панеллю камер, плавним дисплеєм та розумною обробкою фото."
-      },
-      {
-        id: 17,
-        name: "Бездротова миша AirClick M1",
-        categoryId: "gaming",
-        manufacturer: "Logitech",
-        price: 1350,
-        stock: 14,
-        isNew: true,
-        image: "images/mouse1.jpg",
-        description: "Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш."
-      },
-      {
-        id: 18,
-        name: "Чорна бездротова миша Logitech Dark M2",
-        categoryId: "gaming",
-        manufacturer: "Logitech",
-        price: 1590,
-        stock: 9,
-        isNew: true,
-        image: "images/mouse2.jpg",
-        description: "Компактна чорна бездротова миша для зручної роботи з ноутбуком удома та в поїздках."
-      }
-    ];
-
-    const TAB_INFO = {
-      tab1: {
+    const CATEGORY_INFO = {
+      smartphones: {
         title: "Смартфони та ПК",
-        desc: "Смартфони, планшети, ноутбуки та міні-ПК для щоденної роботи, навчання й подорожей.",
-        category: "smartphones"
+        desc: "Смартфони, планшети, ноутбуки та міні-ПК для щоденної роботи, навчання й подорожей."
       },
-      tab2: {
+      audio: {
         title: "Аудіо та відео",
-        desc: "Бездротові навушники, портативні колонки та компактні телевізори/екрани.",
-        category: "audio"
+        desc: "Бездротова акустика, навушники та портативні екрани для дому й поїздок."
       },
-      tab3: {
+      power: {
         title: "Живлення та мережа",
-        desc: "Павербанки, швидкі зарядні пристрої та автономні рішення для живлення гаджетів.",
-        category: "power"
+        desc: "Павербанки, зарядні адаптери та аксесуари для стабільного живлення техніки."
       },
-      tab4: {
+      gaming: {
         title: "Ігри та гаджети",
-        desc: "Бездротові миші, розумні гаджети та компактні аксесуари для комфорту щодня.",
-        category: "gaming"
+        desc: "Миші, смарт-годинники та корисні пристрої для зручності щодня."
       }
     };
 
     document.addEventListener("DOMContentLoaded", async () => {
-      try {
-        if (typeof initializeDatabase === "function") {
-          await initializeDatabase();
-        }
-      } catch (_) {}
+      if (typeof initializeDatabase === "function") {
+        await initializeDatabase();
+      }
 
       const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
-
-      const authStatusText = document.getElementById("authStatusText");
-      const homeGuestActions = document.getElementById("homeGuestActions");
-      const homeUserActions = document.getElementById("homeUserActions");
       const navCatalogItem = document.getElementById("navCatalogItem");
       const navAdminItem = document.getElementById("navAdminItem");
       const navAuthItem = document.getElementById("navAuthItem");
       const navLogoutItem = document.getElementById("navLogoutItem");
-      const guestNewNotice = document.getElementById("guestNewNotice");
-      const newProductsContainer = document.getElementById("newProductsContainer");
+      const guestNotice = document.getElementById("guestNotice");
+      const guestActions = document.getElementById("guestActions");
+      const userActions = document.getElementById("userActions");
+      const previewCatalogBtn = document.getElementById("previewCatalogBtn");
 
       if (currentUser) {
-        const displayName = currentUser.login || currentUser.email || "користувач";
-        if (authStatusText) {
-          authStatusText.textContent = `Ви увійшли в систему як ${displayName}. Вам доступні новинки та повний каталог товарів.`;
-        }
-        homeGuestActions?.classList.add("hidden");
-        homeUserActions?.classList.remove("hidden");
         navCatalogItem?.classList.remove("hidden");
         navAuthItem?.classList.add("hidden");
         navLogoutItem?.classList.remove("hidden");
-        if (currentUser.role === "admin") {
-          navAdminItem?.classList.remove("hidden");
-        }
-        guestNewNotice?.classList.add("hidden");
-        newProductsContainer?.classList.remove("hidden");
-      } else {
-        if (authStatusText) {
-          authStatusText.textContent = "Статус: ви переглядаєте сайт як гість. Частина розділів доступна лише після входу в систему.";
-        }
-        homeGuestActions?.classList.remove("hidden");
-        homeUserActions?.classList.add("hidden");
-        navCatalogItem?.classList.add("hidden");
-        navAdminItem?.classList.add("hidden");
-        navAuthItem?.classList.remove("hidden");
-        navLogoutItem?.classList.add("hidden");
-        guestNewNotice?.classList.remove("hidden");
-        newProductsContainer?.classList.add("hidden");
+        guestNotice?.classList.add("hidden");
+        guestActions?.classList.add("hidden");
+        userActions?.classList.remove("hidden");
+        if (previewCatalogBtn) previewCatalogBtn.textContent = "Відкрити в каталозі";
+        if (currentUser.role === "admin") navAdminItem?.classList.remove("hidden");
       }
 
       document.getElementById("logoutLink")?.addEventListener("click", (e) => {
         e.preventDefault();
-        if (typeof logoutCurrentUser === "function") {
-          logoutCurrentUser();
-        }
+        if (typeof logoutCurrentUser === "function") logoutCurrentUser();
         window.location.reload();
       });
 
-      // Навігація за хешем
-      const homeView = document.getElementById("homeView");
-      const aboutView = document.getElementById("aboutView");
-      const newView = document.getElementById("newView");
-      const navLinks = {
-        home: document.getElementById("navHome"),
-        about: document.getElementById("navAbout"),
-        new: document.getElementById("navNew")
-      };
-
-      function applyRoute() {
-        const hash = (window.location.hash || "#home").replace("#", "");
-        const activeRoute = ["home", "about", "new"].includes(hash) ? hash : "home";
-
-        homeView.classList.toggle("hidden", activeRoute !== "home");
-        aboutView.classList.toggle("hidden", activeRoute !== "about");
-        newView.classList.toggle("hidden", activeRoute !== "new");
-
-        Object.entries(navLinks).forEach(([key, link]) => {
-          link?.classList.toggle("active", key === activeRoute);
-        });
-      }
-
-      window.addEventListener("hashchange", applyRoute);
-      applyRoute();
-
-      // Слайдер
-      const slides = Array.from(document.querySelectorAll("#heroSlider .slide"));
-      const indicators = Array.from(document.querySelectorAll("#sliderIndicators .indicator"));
-      let currentSlide = 0;
+      const slides = document.querySelectorAll(".slide");
+      const indicators = document.querySelectorAll(".indicator");
+      let activeIndex = 0;
 
       function showSlide(index) {
-        if (!slides.length) return;
-        currentSlide = (index + slides.length) % slides.length;
-        slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
-        indicators.forEach((ind, i) => ind.classList.toggle("active", i === currentSlide));
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("active", i === activeIndex));
+        indicators.forEach((ind, i) => ind.classList.toggle("active", i === activeIndex));
       }
 
-      document.getElementById("prevSlideBtn")?.addEventListener("click", () => showSlide(currentSlide - 1));
-      document.getElementById("nextSlideBtn")?.addEventListener("click", () => showSlide(currentSlide + 1));
+      document.getElementById("prevSlideBtn")?.addEventListener("click", () => showSlide(activeIndex - 1));
+      document.getElementById("nextSlideBtn")?.addEventListener("click", () => showSlide(activeIndex + 1));
       indicators.forEach((ind) => {
-        ind.addEventListener("click", () => showSlide(Number(ind.dataset.slide || 0)));
+        ind.addEventListener("click", () => showSlide(Number(ind.dataset.slide)));
       });
 
-      // Таби tab1 - tab4
-      const tabCards = Array.from(document.querySelectorAll("#categoryTabsGrid .preview-item"));
-      const tabDetailTitle = document.getElementById("tabDetailTitle");
-      const tabDetailDesc = document.getElementById("tabDetailDesc");
-      const tabCatalogLink = document.getElementById("tabCatalogLink");
+      const previewBox = document.getElementById("categoryPreviewBox");
+      const previewTitle = document.getElementById("previewCategoryTitle");
+      const previewDesc = document.getElementById("previewCategoryDesc");
 
-      function selectTab(tabKey) {
-        const info = TAB_INFO[tabKey];
-        if (!info) return;
-        tabCards.forEach((card) => {
-          card.classList.toggle("active-tab", card.dataset.tab === tabKey);
+      document.querySelectorAll(".preview-item").forEach((card) => {
+        card.addEventListener("click", () => {
+          const info = CATEGORY_INFO[card.dataset.category];
+          if (!info || !previewBox) return;
+          previewTitle.textContent = info.title;
+          previewDesc.textContent = info.desc;
+          previewBox.classList.remove("hidden");
         });
-        if (tabDetailTitle) tabDetailTitle.textContent = info.title;
-        if (tabDetailDesc) tabDetailDesc.textContent = info.desc;
-        if (tabCatalogLink) {
-          tabCatalogLink.href = currentUser ? "catalog.html" : "auth.html";
-          tabCatalogLink.textContent = currentUser ? "Перейти в каталог" : "Увійти для перегляду каталогу";
-        }
-      }
-
-      tabCards.forEach((card) => {
-        card.addEventListener("click", () => selectTab(card.dataset.tab));
       });
-      selectTab("tab1");
-
-      // Рендер новинок для авторизованих користувачів
-      if (currentUser) {
-        let categories = typeof getCategories === "function" ? getCategories() : [];
-        if (!Array.isArray(categories) || categories.length === 0) {
-          categories = FALLBACK_CATEGORIES;
-        }
-        const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
-
-        let storedProducts = typeof getProducts === "function" ? getProducts() : [];
-        const updatedById = new Map(NEW_PRODUCTS.map((item) => [item.id, item]));
-        storedProducts = storedProducts.map((p) => (updatedById.has(p.id) ? updatedById.get(p.id) : p));
-
-        const existingIds = new Set(storedProducts.map((p) => p.id));
-        NEW_PRODUCTS.forEach((item) => {
-          if (!existingIds.has(item.id)) {
-            storedProducts.push(item);
-          }
-        });
-
-        if (typeof saveProducts === "function" && storedProducts.length > 0) {
-          saveProducts(storedProducts);
-        }
-
-        const newItems = storedProducts.filter((p) => Boolean(p.isNew));
-        const grid = document.getElementById("newProductsGrid");
-
-        if (grid) {
-          grid.innerHTML = "";
-          newItems.forEach((product) => {
-            const card = document.createElement("article");
-            card.className = "product-card";
-
-            const badges = document.createElement("div");
-            badges.className = "product-badges";
-
-            const newBadge = document.createElement("span");
-            newBadge.className = "badge";
-            newBadge.textContent = "Новинка";
-            badges.appendChild(newBadge);
-
-            const catBadge = document.createElement("span");
-            catBadge.className = "badge badge-category";
-            catBadge.textContent = categoryMap.get(product.categoryId) || product.categoryId;
-            badges.appendChild(catBadge);
-
-            if (product.manufacturer) {
-              const manBadge = document.createElement("span");
-              manBadge.className = "badge badge-manufacturer";
-              manBadge.textContent = product.manufacturer;
-              badges.appendChild(manBadge);
-            }
-
-            const img = document.createElement("img");
-            img.src = product.image;
-            img.alt = product.name;
-
-            const title = document.createElement("h3");
-            title.className = "product-title";
-            title.textContent = product.name;
-
-            const desc = document.createElement("p");
-            desc.className = "product-short-desc";
-            desc.textContent = product.description;
-
-            const footer = document.createElement("div");
-            footer.className = "product-footer";
-
-            const priceEl = document.createElement("span");
-            priceEl.className = "product-price";
-            priceEl.textContent = `${Number(product.price).toLocaleString("uk-UA")} грн`;
-
-            const link = document.createElement("a");
-            link.href = "catalog.html";
-            link.className = "btn btn-primary btn-sm";
-            link.textContent = "У каталог";
-
-            footer.appendChild(priceEl);
-            footer.appendChild(link);
-
-            card.appendChild(badges);
-            card.appendChild(img);
-            card.appendChild(title);
-            card.appendChild(desc);
-            card.appendChild(footer);
-
-            grid.appendChild(card);
-          });
-        }
-      }
     });
   </script>
 </body>

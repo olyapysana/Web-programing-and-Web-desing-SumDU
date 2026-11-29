@@ -3,71 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Каталог товарів — Магазин «Портативна електроніка»</title>
+  <title>Каталог товарів</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    .filters-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .filter-field {
-      flex: 1 1 200px;
-      min-width: 170px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 0;
-    }
-
-    .filter-field--search {
-      flex: 1.6 1 240px;
-    }
-
-    .filter-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 40px;
-      padding: 0 4px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #1f2937;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .filter-check input {
-      width: auto;
-      margin: 0;
-      cursor: pointer;
-    }
-
-    .filters-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      height: 40px;
-    }
-
-    @media (max-width: 640px) {
-      .filter-field,
-      .filter-field--search {
-        flex: 1 1 100%;
-      }
-    }
+    .filters-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 10px; }
+    .filter-field { flex: 1 1 180px; display: flex; flex-direction: column; gap: 5px; margin: 0; }
+    .filter-field--search { flex: 1.5 1 220px; }
+    .filter-check { display: inline-flex; align-items: center; gap: 6px; height: 40px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .filter-check input { width: auto; margin: 0; }
+    .catalog-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 0 10px; }
+    .cart-box { margin-top: 22px; }
+    .cart-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb; margin-top: 8px; }
+    .cart-info { display: flex; align-items: center; gap: 10px; }
+    .cart-img { width: 54px; height: 40px; max-width: none !important; object-fit: cover; border-radius: 5px; }
+    .cart-ctrl { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 28px; height: 28px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; font-weight: 700; cursor: pointer; }
+    .cart-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
   </style>
 </head>
 <body>
   <div class="page-wrapper">
     <header class="site-header">
-      <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
+      <img src="images/header-banner.jpg" alt="Банер" class="header-banner-img">
       <div class="header-overlay">
         <h1>Магазин «Портативна електроніка»</h1>
-        <p class="header-subtitle">Сучасні гаджети, мобільні аксесуари та автономна техніка</p>
+        <p class="header-subtitle">Каталог товарів</p>
       </div>
     </header>
 
@@ -77,6 +37,7 @@
         <li><a href="index.html#about">Про нас</a></li>
         <li><a href="index.html#new">Новинки</a></li>
         <li><a href="catalog.html" class="active">Каталог товарів</a></li>
+        <li><a href="#cartSection">Кошик (<span id="navCartCnt">0</span>)</a></li>
         <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
         <li id="navAuthItem"><a href="auth.html">Вхід / Реєстрація</a></li>
         <li id="navLogoutItem" class="hidden"><a href="#" id="logoutLink">Вийти</a></li>
@@ -84,370 +45,185 @@
     </nav>
 
     <main class="main-content">
-      <section class="info-card" id="guestCatalogBox">
+      <section class="info-card" id="guestBox">
         <h2>Каталог товарів</h2>
-        <p class="access-notice">
-          Статус: ви переглядаєте сайт як гість. Перегляд каталогу товарів, пошук і фільтрація доступні лише після входу в систему.
-        </p>
-        <div class="info-actions">
-          <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
-        </div>
+        <p class="access-notice">Перегляд каталогу доступний лише після входу в систему.</p>
+        <div class="info-actions"><a href="auth.html" class="btn btn-primary">Увійти</a></div>
       </section>
 
-      <section id="catalogContent" class="hidden">
+      <section id="catalogBox" class="hidden">
         <div class="info-card">
           <h2>Каталог товарів</h2>
-
           <div class="filters-bar">
             <div class="form-group filter-field filter-field--search">
               <label for="searchInput">Пошук за назвою:</label>
-              <input type="text" id="searchInput" placeholder="Смартфон, Pixel, Logitech, Xiaomi...">
+              <input type="text" id="searchInput" placeholder="Pixel, Logitech, Xiaomi...">
             </div>
-
             <div class="form-group filter-field">
               <label for="categoryFilter">Категорія:</label>
-              <select id="categoryFilter">
-                <option value="all">Усі категорії</option>
-              </select>
+              <select id="categoryFilter"><option value="all">Усі категорії</option></select>
             </div>
-
             <div class="form-group filter-field">
               <label for="manufacturerFilter">Виробник:</label>
-              <select id="manufacturerFilter">
-                <option value="all">Усі виробники</option>
-              </select>
+              <select id="manufacturerFilter"><option value="all">Усі виробники</option></select>
             </div>
-
-            <label class="filter-check" for="onlyNewCheckbox">
-              <input type="checkbox" id="onlyNewCheckbox">
-              <span>Лише новинки</span>
-            </label>
-
-            <div class="filters-actions">
-              <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Скинути</button>
-            </div>
+            <label class="filter-check"><input type="checkbox" id="onlyNewCheckbox"> Лише новинки</label>
+            <button type="button" id="resetBtn" class="btn btn-secondary">Скинути</button>
           </div>
         </div>
 
-        <p id="catalogCountText" style="margin: 16px 0 12px; font-weight: 600; color: #1f2937;"></p>
+        <div class="catalog-bar">
+          <p id="countText" style="margin:0;font-weight:600;"></p>
+          <a href="#cartSection" class="btn btn-secondary btn-sm">Кошик (<span id="barCartCnt">0</span>)</a>
+        </div>
+
         <div class="products-grid" id="catalogGrid"></div>
+
+        <section class="info-card cart-box" id="cartSection">
+          <h2>Кошик</h2>
+          <div id="cartList"></div>
+          <div class="cart-foot">
+            <strong id="cartTotal">Разом: 0 грн</strong>
+            <button type="button" id="clearCartBtn" class="btn btn-secondary btn-sm">Очистити кошик</button>
+          </div>
+          <p id="cartMsg" style="margin-top:8px;font-weight:600;"></p>
+        </section>
       </section>
     </main>
 
-    <footer class="site-footer">
-      Писана Ольга &copy; 2026
-    </footer>
+    <footer class="site-footer">Писана Ольга &copy; 2026</footer>
   </div>
 
   <script src="storage.js"></script>
   <script>
-    const FALLBACK_CATEGORIES = [
-      { id: "smartphones", name: "Смартфони, планшети та ПК" },
-      { id: "audio", name: "Аудіо, відео та ТБ" },
-      { id: "power", name: "Живлення та мережа" },
-      { id: "gaming", name: "Ігри та гаджети" }
-    ];
-
-    const EXTRA_NEW_PRODUCTS = [
-      {
-        id: 13,
-        name: "Портативний телевізор SmartTV Mini 14\"",
-        categoryId: "audio",
-        manufacturer: "Samsung",
-        price: 8900,
-        stock: 6,
-        isNew: true,
-        image: "images/TV1.jpg",
-        description: "Компактний портативний телевізор з чітким екраном, вбудованими динаміками та зручним підключенням."
-      },
-      {
-        id: 14,
-        name: "Портативний телевізор TravelScreen 17\"",
-        categoryId: "audio",
-        manufacturer: "LG",
-        price: 10600,
-        stock: 4,
-        isNew: true,
-        image: "images/TV2.jpg",
-        description: "Мобільний телевізор для кухні, дачі чи поїздок із підтримкою цифрового ТБ та медіаплеєра."
-      },
-      {
-        id: 15,
-        name: "Міні-ПК Apple Compact Mini",
-        categoryId: "smartphones",
-        manufacturer: "Apple",
-        price: 24500,
-        stock: 5,
-        isNew: true,
-        image: "images/comp.jpg",
-        description: "Компактний настільний міні-ПК Apple з тихою роботою, високою продуктивністю та акуратним корпусом."
-      },
-      {
-        id: 16,
-        name: "Смартфон Google Pixel Pro",
-        categoryId: "smartphones",
-        manufacturer: "Google",
-        price: 26900,
-        stock: 8,
-        isNew: true,
-        image: "images/phone.jpg",
-        description: "Сучасний смартфон із фірмовою горизонтальною панеллю камер, плавним дисплеєм та розумною обробкою фото."
-      },
-      {
-        id: 17,
-        name: "Бездротова миша AirClick M1",
-        categoryId: "gaming",
-        manufacturer: "Logitech",
-        price: 1350,
-        stock: 14,
-        isNew: true,
-        image: "images/mouse1.jpg",
-        description: "Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш."
-      },
-      {
-        id: 18,
-        name: "Чорна бездротова миша Logitech Dark M2",
-        categoryId: "gaming",
-        manufacturer: "Logitech",
-        price: 1590,
-        stock: 9,
-        isNew: true,
-        image: "images/mouse2.jpg",
-        description: "Компактна чорна бездротова миша для зручної роботи з ноутбуком удома та в поїздках."
-      }
-    ];
-
-    function normalizeProductBrand(product) {
-      if (!product || typeof product !== "object") return product;
-      const nameStr = String(product.name || "");
-      const manStr = String(product.manufacturer || "");
-      if (
-        (manStr.toLowerCase() === "anker" && /powerbank|павербанк|акумулятор/i.test(nameStr)) ||
-        /powerbank\s*20000mah\s*fastcharge/i.test(nameStr)
-      ) {
-        return {
-          ...product,
-          manufacturer: "Xiaomi",
-          name: nameStr.replace(/^Anker\s+/i, "") || "Xiaomi PowerBank 20000mAh FastCharge"
-        };
-      }
-      return product;
-    }
+    const fixBrand = (p) => {
+      if (!p) return p;
+      const isPowerbank = String(p.manufacturer || "").toLowerCase() === "anker" && /powerbank|павербанк/i.test(String(p.name || ""));
+      return isPowerbank ? { ...p, manufacturer: "Xiaomi", name: String(p.name).replace(/^Anker\s+/i, "") } : p;
+    };
 
     document.addEventListener("DOMContentLoaded", async () => {
-      try {
-        if (typeof initializeDatabase === "function") {
-          await initializeDatabase();
-        }
-      } catch (_) {}
+      if (typeof initializeDatabase === "function") await initializeDatabase();
+      const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+      if (!user) return;
 
-      const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
-      const guestCatalogBox = document.getElementById("guestCatalogBox");
-      const catalogContent = document.getElementById("catalogContent");
-      const navAuthItem = document.getElementById("navAuthItem");
-      const navLogoutItem = document.getElementById("navLogoutItem");
-      const navAdminItem = document.getElementById("navAdminItem");
-
-      if (!currentUser) {
-        guestCatalogBox.classList.remove("hidden");
-        catalogContent.classList.add("hidden");
-        return;
-      }
-
-      guestCatalogBox.classList.add("hidden");
-      catalogContent.classList.remove("hidden");
+      guestBox.classList.add("hidden");
+      catalogBox.classList.remove("hidden");
       navAuthItem?.classList.add("hidden");
       navLogoutItem?.classList.remove("hidden");
-      if (currentUser.role === "admin") {
-        navAdminItem?.classList.remove("hidden");
-      }
+      if (user.role === "admin") navAdminItem?.classList.remove("hidden");
 
       document.getElementById("logoutLink")?.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (typeof logoutCurrentUser === "function") {
-          logoutCurrentUser();
-        }
-        window.location.href = "index.html#home";
+        e.preventDefault(); logoutCurrentUser?.(); location.href = "index.html#home";
       });
 
-      let products = typeof getProducts === "function" ? getProducts() : [];
       let categories = typeof getCategories === "function" ? getCategories() : [];
-
-      try {
-        const res = await fetch("database.json");
-        if (res.ok) {
-          const db = await res.json();
-          if (Array.isArray(db.categories) && db.categories.length > 0) {
-            categories = db.categories;
-          }
-          if (Array.isArray(db.products) && db.products.length > 0) {
-            const existingById = new Map(products.map((p) => [p.id, p]));
-            db.products.forEach((p) => {
-              if (!existingById.has(p.id)) {
-                products.push(p);
-              }
-            });
-          }
-        }
-      } catch (_) {}
-
-      products = products.map(normalizeProductBrand);
-
-      const updatedById = new Map(EXTRA_NEW_PRODUCTS.map((item) => [item.id, item]));
-      products = products.map((p) => (updatedById.has(p.id) ? updatedById.get(p.id) : p));
-
-      const existingIds = new Set(products.map((p) => p.id));
-      EXTRA_NEW_PRODUCTS.forEach((item) => {
-        if (!existingIds.has(item.id)) {
-          products.push(item);
-        }
-      });
-
+      let products = (typeof getProducts === "function" ? getProducts() : []).map(fixBrand);
       products.sort((a, b) => Number(Boolean(b?.isNew)) - Number(Boolean(a?.isNew)));
+      saveProducts?.(products);
 
-      if (typeof saveProducts === "function" && products.length > 0) {
-        saveProducts(products);
-      }
+      const catMap = new Map(categories.map((c) => [c.id, c.name]));
+      categories.forEach((c) => categoryFilter.insertAdjacentHTML("beforeend", `<option value="${c.id}">${c.name}</option>`));
+      [...new Set(products.map((p) => p.manufacturer).filter(Boolean))].sort()
+        .forEach((m) => manufacturerFilter.insertAdjacentHTML("beforeend", `<option value="${m}">${m}</option>`));
 
-      const finalCategories = Array.isArray(categories) && categories.length > 0
-        ? categories
-        : FALLBACK_CATEGORIES;
-      const categoryMap = new Map(finalCategories.map((c) => [c.id, c.name]));
+      const renderCart = () => {
+        const cart = typeof getCart === "function" ? getCart() : [];
+        const totalQty = cart.reduce((s, i) => s + (Number(i.qty) || 0), 0);
+        navCartCnt.textContent = barCartCnt.textContent = totalQty;
 
-      const categoryFilter = document.getElementById("categoryFilter");
-      finalCategories.forEach((cat) => {
-        const option = document.createElement("option");
-        option.value = cat.id;
-        option.textContent = cat.name;
-        categoryFilter.appendChild(option);
-      });
-
-      const manufacturerFilter = document.getElementById("manufacturerFilter");
-      const manufacturers = [...new Set(products.map((p) => p.manufacturer).filter(Boolean))].sort();
-      manufacturers.forEach((man) => {
-        const option = document.createElement("option");
-        option.value = man;
-        option.textContent = man;
-        manufacturerFilter.appendChild(option);
-      });
-
-      const searchInput = document.getElementById("searchInput");
-      const onlyNewCheckbox = document.getElementById("onlyNewCheckbox");
-      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
-      const catalogGrid = document.getElementById("catalogGrid");
-      const catalogCountText = document.getElementById("catalogCountText");
-
-      function renderCatalog() {
-        const query = searchInput.value.trim().toLowerCase();
-        const selectedCat = categoryFilter.value;
-        const selectedMan = manufacturerFilter.value;
-        const onlyNew = onlyNewCheckbox.checked;
-
-        const filtered = products
-          .filter((p) => {
-            const matchName = !query || String(p.name || "").toLowerCase().includes(query) ||
-              String(p.description || "").toLowerCase().includes(query);
-            const matchCat = selectedCat === "all" || p.categoryId === selectedCat;
-            const matchMan = selectedMan === "all" || p.manufacturer === selectedMan;
-            const matchNew = !onlyNew || Boolean(p.isNew);
-            return matchName && matchCat && matchMan && matchNew;
-          })
-          .sort((a, b) => Number(Boolean(b?.isNew)) - Number(Boolean(a?.isNew)));
-
-        catalogCountText.textContent = `Знайдено товарів: ${filtered.length}`;
-        catalogGrid.innerHTML = "";
-
-        if (filtered.length === 0) {
-          catalogGrid.innerHTML = `<div class="info-card"><p>За обраними параметрами товарів не знайдено.</p></div>`;
+        if (!cart.length) {
+          cartList.innerHTML = `<p style="color:#6b7280;margin:8px 0 0;">Кошик порожній.</p>`;
+          cartTotal.textContent = "Разом: 0 грн";
           return;
         }
 
-        filtered.forEach((product) => {
-          const card = document.createElement("article");
-          card.className = "product-card";
+        const pMap = new Map(products.map((p) => [Number(p.id), p]));
+        let sum = 0;
+        cartList.innerHTML = cart.map((item) => {
+          const p = pMap.get(Number(item.productId));
+          if (!p) return "";
+          const line = (Number(item.qty) || 1) * (Number(p.price) || 0);
+          sum += line;
+          return `<div class="cart-row">
+            <div class="cart-info">
+              <img src="${p.image}" alt="${p.name}" class="cart-img">
+              <div><strong>${p.name}</strong><div style="font-size:0.84rem;color:#4b5563;">${Number(p.price).toLocaleString("uk-UA")} грн × ${item.qty} = ${line.toLocaleString("uk-UA")} грн</div></div>
+            </div>
+            <div class="cart-ctrl">
+              <button type="button" class="qty-btn" data-dec="${p.id}">−</button>
+              <span style="min-width:22px;text-align:center;font-weight:700;">${item.qty}</span>
+              <button type="button" class="qty-btn" data-inc="${p.id}">+</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-rem="${p.id}">Видалити</button>
+            </div>
+          </div>`;
+        }).join("");
 
-          const badges = document.createElement("div");
-          badges.className = "product-badges";
-
-          if (product.isNew) {
-            const newBadge = document.createElement("span");
-            newBadge.className = "badge";
-            newBadge.textContent = "Новинка";
-            badges.appendChild(newBadge);
-          }
-
-          const catBadge = document.createElement("span");
-          catBadge.className = "badge badge-category";
-          catBadge.textContent = categoryMap.get(product.categoryId) || product.categoryId;
-          badges.appendChild(catBadge);
-
-          if (product.manufacturer) {
-            const manBadge = document.createElement("span");
-            manBadge.className = "badge badge-manufacturer";
-            manBadge.textContent = product.manufacturer;
-            badges.appendChild(manBadge);
-          }
-
-          const img = document.createElement("img");
-          img.src = product.image;
-          img.alt = product.name;
-
-          const title = document.createElement("h3");
-          title.className = "product-title";
-          title.textContent = product.name;
-
-          const desc = document.createElement("p");
-          desc.className = "product-short-desc";
-          desc.textContent = product.description;
-
-          const stockEl = document.createElement("p");
-          stockEl.style.fontSize = "0.88rem";
-          stockEl.style.color = "#4b5563";
-          stockEl.textContent = `В наявності: ${product.stock ?? 0} шт.`;
-
-          const footer = document.createElement("div");
-          footer.className = "product-footer";
-
-          const priceEl = document.createElement("span");
-          priceEl.className = "product-price";
-          priceEl.textContent = `${Number(product.price).toLocaleString("uk-UA")} грн`;
-
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "btn btn-primary btn-sm";
-          btn.textContent = "Детальніше";
-          btn.addEventListener("click", () => {
-            alert(`${product.name}\n\n${product.description}\n\nЦіна: ${Number(product.price).toLocaleString("uk-UA")} грн\nВ наявності: ${product.stock ?? 0} шт.`);
-          });
-
-          footer.appendChild(priceEl);
-          footer.appendChild(btn);
-
-          card.appendChild(badges);
-          card.appendChild(img);
-          card.appendChild(title);
-          card.appendChild(desc);
-          card.appendChild(stockEl);
-          card.appendChild(footer);
-
-          catalogGrid.appendChild(card);
+        cartTotal.textContent = `Разом: ${sum.toLocaleString("uk-UA")} грн`;
+        cartList.querySelectorAll("[data-dec]").forEach((b) => b.onclick = () => {
+          const cur = cart.find((x) => Number(x.productId) === Number(b.dataset.dec));
+          updateCartItemQty?.(b.dataset.dec, (cur?.qty || 1) - 1); cartMsg.textContent = ""; renderCart();
         });
-      }
+        cartList.querySelectorAll("[data-inc]").forEach((b) => b.onclick = () => {
+          const p = pMap.get(Number(b.dataset.inc));
+          const cur = cart.find((x) => Number(x.productId) === Number(b.dataset.inc));
+          if ((cur?.qty || 0) >= Number(p?.stock ?? 0)) { cartMsg.textContent = "Досягнуто максимум наявного товару."; return; }
+          updateCartItemQty?.(b.dataset.inc, (cur?.qty || 0) + 1); cartMsg.textContent = ""; renderCart();
+        });
+        cartList.querySelectorAll("[data-rem]").forEach((b) => b.onclick = () => {
+          removeFromCart?.(b.dataset.rem); cartMsg.textContent = ""; renderCart();
+        });
+      };
 
-      searchInput.addEventListener("input", renderCatalog);
-      categoryFilter.addEventListener("change", renderCatalog);
-      manufacturerFilter.addEventListener("change", renderCatalog);
-      onlyNewCheckbox.addEventListener("change", renderCatalog);
+      const renderCatalog = () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const list = products.filter((p) =>
+          (!q || `${p.name} ${p.description}`.toLowerCase().includes(q)) &&
+          (categoryFilter.value === "all" || p.categoryId === categoryFilter.value) &&
+          (manufacturerFilter.value === "all" || p.manufacturer === manufacturerFilter.value) &&
+          (!onlyNewCheckbox.checked || Boolean(p.isNew))
+        );
+        countText.textContent = `Знайдено товарів: ${list.length}`;
+        catalogGrid.innerHTML = list.length ? list.map((p) => {
+          const stock = Number(p.stock ?? 0);
+          return `<article class="product-card">
+            <div class="product-badges">
+              ${p.isNew ? '<span class="badge">Новинка</span>' : ""}
+              <span class="badge badge-category">${catMap.get(p.categoryId) || p.categoryId}</span>
+              ${p.manufacturer ? `<span class="badge badge-manufacturer">${p.manufacturer}</span>` : ""}
+            </div>
+            <img src="${p.image}" alt="${p.name}">
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-short-desc">${p.description}</p>
+            <p style="font-size:0.88rem;color:#4b5563;">В наявності: ${stock} шт.</p>
+            <div class="product-footer">
+              <span class="product-price">${Number(p.price).toLocaleString("uk-UA")} грн</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-info="${p.id}">Детальніше</button>
+                <button type="button" class="btn btn-primary btn-sm" data-add="${p.id}" ${stock <= 0 ? "disabled" : ""}>${stock > 0 ? "У кошик" : "Немає"}</button>
+              </div>
+            </div>
+          </article>`;
+        }).join("") : `<div class="info-card"><p>Товарів не знайдено.</p></div>`;
 
-      resetFiltersBtn.addEventListener("click", () => {
-        searchInput.value = "";
-        categoryFilter.value = "all";
-        manufacturerFilter.value = "all";
-        onlyNewCheckbox.checked = false;
-        renderCatalog();
-      });
+        catalogGrid.querySelectorAll("[data-info]").forEach((b) => b.onclick = () => {
+          const p = products.find((x) => Number(x.id) === Number(b.dataset.info));
+          if (p) alert(`${p.name}\n\n${p.description}\n\nЦіна: ${Number(p.price).toLocaleString("uk-UA")} грн\nВ наявності: ${p.stock ?? 0} шт.`);
+        });
+        catalogGrid.querySelectorAll("[data-add]").forEach((b) => b.onclick = () => {
+          const p = products.find((x) => Number(x.id) === Number(b.dataset.add));
+          const res = addToCart?.(b.dataset.add, 1);
+          cartMsg.textContent = res?.ok ? `Додано: ${p?.name}` : (res?.message || "");
+          renderCart();
+        });
+      };
+
+      clearCartBtn.onclick = () => { clearCart?.(); cartMsg.textContent = "Кошик очищено."; renderCart(); };
+      resetBtn.onclick = () => { searchInput.value = ""; categoryFilter.value = manufacturerFilter.value = "all"; onlyNewCheckbox.checked = false; renderCatalog(); };
+      [searchInput, categoryFilter, manufacturerFilter, onlyNewCheckbox].forEach((el) => el.addEventListener(el.type === "text" ? "input" : "change", renderCatalog));
 
       renderCatalog();
+      renderCart();
     });
   </script>
 </body>

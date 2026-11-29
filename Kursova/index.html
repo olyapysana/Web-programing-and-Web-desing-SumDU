@@ -63,7 +63,6 @@
     </nav>
 
     <main class="main-content">
-      <!-- ГОЛОВНА -->
       <section id="homeView">
         <div class="hero-slider" id="heroSlider">
           <div class="slider-track">
@@ -136,10 +135,6 @@
               <a href="auth.html" class="btn btn-primary">Увійти в обліковий запис</a>
               <a href="#about" class="btn btn-secondary">Дізнатися більше про магазин</a>
             </div>
-            <div class="info-actions hidden" id="homeUserActions">
-              <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
-              <a href="#new" class="btn btn-secondary">Переглянути новинки</a>
-            </div>
           </div>
 
           <div class="preview-grid" id="categoryTabsGrid">
@@ -178,7 +173,6 @@
         </div>
       </section>
 
-      <!-- ПРО НАС -->
       <section id="aboutView" class="info-section hidden">
         <div class="info-card">
           <h2>Про нас</h2>
@@ -214,7 +208,6 @@
         </div>
       </section>
 
-      <!-- НОВИНКИ -->
       <section id="newView" class="info-section hidden">
         <div class="info-card" id="guestNewNotice">
           <h2>Новинки магазину</h2>
@@ -253,7 +246,7 @@
     const NEW_PRODUCTS = [
       {
         id: 13,
-        name: "Портативний телевізор SmartTV Mini 14\"",
+        name: "Портативний телевізор SmartTV Mini 14"",
         categoryId: "audio",
         manufacturer: "Samsung",
         price: 8900,
@@ -264,7 +257,7 @@
       },
       {
         id: 14,
-        name: "Портативний телевізор TravelScreen 17\"",
+        name: "Портативний телевізор TravelScreen 17"",
         categoryId: "audio",
         manufacturer: "LG",
         price: 10600,
@@ -353,7 +346,6 @@
 
       const authStatusText = document.getElementById("authStatusText");
       const homeGuestActions = document.getElementById("homeGuestActions");
-      const homeUserActions = document.getElementById("homeUserActions");
       const navCatalogItem = document.getElementById("navCatalogItem");
       const navAdminItem = document.getElementById("navAdminItem");
       const navAuthItem = document.getElementById("navAuthItem");
@@ -367,7 +359,6 @@
           authStatusText.textContent = `Ви увійшли в систему як ${displayName}. Вам доступні новинки та повний каталог товарів.`;
         }
         homeGuestActions?.classList.add("hidden");
-        homeUserActions?.classList.remove("hidden");
         navCatalogItem?.classList.remove("hidden");
         navAuthItem?.classList.add("hidden");
         navLogoutItem?.classList.remove("hidden");
@@ -381,7 +372,6 @@
           authStatusText.textContent = "Статус: ви переглядаєте сайт як гість. Частина розділів доступна лише після входу в систему.";
         }
         homeGuestActions?.classList.remove("hidden");
-        homeUserActions?.classList.add("hidden");
         navCatalogItem?.classList.add("hidden");
         navAdminItem?.classList.add("hidden");
         navAuthItem?.classList.remove("hidden");
@@ -398,7 +388,6 @@
         window.location.reload();
       });
 
-      // Навігація за хешем
       const homeView = document.getElementById("homeView");
       const aboutView = document.getElementById("aboutView");
       const newView = document.getElementById("newView");
@@ -424,7 +413,6 @@
       window.addEventListener("hashchange", applyRoute);
       applyRoute();
 
-      // Слайдер
       const slides = Array.from(document.querySelectorAll("#heroSlider .slide"));
       const indicators = Array.from(document.querySelectorAll("#sliderIndicators .indicator"));
       let currentSlide = 0;
@@ -442,7 +430,6 @@
         ind.addEventListener("click", () => showSlide(Number(ind.dataset.slide || 0)));
       });
 
-      // Таби tab1 - tab4
       const tabCards = Array.from(document.querySelectorAll("#categoryTabsGrid .preview-item"));
       const tabDetailTitle = document.getElementById("tabDetailTitle");
       const tabDetailDesc = document.getElementById("tabDetailDesc");
@@ -467,7 +454,6 @@
       });
       selectTab("tab1");
 
-      // Рендер новинок для авторизованих користувачів
       if (currentUser) {
         let categories = typeof getCategories === "function" ? getCategories() : [];
         if (!Array.isArray(categories) || categories.length === 0) {

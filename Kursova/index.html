@@ -5,6 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Магазин «Портативна електроніка»</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .preview-item {
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .preview-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .preview-item.active-tab {
+      outline: 2px solid #1f2937;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12);
+    }
+
+    .tab-detail-panel {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tab-detail-panel p {
+      margin: 4px 0 0;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+  </style>
 </head>
 <body>
   <div class="page-wrapper">
@@ -108,30 +142,38 @@
             </div>
           </div>
 
-          <div class="preview-grid">
-            <article class="preview-item">
-              <img src="images/slide1.jpg" alt="Смартфони та планшети">
+          <div class="preview-grid" id="categoryTabsGrid">
+            <article class="preview-item active-tab" data-tab="tab1" data-category="smartphones">
+              <img src="images/tab1.jpg" alt="Смартфони та ПК">
               <h3>Смартфони та ПК</h3>
               <p>Мобільні телефони, планшети та компактні комп'ютери для роботи й навчання.</p>
             </article>
 
-            <article class="preview-item">
-              <img src="images/slide2.jpg" alt="Аудіо та відео">
+            <article class="preview-item" data-tab="tab2" data-category="audio">
+              <img src="images/tab2.jpg" alt="Аудіо та відео">
               <h3>Аудіо та відео</h3>
               <p>Навушники, портативні медіапристрої та компактні екрани для відпочинку.</p>
             </article>
 
-            <article class="preview-item">
-              <img src="images/slide3.jpg" alt="Живлення та мережа">
+            <article class="preview-item" data-tab="tab3" data-category="power">
+              <img src="images/tab3.jpg" alt="Живлення та мережа">
               <h3>Живлення та мережа</h3>
               <p>Повербанки, зарядні пристрої та рішення для автономної роботи техніки.</p>
             </article>
 
-            <article class="preview-item">
-              <img src="images/slide4.jpg" alt="Ігри та гаджети">
+            <article class="preview-item" data-tab="tab4" data-category="gaming">
+              <img src="images/tab4.jpg" alt="Ігри та гаджети">
               <h3>Ігри та гаджети</h3>
               <p>Бездротові миші, аксесуари та розумні гаджети на кожен день.</p>
             </article>
+          </div>
+
+          <div class="tab-detail-panel" id="tabDetailPanel">
+            <div>
+              <strong id="tabDetailTitle">Смартфони та ПК</strong>
+              <p id="tabDetailDesc">Смартфони, планшети, ноутбуки та міні-ПК для щоденної роботи, навчання й подорожей.</p>
+            </div>
+            <a href="catalog.html" class="btn btn-primary btn-sm" id="tabCatalogLink">Відкрити в каталозі</a>
           </div>
         </div>
       </section>
@@ -277,6 +319,29 @@
       }
     ];
 
+    const TAB_INFO = {
+      tab1: {
+        title: "Смартфони та ПК",
+        desc: "Смартфони, планшети, ноутбуки та міні-ПК для щоденної роботи, навчання й подорожей.",
+        category: "smartphones"
+      },
+      tab2: {
+        title: "Аудіо та відео",
+        desc: "Бездротові навушники, портативні колонки та компактні телевізори/екрани.",
+        category: "audio"
+      },
+      tab3: {
+        title: "Живлення та мережа",
+        desc: "Павербанки, швидкі зарядні пристрої та автономні рішення для живлення гаджетів.",
+        category: "power"
+      },
+      tab4: {
+        title: "Ігри та гаджети",
+        desc: "Бездротові миші, розумні гаджети та компактні аксесуари для комфорту щодня.",
+        category: "gaming"
+      }
+    };
+
     document.addEventListener("DOMContentLoaded", async () => {
       try {
         if (typeof initializeDatabase === "function") {
@@ -376,6 +441,31 @@
       indicators.forEach((ind) => {
         ind.addEventListener("click", () => showSlide(Number(ind.dataset.slide || 0)));
       });
+
+      // Таби tab1 - tab4
+      const tabCards = Array.from(document.querySelectorAll("#categoryTabsGrid .preview-item"));
+      const tabDetailTitle = document.getElementById("tabDetailTitle");
+      const tabDetailDesc = document.getElementById("tabDetailDesc");
+      const tabCatalogLink = document.getElementById("tabCatalogLink");
+
+      function selectTab(tabKey) {
+        const info = TAB_INFO[tabKey];
+        if (!info) return;
+        tabCards.forEach((card) => {
+          card.classList.toggle("active-tab", card.dataset.tab === tabKey);
+        });
+        if (tabDetailTitle) tabDetailTitle.textContent = info.title;
+        if (tabDetailDesc) tabDetailDesc.textContent = info.desc;
+        if (tabCatalogLink) {
+          tabCatalogLink.href = currentUser ? "catalog.html" : "auth.html";
+          tabCatalogLink.textContent = currentUser ? "Перейти в каталог" : "Увійти для перегляду каталогу";
+        }
+      }
+
+      tabCards.forEach((card) => {
+        card.addEventListener("click", () => selectTab(card.dataset.tab));
+      });
+      selectTab("tab1");
 
       // Рендер новинок для авторизованих користувачів
       if (currentUser) {

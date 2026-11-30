@@ -5,26 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Адмін-панель — Портативна електроніка</title>
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .admin-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .cat-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .cat-row input { flex: 1; margin: 0; }
-    .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cat-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: #f3f4f6; font-size: 0.88rem; }
-    .cat-chip button { border: none; background: #fee2e2; color: #991b1b; border-radius: 5px; cursor: pointer; padding: 1px 6px; font-weight: 700; }
-    .tbl-wrap { overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; }
-    table.adm-tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    .adm-tbl th, .adm-tbl td { padding: 9px 11px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: middle; }
-    .adm-tbl th { background: #f9fafb; white-space: nowrap; }
-    .adm-thumb { width: 68px; height: 48px; max-width: none !important; object-fit: cover; border-radius: 6px; display: block; }
-    .tag-new { margin-left: 6px; padding: 2px 6px; border-radius: 999px; font-size: 0.72rem; background: #fee2e2; color: #b91c1c; font-weight: 700; }
-    .act-btns { display: flex; gap: 6px; }
-    .btn-xs { padding: 5px 9px; font-size: 0.8rem; }
-  </style>
+  <link rel="stylesheet" href="admin.css">
 </head>
 <body>
   <div class="page-wrapper">
+
+    <!-- Шапка -->
     <header class="site-header">
       <img src="images/header-banner.jpg" alt="Банер" class="header-banner-img">
       <div class="header-overlay">
@@ -33,6 +19,7 @@
       </div>
     </header>
 
+    <!-- Навігація -->
     <nav class="main-nav">
       <ul class="nav-list">
         <li><a href="index.html#home">Головна</a></li>
@@ -45,30 +32,64 @@
     </nav>
 
     <main class="main-content">
+
+      <!-- Повідомлення для тих, хто не адміністратор -->
       <section class="info-card" id="deniedBox">
         <h2>Доступ обмежено</h2>
         <p class="access-notice">Сторінка доступна лише адміністратору.</p>
-        <div class="info-actions"><a href="auth.html" class="btn btn-primary">Увійти</a></div>
+        <div class="info-actions">
+          <a href="auth.html" class="btn btn-primary">Увійти</a>
+        </div>
       </section>
 
+      <!-- Адмін-модуль -->
       <section id="adminBox" class="hidden">
+
         <div class="admin-top">
-          <div class="info-card" style="margin-bottom:0;">
+
+          <!-- Форма товару -->
+          <div class="info-card">
             <h2 id="formTitle">Додати товар</h2>
+
             <form id="prodForm">
               <input type="hidden" id="editId">
+
               <div class="form-row-2">
-                <div class="form-group"><label>Назва</label><input id="pName" required></div>
-                <div class="form-group"><label>Виробник</label><input id="pMan" required></div>
-                <div class="form-group"><label>Категорія</label><select id="pCat" required></select></div>
-                <div class="form-group"><label>Фото</label><input id="pImg" placeholder="images/phone.jpg" required></div>
-                <div class="form-group"><label>Ціна (грн)</label><input type="number" id="pPrice" min="0" required></div>
-                <div class="form-group"><label>Наявність</label><input type="number" id="pStock" min="0" required></div>
+                <div class="form-group">
+                  <label for="pName">Назва</label>
+                  <input id="pName" required>
+                </div>
+                <div class="form-group">
+                  <label for="pMan">Виробник</label>
+                  <input id="pMan" required>
+                </div>
+                <div class="form-group">
+                  <label for="pCat">Категорія</label>
+                  <select id="pCat" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="pImg">Фото</label>
+                  <input id="pImg" placeholder="images/phone.jpg" required>
+                </div>
+                <div class="form-group">
+                  <label for="pPrice">Ціна (грн)</label>
+                  <input type="number" id="pPrice" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label for="pStock">Наявність</label>
+                  <input type="number" id="pStock" min="0" required>
+                </div>
               </div>
-              <div class="form-group"><label>Опис</label><input id="pDesc" required></div>
-              <label style="display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;cursor:pointer;">
-                <input type="checkbox" id="pNew" style="width:auto;margin:0;"> Новинка
+
+              <div class="form-group">
+                <label for="pDesc">Опис</label>
+                <input id="pDesc" required>
+              </div>
+
+              <label class="check-label">
+                <input type="checkbox" id="pNew"> Новинка
               </label>
+
               <div class="info-actions">
                 <button type="submit" class="btn btn-primary btn-sm">Зберегти товар</button>
                 <button type="button" id="cancelBtn" class="btn btn-secondary btn-sm hidden">Скасувати</button>
@@ -76,33 +97,49 @@
             </form>
           </div>
 
-          <div class="info-card" style="margin-bottom:0;">
+          <!-- Категорії -->
+          <div class="info-card">
             <h2>Категорії</h2>
+
             <form id="catForm" class="cat-row">
               <input id="catInput" placeholder="Нова категорія" required>
               <button type="submit" class="btn btn-primary btn-sm">Додати</button>
             </form>
+
             <div class="cat-chips" id="catChips"></div>
-            <div class="info-actions" style="margin-top:14px;">
+
+            <div class="info-actions reset-actions">
               <button type="button" id="resetDbBtn" class="btn btn-secondary btn-sm">Скинути дані</button>
             </div>
           </div>
+
         </div>
 
+        <!-- Список товарів -->
         <div class="info-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-            <h2 id="listTitle" style="margin:0;">Товари (0)</h2>
-            <input id="searchTbl" placeholder="Пошук у списку..." style="max-width:240px;margin:0;">
+          <div class="list-head">
+            <h2 id="listTitle">Товари (0)</h2>
+            <input id="searchTbl" placeholder="Пошук у списку...">
           </div>
+
           <div class="tbl-wrap">
             <table class="adm-tbl">
               <thead>
-                <tr><th>Фото</th><th>Назва</th><th>Категорія</th><th>Виробник</th><th>Ціна</th><th>Наявність</th><th>Дії</th></tr>
+                <tr>
+                  <th>Фото</th>
+                  <th>Назва</th>
+                  <th>Категорія</th>
+                  <th>Виробник</th>
+                  <th>Ціна</th>
+                  <th>Наявність</th>
+                  <th>Дії</th>
+                </tr>
               </thead>
               <tbody id="tblBody"></tbody>
             </table>
           </div>
         </div>
+
       </section>
     </main>
 
@@ -110,122 +147,6 @@
   </div>
 
   <script src="storage.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      if (typeof initializeDatabase === "function") await initializeDatabase();
-      const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
-      if (!user || user.role !== "admin") return;
-
-      document.getElementById("deniedBox").classList.add("hidden");
-      document.getElementById("adminBox").classList.remove("hidden");
-      document.getElementById("logoutLink")?.addEventListener("click", (e) => {
-        e.preventDefault();
-        logoutCurrentUser?.();
-        location.href = "index.html#home";
-      });
-
-      let categories = typeof getCategories === "function" ? getCategories() : [];
-      let products = typeof getProducts === "function" ? getProducts() : [];
-
-      const saveAll = () => {
-        products.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
-        saveCategories?.(categories);
-        saveProducts?.(products);
-      };
-
-      const renderCats = () => {
-        const sel = document.getElementById("pCat");
-        const chips = document.getElementById("catChips");
-        sel.innerHTML = categories.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
-        chips.innerHTML = categories.map((c) => {
-          const cnt = products.filter((p) => p.categoryId === c.id).length;
-          return `<span class="cat-chip">${c.name} (${cnt}) <button type="button" data-del-cat="${c.id}">×</button></span>`;
-        }).join("");
-        chips.querySelectorAll("[data-del-cat]").forEach((btn) => {
-          btn.onclick = () => {
-            const id = btn.dataset.delCat;
-            if (products.some((p) => p.categoryId === id)) return alert("У категорії ще є товари.");
-            categories = categories.filter((c) => c.id !== id);
-            saveAll(); renderCats();
-          };
-        });
-      };
-
-      const renderTable = () => {
-        const map = new Map(categories.map((c) => [c.id, c.name]));
-        const q = document.getElementById("searchTbl").value.trim().toLowerCase();
-        const list = products.filter((p) => !q || `${p.name} ${p.manufacturer}`.toLowerCase().includes(q));
-        document.getElementById("listTitle").textContent = `Товари (${products.length})`;
-        document.getElementById("tblBody").innerHTML = list.map((p) => `
-          <tr>
-            <td><img src="${p.image}" alt="${p.name}" class="adm-thumb"></td>
-            <td><strong>${p.name}</strong>${p.isNew ? '<span class="tag-new">Новинка</span>' : ""}</td>
-            <td>${map.get(p.categoryId) || p.categoryId}</td>
-            <td>${p.manufacturer || "—"}</td>
-            <td>${Number(p.price).toLocaleString("uk-UA")} грн</td>
-            <td>${p.stock ?? 0} шт.</td>
-            <td><div class="act-btns">
-              <button type="button" class="btn btn-secondary btn-xs" data-edit="${p.id}">Ред.</button>
-              <button type="button" class="btn btn-secondary btn-xs" data-del="${p.id}">Видалити</button>
-            </div></td>
-          </tr>`).join("");
-
-        document.querySelectorAll("[data-edit]").forEach((b) => {
-          b.onclick = () => {
-            const p = products.find((x) => x.id === Number(b.dataset.edit));
-            if (!p) return;
-            editId.value = p.id; pName.value = p.name; pMan.value = p.manufacturer || "";
-            pCat.value = p.categoryId; pImg.value = p.image; pPrice.value = p.price;
-            pStock.value = p.stock ?? 0; pDesc.value = p.description || ""; pNew.checked = Boolean(p.isNew);
-            formTitle.textContent = "Редагувати товар"; cancelBtn.classList.remove("hidden");
-          };
-        });
-
-        document.querySelectorAll("[data-del]").forEach((b) => {
-          b.onclick = () => {
-            products = products.filter((x) => x.id !== Number(b.dataset.del));
-            saveAll(); renderCats(); renderTable();
-          };
-        });
-      };
-
-      const resetForm = () => {
-        editId.value = ""; prodForm.reset();
-        formTitle.textContent = "Додати товар"; cancelBtn.classList.add("hidden");
-      };
-
-      cancelBtn.onclick = resetForm;
-      prodForm.onsubmit = (e) => {
-        e.preventDefault();
-        const item = {
-          id: editId.value ? Number(editId.value) : (products.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1),
-          name: pName.value.trim(), manufacturer: pMan.value.trim(), categoryId: pCat.value,
-          image: pImg.value.trim(), price: Number(pPrice.value || 0), stock: Number(pStock.value || 0),
-          description: pDesc.value.trim(), isNew: pNew.checked
-        };
-        products = editId.value ? products.map((x) => (x.id === item.id ? item : x)) : [...products, item];
-        saveAll(); resetForm(); renderCats(); renderTable();
-      };
-
-      catForm.onsubmit = (e) => {
-        e.preventDefault();
-        const name = catInput.value.trim();
-        if (!name) return;
-        const id = name.toLowerCase().replace(/[^a-zа-яіїєґ0-9]+/gi, "-") || `c-${Date.now()}`;
-        if (!categories.some((c) => c.id === id)) categories.push({ id, name });
-        catInput.value = "";
-        saveAll(); renderCats();
-      };
-
-      resetDbBtn.onclick = () => {
-        localStorage.removeItem("portable_electronics_products");
-        localStorage.removeItem("portable_electronics_categories");
-        location.reload();
-      };
-
-      document.getElementById("searchTbl").oninput = renderTable;
-      renderCats(); renderTable();
-    });
-  </script>
+  <script src="admin.js"></script>
 </body>
 </html>

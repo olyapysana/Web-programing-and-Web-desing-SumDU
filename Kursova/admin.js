@@ -1,399 +1,177 @@
-document.addEventListener("DOMContentLoaded", async () => {
+$(async function () {
   await initializeDatabase();
 
-  const currentUser = getCurrentUser();
-  if (!currentUser) {
-    window.location.href = "auth.html";
-    return;
-  }
-
-  if (currentUser.role !== "admin") {
-    window.location.href = "catalog.html";
-    return;
-  }
-
-  document.getElementById("userBadge").textContent = `Адміністратор: ${currentUser.login}`;
-  document.getElementById("logoutLink").addEventListener("click", (e) => {
+  $("#logoutLink").on("click", function (e) {
     e.preventDefault();
     logoutCurrentUser();
     window.location.href = "index.html";
   });
 
-  const statusMessage = document.getElementById("adminStatusMessage");
-  const productForm = document.getElementById("productForm");
-  const productFormTitle = document.getElementById("productFormTitle");
-  const saveProductBtn = document.getElementById("saveProductBtn");
-  const cancelEditBtn = document.getElementById("cancelEditBtn");
-  const categoryForm = document.getElementById("categoryForm");
-  const resetDataBtn = document.getElementById("resetDataBtn");
+  // Доступ лише для адміністратора
+  const user = getCurrentUser();
+  if (!user || user.role !== "admin") return;
 
-  //  datalist заповнюється усіма доступними фото з папки images/
-  const datalist = document.getElementById("imageSuggestions");
-  if (datalist) {
-    const knownImages = [
-      "images/smartphone.jpg",
-      "images/phone.jpg",
-      "images/laptop.jpg",
-      "images/comp.jpg",
-      "images/tablet.jpg",
-      "images/smartwatch.jpg",
-      "images/headphones.jpg",
-      "images/powerbank.jpg",
-      "images/speaker.jpg",
-      "images/TV1.jpg",
-      "images/TV2.jpg",
-      "images/actioncam.jpg",
-      "images/camera.jpg",
-      "images/ereader.jpg",
-      "images/reader.jpg",
-      "images/console.jpg",
-      "images/gamepad.jpg",
-      "images/mouse1.jpg",
-      "images/mouse2.jpg",
-      "images/router.jpg",
-      "images/projector.jpg",
-      "images/solar.jpg"
-    ];
-    datalist.innerHTML = knownImages.map((src) => `<option value="${src}">`).join("");
-  }
+  $("#deniedBox").addClass("hidden");
+  $("#adminBox").removeClass("hidden");
 
-  function showStatus(text, type = "success-msg") {
-    statusMessage.textContent = text;
-    statusMessage.className = `status-message ${type}`;
-  }
+  /* -- Категорії -- */
 
-  function setError(inputId, errorId, message) {
-    const input = document.getElementById(inputId);
-    const err = document.getElementById(errorId);
-    err.textContent = message;
-    if (message) {
-      input.classList.add("input-error");
-    } else {
-      input.classList.remove("input-error");
-    }
-  }
+  function showCategories() {
+    const selected = $("#pCat").val();
+    $("#pCat, #catChips").empty();
 
-  function slugifyCategory(title) {
-    const base = title
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-zа-яіїєґ0-9]+/gi, "-")
-      .replace(/^-+|-+$/g, "");
-    return base || `category-${Date.now()}`;
-  }
-
-  function renderCategoryOptionsAndList() {
-    const categories = getCategories();
-    const selectEl = document.getElementById("productCategory");
-    const listEl = document.getElementById("adminCategoryList");
     const products = getProducts();
+    $.each(getCategories(), function (_, cat) {
+      const count = $.grep(products, (p) => p.categoryId === cat.id).length;
+      $("#pCat").append($("<option>", { value: cat.id, text: cat.name }));
 
-    const selectedValue = selectEl.value;
-    selectEl.innerHTML = "";
-    categories.forEach((cat) => {
-      const option = document.createElement("option");
-      option.value = cat.id;
-      option.textContent = cat.name;
-      selectEl.appendChild(option);
+      const $chip = $("<span>", { class: "chip", text: `${cat.name} (${count}) ` });
+      $("<button>", { type: "button", text: "×" })
+        .on("click", function () {
+          deleteCategory(cat.id);
+        })
+        .appendTo($chip);
+      $("#catChips").append($chip);
     });
-    if (selectedValue && categories.some((c) => c.id === selectedValue)) {
-      selectEl.value = selectedValue;
-    }
 
-    listEl.innerHTML = "";
-    if (categories.length === 0) {
-      listEl.innerHTML = "<li>Категорій поки немає.</li>";
+    if (selected) $("#pCat").val(selected);
+  }
+
+  function deleteCategory(id) {
+    if ($.grep(getProducts(), (p) => p.categoryId === id).length) {
+      alert("Не можна видалити категорію, у якій є товари.");
+      return;
+    }
+    saveCategories($.grep(getCategories(), (c) => c.id !== id));
+    showCategories();
+  }
+
+  $("#catForm").on("submit", function (e) {
+    e.preventDefault();
+    const name = $("#catInput").val().trim();
+    const cats = getCategories();
+
+    if ($.grep(cats, (c) => c.name.toLowerCase() === name.toLowerCase()).length) {
+      alert("Така категорія вже існує.");
       return;
     }
 
-    categories.forEach((cat) => {
-      const li = document.createElement("li");
-      const usedCount = products.filter((p) => p.categoryId === cat.id).length;
+    cats.push({ id: "cat-" + Date.now(), name: name });
+    saveCategories(cats);
+    $("#catInput").val("");
+    showCategories();
+  });
 
-      const labelSpan = document.createElement("span");
-      labelSpan.textContent = `${cat.name} (${usedCount} шт.)`;
+  /* -- Таблиця товарів -- */
 
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "btn btn-danger btn-sm";
-      delBtn.textContent = "Видалити";
-      delBtn.addEventListener("click", () => handleDeleteCategory(cat.id));
+  function showTable() {
+    const query = $("#searchTbl").val().trim().toLowerCase();
+    const cats = getCategories();
 
-      li.appendChild(labelSpan);
-      li.appendChild(delBtn);
-      listEl.appendChild(li);
+    const list = $.grep(getProducts(), function (p) {
+      return p.name.toLowerCase().includes(query) || p.manufacturer.toLowerCase().includes(query);
+    });
+
+    $("#listTitle").text(`Товари (${list.length})`);
+    const $body = $("#tblBody").empty();
+
+    $.each(list, function (_, p) {
+      const cat = cats.find((c) => c.id === p.categoryId);
+
+      const $actions = $("<td>");
+      $("<button>", { type: "button", class: "btn btn-secondary btn-sm", text: "Ред." })
+        .on("click", () => editProduct(p.id))
+        .appendTo($actions);
+      $actions.append(" ");
+      $("<button>", { type: "button", class: "btn btn-secondary btn-sm", text: "Видалити" })
+        .on("click", () => deleteProduct(p.id))
+        .appendTo($actions);
+
+      $body.append(
+        $("<tr>").append(
+          $("<td>").append($("<img>", { src: p.image, alt: p.name, class: "admin-thumb" })),
+          $("<td>").text(p.name + " ").append(p.isNew ? $("<span>", { class: "badge", text: "Новинка" }) : ""),
+          $("<td>").text(cat ? cat.name : p.categoryId),
+          $("<td>").text(p.manufacturer),
+          $("<td>").text(`${Number(p.price).toLocaleString("uk-UA")} грн`),
+          $("<td>").text(`${p.stock} шт.`),
+          $actions
+        )
+      );
     });
   }
 
-  function handleDeleteCategory(categoryId) {
-    const products = getProducts();
-    const hasProducts = products.some((p) => p.categoryId === categoryId);
-    if (hasProducts) {
-      showStatus("Неможливо видалити категорію, до якої прив'язані товари.", "error-msg");
-      return;
-    }
+  $("#searchTbl").on("input", showTable);
 
-    const updated = getCategories().filter((c) => c.id !== categoryId);
-    saveCategories(updated);
-    renderCategoryOptionsAndList();
-    showStatus("Категорію видалено.", "success-msg");
+  /* -- Форма товару -- */
+
+  function resetForm() {
+    $("#prodForm")[0].reset();
+    $("#editId").val("");
+    $("#formTitle").text("Додати товар");
+    $("#cancelBtn").addClass("hidden");
   }
 
-  function renderProductsTable() {
-    const products = getProducts();
-    const categories = getCategories();
-    const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
-    const tbody = document.getElementById("adminProductsTableBody");
-    const countSpan = document.getElementById("adminProductsCount");
+  function editProduct(id) {
+    const p = getProducts().find((x) => Number(x.id) === Number(id));
+    $("#editId").val(p.id);
+    $("#pName").val(p.name);
+    $("#pMan").val(p.manufacturer);
+    $("#pCat").val(p.categoryId);
+    $("#pImg").val(p.image);
+    $("#pPrice").val(p.price);
+    $("#pStock").val(p.stock);
+    $("#pDesc").val(p.description);
+    $("#pNew").prop("checked", Boolean(p.isNew));
 
-    countSpan.textContent = String(products.length);
-    tbody.innerHTML = "";
-
-    if (products.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Товарів у каталозі немає.</td></tr>';
-      return;
-    }
-
-    products.forEach((item) => {
-      const tr = document.createElement("tr");
-
-      const tdImg = document.createElement("td");
-      const img = document.createElement("img");
-      img.src = item.image || "images/smartphone.jpg";
-      img.alt = item.name;
-      img.className = "admin-thumb";
-      tdImg.appendChild(img);
-
-      const tdName = document.createElement("td");
-      tdName.textContent = item.name;
-
-      const tdCat = document.createElement("td");
-      tdCat.textContent = categoryMap.get(item.categoryId) || item.categoryId;
-
-      const tdMan = document.createElement("td");
-      tdMan.textContent = item.manufacturer;
-
-      const tdPrice = document.createElement("td");
-      tdPrice.textContent = `${Number(item.price).toLocaleString("uk-UA")} грн`;
-
-      const tdStock = document.createElement("td");
-      tdStock.textContent = `${Number(item.stock)} шт.`;
-
-      const tdActions = document.createElement("td");
-      const actionsWrap = document.createElement("div");
-      actionsWrap.className = "table-actions";
-
-      const editBtn = document.createElement("button");
-      editBtn.type = "button";
-      editBtn.className = "btn btn-warning btn-sm";
-      editBtn.textContent = "Редагувати";
-      editBtn.addEventListener("click", () => startEditProduct(item.id));
-
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "btn btn-danger btn-sm";
-      delBtn.textContent = "Видалити";
-      delBtn.addEventListener("click", () => deleteProduct(item.id));
-
-      actionsWrap.appendChild(editBtn);
-      actionsWrap.appendChild(delBtn);
-      tdActions.appendChild(actionsWrap);
-
-      tr.appendChild(tdImg);
-      tr.appendChild(tdName);
-      tr.appendChild(tdCat);
-      tr.appendChild(tdMan);
-      tr.appendChild(tdPrice);
-      tr.appendChild(tdStock);
-      tr.appendChild(tdActions);
-      tbody.appendChild(tr);
-    });
-  }
-
-  function resetProductForm() {
-    document.getElementById("editProductId").value = "";
-    productForm.reset();
-    productFormTitle.textContent = "Додати новий товар";
-    saveProductBtn.textContent = "Зберегти товар";
-    cancelEditBtn.classList.add("hidden");
-    [
-      ["productName", "productNameError"],
-      ["productCategory", "productCategoryError"],
-      ["productManufacturer", "productManufacturerError"],
-      ["productPrice", "productPriceError"],
-      ["productStock", "productStockError"],
-      ["productImage", "productImageError"],
-      ["productDescription", "productDescriptionError"]
-    ].forEach(([inputId, errId]) => setError(inputId, errId, ""));
-  }
-
-  function startEditProduct(productId) {
-    const product = getProducts().find((p) => Number(p.id) === Number(productId));
-    if (!product) return;
-
-    document.getElementById("editProductId").value = String(product.id);
-    document.getElementById("productName").value = product.name;
-    document.getElementById("productCategory").value = product.categoryId;
-    document.getElementById("productManufacturer").value = product.manufacturer;
-    document.getElementById("productPrice").value = String(product.price);
-    document.getElementById("productStock").value = String(product.stock);
-    document.getElementById("productImage").value = product.image;
-    document.getElementById("productDescription").value = product.description;
-
-    productFormTitle.textContent = `Редагування товару #${product.id}`;
-    saveProductBtn.textContent = "Оновити товар";
-    cancelEditBtn.classList.remove("hidden");
+    $("#formTitle").text("Редагувати товар #" + p.id);
+    $("#cancelBtn").removeClass("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function deleteProduct(productId) {
-    const updated = getProducts().filter((p) => Number(p.id) !== Number(productId));
-    saveProducts(updated);
-    renderProductsTable();
-    renderCategoryOptionsAndList();
-    showStatus("Товар видалено з каталогу.", "success-msg");
+  function deleteProduct(id) {
+    saveProducts($.grep(getProducts(), (p) => Number(p.id) !== Number(id)));
+    showTable();
+    showCategories();
   }
 
-  function validateProductForm() {
-    let valid = true;
-
-    const name = document.getElementById("productName").value.trim();
-    if (name.length < 2) {
-      setError("productName", "productNameError", "*введіть назву товару (мінімум 2 символи)");
-      valid = false;
-    } else {
-      setError("productName", "productNameError", "");
-    }
-
-    const categoryId = document.getElementById("productCategory").value;
-    if (!categoryId) {
-      setError("productCategory", "productCategoryError", "*оберіть категорію");
-      valid = false;
-    } else {
-      setError("productCategory", "productCategoryError", "");
-    }
-
-    const manufacturer = document.getElementById("productManufacturer").value.trim();
-    if (manufacturer.length < 2) {
-      setError("productManufacturer", "productManufacturerError", "*вкажіть виробника");
-      valid = false;
-    } else {
-      setError("productManufacturer", "productManufacturerError", "");
-    }
-
-    const priceVal = Number(document.getElementById("productPrice").value);
-    if (!Number.isFinite(priceVal) || priceVal <= 0) {
-      setError("productPrice", "productPriceError", "*ціна має бути більшою за 0");
-      valid = false;
-    } else {
-      setError("productPrice", "productPriceError", "");
-    }
-
-    const stockVal = Number(document.getElementById("productStock").value);
-    if (!Number.isInteger(stockVal) || stockVal < 0) {
-      setError("productStock", "productStockError", "*кількість має бути цілим числом 0 або більше");
-      valid = false;
-    } else {
-      setError("productStock", "productStockError", "");
-    }
-
-    const image = document.getElementById("productImage").value.trim();
-    if (!image) {
-      setError("productImage", "productImageError", "*вкажіть шлях до зображення");
-      valid = false;
-    } else {
-      setError("productImage", "productImageError", "");
-    }
-
-    const description = document.getElementById("productDescription").value.trim();
-    if (description.length < 5) {
-      setError("productDescription", "productDescriptionError", "*додайте короткий опис товару");
-      valid = false;
-    } else {
-      setError("productDescription", "productDescriptionError", "");
-    }
-
-    return valid;
-  }
-
-  productForm.addEventListener("submit", (e) => {
+  $("#prodForm").on("submit", function (e) {
     e.preventDefault();
-    if (!validateProductForm()) {
-      showStatus("Перевірте правильність заповнення полів форми товару.", "error-msg");
-      return;
-    }
-
-    const editId = document.getElementById("editProductId").value;
     const products = getProducts();
+    const editId = $("#editId").val();
 
-    const payload = {
-      name: document.getElementById("productName").value.trim(),
-      categoryId: document.getElementById("productCategory").value,
-      manufacturer: document.getElementById("productManufacturer").value.trim(),
-      price: Number(document.getElementById("productPrice").value),
-      stock: Number(document.getElementById("productStock").value),
-      image: document.getElementById("productImage").value.trim(),
-      description: document.getElementById("productDescription").value.trim()
+    const data = {
+      name: $("#pName").val().trim(),
+      manufacturer: $("#pMan").val().trim(),
+      categoryId: $("#pCat").val(),
+      image: $("#pImg").val().trim(),
+      price: Number($("#pPrice").val()),
+      stock: Number($("#pStock").val()),
+      description: $("#pDesc").val().trim(),
+      isNew: $("#pNew").is(":checked")
     };
 
     if (editId) {
-      const updated = products.map((p) =>
-        Number(p.id) === Number(editId) ? { ...p, ...payload } : p
-      );
-      saveProducts(updated);
-      showStatus("Товар успішно оновлено!", "success-msg");
+      saveProducts($.map(products, (p) => (Number(p.id) === Number(editId) ? { ...p, ...data } : p)));
     } else {
-      const nextId = products.reduce((maxId, p) => Math.max(maxId, Number(p.id) || 0), 0) + 1;
-      products.push({ id: nextId, isNew: true, ...payload });
+      products.push({ id: Math.max(0, ...products.map((p) => Number(p.id))) + 1, ...data });
       saveProducts(products);
-      showStatus("Новий товар додано до каталогу!", "success-msg");
     }
 
-    resetProductForm();
-    renderProductsTable();
-    renderCategoryOptionsAndList();
+    resetForm();
+    showTable();
+    showCategories();
   });
 
-  cancelEditBtn.addEventListener("click", resetProductForm);
+  $("#cancelBtn").on("click", resetForm);
 
-  categoryForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("categoryNameInput");
-    const name = input.value.trim();
-
-    if (name.length < 2) {
-      setError("categoryNameInput", "categoryNameError", "*введіть назву категорії (мінімум 2 символи)");
-      return;
-    }
-    setError("categoryNameInput", "categoryNameError", "");
-
-    const categories = getCategories();
-    if (categories.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
-      setError("categoryNameInput", "categoryNameError", "*така категорія вже існує");
-      return;
-    }
-
-    let id = slugifyCategory(name);
-    if (categories.some((c) => c.id === id)) {
-      id = `${id}-${Date.now()}`;
-    }
-
-    categories.push({ id, name });
-    saveCategories(categories);
-    input.value = "";
-    renderCategoryOptionsAndList();
-    showStatus("Нову категорію додано.", "success-msg");
-  });
-
-  resetDataBtn.addEventListener("click", async () => {
+  $("#resetDbBtn").on("click", async function () {
     await resetDatabaseToDefault();
-    resetProductForm();
-    renderCategoryOptionsAndList();
-    renderProductsTable();
-    showStatus("Дані скинуто до початкового стану з database.json.", "success-msg");
+    resetForm();
+    showCategories();
+    showTable();
   });
 
-  renderCategoryOptionsAndList();
-  renderProductsTable();
+  showCategories();
+  showTable();
 });
-

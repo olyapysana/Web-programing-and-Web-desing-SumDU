@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const categoryForm = document.getElementById("categoryForm");
   const resetDataBtn = document.getElementById("resetDataBtn");
 
-  // Заповнюємо datalist усіма доступними фото з папки images/
+  //  datalist заповнюється усіма доступними фото з папки images/
   const datalist = document.getElementById("imageSuggestions");
   if (datalist) {
     const knownImages = [

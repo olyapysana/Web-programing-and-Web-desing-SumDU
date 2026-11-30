@@ -1,1 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адмін-панель — Портативна електроніка</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="page-wrapper">
 
+    <!-- Шапка -->
+    <header class="site-header">
+      <img src="images/header-banner.jpg" alt="Банер" class="header-banner-img">
+      <div class="header-overlay">
+        <h1>Магазин «Портативна електроніка»</h1>
+        <p class="header-subtitle">Адмін-панель</p>
+      </div>
+    </header>
+
+    <!-- Навігація -->
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="index.html#home">Головна</a></li>
+        <li><a href="index.html#about">Про нас</a></li>
+        <li><a href="index.html#new">Новинки</a></li>
+        <li><a href="catalog.html">Каталог товарів</a></li>
+        <li><a href="admin.html" class="active">Адмін-панель</a></li>
+        <li><a href="#" id="logoutLink">Вийти</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+
+      <!-- Повідомлення для тих, хто не адміністратор -->
+      <section class="info-card" id="deniedBox">
+        <h2>Доступ обмежено</h2>
+        <p class="access-notice">Сторінка доступна лише адміністратору.</p>
+        <div class="info-actions">
+          <a href="auth.html" class="btn btn-primary">Увійти</a>
+        </div>
+      </section>
+
+      <!-- Адмін-модуль -->
+      <section id="adminBox" class="hidden">
+
+        <div class="admin-top">
+
+          <!-- Форма товару -->
+          <div class="info-card">
+            <h2 id="formTitle">Додати товар</h2>
+
+            <form id="prodForm">
+              <input type="hidden" id="editId">
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="pName">Назва</label>
+                  <input id="pName" required>
+                </div>
+                <div class="form-group">
+                  <label for="pMan">Виробник</label>
+                  <input id="pMan" required>
+                </div>
+                <div class="form-group">
+                  <label for="pCat">Категорія</label>
+                  <select id="pCat" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="pImg">Фото</label>
+                  <input id="pImg" placeholder="images/phone.jpg" required>
+                </div>
+                <div class="form-group">
+                  <label for="pPrice">Ціна (грн)</label>
+                  <input type="number" id="pPrice" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label for="pStock">Наявність</label>
+                  <input type="number" id="pStock" min="0" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pDesc">Опис</label>
+                <input id="pDesc" required>
+              </div>
+
+              <label class="check-label">
+                <input type="checkbox" id="pNew"> Новинка
+              </label>
+
+              <div class="info-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Зберегти товар</button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary btn-sm hidden">Скасувати</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Категорії -->
+          <div class="info-card">
+            <h2>Категорії</h2>
+
+            <form id="catForm" class="cat-row">
+              <input id="catInput" placeholder="Нова категорія" required>
+              <button type="submit" class="btn btn-primary btn-sm">Додати</button>
+            </form>
+
+            <div class="cat-chips" id="catChips"></div>
+
+            <div class="info-actions reset-actions">
+              <button type="button" id="resetDbBtn" class="btn btn-secondary btn-sm">Скинути дані</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Список товарів -->
+        <div class="info-card">
+          <div class="list-head">
+            <h2 id="listTitle">Товари (0)</h2>
+            <input id="searchTbl" placeholder="Пошук у списку...">
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="adm-tbl">
+              <thead>
+                <tr>
+                  <th>Фото</th>
+                  <th>Назва</th>
+                  <th>Категорія</th>
+                  <th>Виробник</th>
+                  <th>Ціна</th>
+                  <th>Наявність</th>
+                  <th>Дії</th>
+                </tr>
+              </thead>
+              <tbody id="tblBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="site-footer">Писана Ольга &copy; 2026</footer>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

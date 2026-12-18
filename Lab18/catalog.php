@@ -13,8 +13,8 @@ $name = htmlspecialchars($_SESSION['user_name'] ?? '', ENT_QUOTES);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог — Портативна електроніка</title>
-  <link rel="stylesheet" href="../Lab11/styles.css">
-  <link rel="stylesheet" href="../Lab11/catalog.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="catalog.css">
 </head>
 <body>
   <div class="page-wrapper">

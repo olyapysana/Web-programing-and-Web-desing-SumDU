@@ -75,7 +75,7 @@ $currentRole = $_SESSION['user_role'] ?? null;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Вхід / Реєстрація — Портативна електроніка</title>
-  <link rel="stylesheet" href="../Lab11/styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="page-wrapper">

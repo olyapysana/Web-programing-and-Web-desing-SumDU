@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин «Портативна електроніка»</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
+      <div class="header-overlay">
+        <h1>Магазин «Портативна електроніка»</h1>
+        <p class="header-subtitle">Сучасні гаджети, мобільні аксесуари та автономна техніка</p>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="#home" id="navHome" class="active">Головна</a></li>
+        <li><a href="#about" id="navAbout">Про нас</a></li>
+        <li><a href="#new" id="navNew">Новинки</a></li>
+        <li id="navCatalogItem" class="hidden"><a href="catalog.html">Каталог товарів</a></li>
+        <li id="navAdminItem" class="hidden"><a href="admin.html">Адмін-панель</a></li>
+        <li id="navAuthItem"><a href="auth.html">Вхід / Реєстрація</a></li>
+        <li id="navLogoutItem" class="hidden"><a href="#" id="logoutLink">Вийти</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <section id="homeView">
+        <div class="hero-slider" id="heroSlider">
+          <div class="slider-track">
+            <div class="slide active">
+              <div class="slide-image-wrap">
+                <img src="images/slide1.jpg" alt="Смартфони">
+              </div>
+              <div class="slide-text">
+                <h2>Смартфони</h2>
+                <p class="slide-tagline">Сучасні технології зв'язку</p>
+                <p class="slide-description">Потужні процесори, багатокамерні системи професійного рівня та яскраві AMOLED-екрани з високою частотою оновлення для роботи й розваг.</p>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image-wrap">
+                <img src="images/slide2.jpg" alt="Бездротові навушники">
+              </div>
+              <div class="slide-text">
+                <h2>Бездротові навушники</h2>
+                <p class="slide-tagline">Чистий звук та комфорт</p>
+                <p class="slide-description">Активне шумозаглушення, глибокий бас та тривала автономність до 30 годин з зарядним кейсом для щоденного використання.</p>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image-wrap">
+                <img src="images/slide3.jpg" alt="Смарт-годинники">
+              </div>
+              <div class="slide-text">
+                <h2>Смарт-годинники</h2>
+                <p class="slide-tagline">Ваш фітнес-тренер на зап'ясті</p>
+                <p class="slide-description">Цілодобовий моніторинг здоров'я, пульсу, рівня кисню в крові та безліч спортивних режимів для ефективних тренувань.</p>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image-wrap">
+                <img src="images/slide4.jpg" alt="Планшети">
+              </div>
+              <div class="slide-text">
+                <h2>Планшети</h2>
+                <p class="slide-tagline">Для навчання та творчості</p>
+                <p class="slide-description">Легкі, тонкі та продуктивні пристрої з підтримкою стилусів для перегляду контенту, малювання та мобільного офісу.</p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="slider-arrow slider-prev" id="prevSlideBtn" aria-label="Попередній слайд">&#10094;</button>
+          <button type="button" class="slider-arrow slider-next" id="nextSlideBtn" aria-label="Наступний слайд">&#10095;</button>
+
+          <div class="slider-indicators" id="sliderIndicators">
+            <button type="button" class="indicator active" data-slide="0" aria-label="Слайд 1"></button>
+            <button type="button" class="indicator" data-slide="1" aria-label="Слайд 2"></button>
+            <button type="button" class="indicator" data-slide="2" aria-label="Слайд 3"></button>
+            <button type="button" class="indicator" data-slide="3" aria-label="Слайд 4"></button>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="info-card">
+            <h2>Ласкаво просимо до магазину «Портативна електроніка»</h2>
+            <p id="authStatusText" class="access-notice">
+              Статус: ви переглядаєте сайт як гість. Частина розділів доступна лише після входу в систему.
+            </p>
+            <p>
+              Тут зібрана портативна електроніка на кожен день: смартфони, планшети, ноутбуки, навушники, павербанки та розумні гаджети. Знаходьте потрібну модель за назвою, обирайте за виробником і категорією та порівнюйте варіанти в одному місці.
+            </p>
+            <div class="info-actions" id="homeGuestActions">
+              <a href="auth.html" class="btn btn-primary">Увійти в обліковий запис</a>
+              <a href="#about" class="btn btn-secondary">Дізнатися більше про магазин</a>
+            </div>
+            <div class="info-actions hidden" id="homeUserActions">
+              <a href="catalog.html" class="btn btn-primary">Перейти до каталогу товарів</a>
+              <a href="#new" class="btn btn-secondary">Переглянути новинки</a>
+            </div>
+          </div>
+
+          <div class="preview-grid" id="categoryTabsGrid">
+            <article class="preview-item active-tab" data-tab="tab1" data-category="smartphones">
+              <img src="images/tab1.jpg" alt="Смартфони, планшети та ПК">
+              <h3>Смартфони, планшети та ПК</h3>
+              <p>Мобільні телефони, планшети та компактні комп'ютери для роботи й навчання.</p>
+            </article>
+
+            <article class="preview-item" data-tab="tab2" data-category="audio">
+              <img src="images/tab2.jpg" alt="Аудіо, відео та ТБ">
+              <h3>Аудіо, відео та ТБ</h3>
+              <p>Навушники, телевізори, портативні медіапристрої та компактні екрани для відпочинку.</p>
+            </article>
+
+            <article class="preview-item" data-tab="tab3" data-category="power">
+              <img src="images/tab3.jpg" alt="Живлення та мережа">
+              <h3>Живлення та мережа</h3>
+              <p>Повербанки, зарядні пристрої та рішення для автономної роботи техніки.</p>
+            </article>
+
+            <article class="preview-item" data-tab="tab4" data-category="gaming">
+              <img src="images/tab4.jpg" alt="Ігри та гаджети">
+              <h3>Ігри та гаджети</h3>
+              <p>Бездротові миші, аксесуари та розумні гаджети на кожен день.</p>
+            </article>
+          </div>
+
+          <div class="tab-detail-panel" id="tabDetailPanel">
+            <div>
+              <strong id="tabDetailTitle">Смартфони, планшети та ПК</strong>
+              <p id="tabDetailDesc">Смартфони, планшети, ноутбуки та міні-ПК для щоденної роботи, навчання й подорожей.</p>
+            </div>
+            <a href="auth.html" class="btn btn-primary btn-sm" id="tabCatalogLink">Увійти для перегляду каталогу</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="aboutView" class="info-section hidden">
+        <div class="info-card">
+          <h2>Про нас</h2>
+          <p>
+            Магазин «Портативна електроніка» — це електронний каталог мобільних пристроїв, комп'ютерної техніки та автономних гаджетів. В асортименті представлені смартфони, планшети, ноутбуки та міні-ПК, а також телевізори, аудіопристрої, засоби живлення, мережеві рішення та аксесуари для роботи й поїздок.
+          </p>
+
+          <h3>Історія магазину</h3>
+          <p>
+            Ми розпочали роботу з простої ідеї — зібрати в одному зручному місці компактні та автономні пристрої, які допомагають залишатися на зв'язку, навчатися й працювати будь-де. З моменту запуску ми пройшли шлях від невеликої добірки мобільних гаджетів до повноцінного каталогу сучасної портативної електроніки та вже допомогли тисячам клієнтів підібрати техніку під власні потреби.
+          </p>
+
+          <h3>Чому обирають нас</h3>
+          <ul>
+            <li>Офіційна гарантія на всі товари</li>
+            <li>Швидка доставка по Україні</li>
+            <li>Консультація перед покупкою</li>
+            <li>Чесні ціни та акції</li>
+            <li>Сервісна підтримка після продажу</li>
+          </ul>
+
+          <h3>Гарантія та повернення</h3>
+          <p>
+            На всі пристрої в каталозі діє офіційна гарантія виробника (від 12 до 24 місяців залежно від категорії та моделі). Обмін або повернення товару належної якості можливі протягом 14 календарних днів з моменту отримання за умови збереження товарного вигляду, повної комплектації, заводського пакування та розрахункового документа.
+          </p>
+
+          <h3>Контакти</h3>
+          <ul>
+            <li><strong>Email:</strong> info@electronic.ua</li>
+            <li><strong>Телефон:</strong> +38 (099) 000-00-00</li>
+            <li><strong>Графік роботи:</strong> Пн–Пт, 09:00–18:00</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="newView" class="info-section hidden">
+        <div class="info-card" id="guestNewNotice">
+          <h2>Новинки магазину</h2>
+          <p class="access-notice">
+            Статус: ви переглядаєте сайт як гість. Повний список новинок і каталог товарів відкриваються після входу в обліковий запис.
+          </p>
+          <div class="info-actions">
+            <a href="auth.html" class="btn btn-primary">Увійти або зареєструватися</a>
+          </div>
+        </div>
+
+        <div id="newProductsContainer" class="hidden">
+          <div class="info-card" style="margin-bottom: 18px;">
+            <h2>Новинки</h2>
+            <p>Останні надходження портативної електроніки: компактні телевізори, міні-ПК, нові смартфони та бездротові миші.</p>
+          </div>
+          <div class="products-grid" id="newProductsGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Писана Ольга &copy; 2026
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="storage.js"></script>
+  <script src="auth.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

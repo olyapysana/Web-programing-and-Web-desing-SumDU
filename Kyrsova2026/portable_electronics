@@ -1,0 +1,87 @@
+CREATE DATABASE IF NOT EXISTS portable_electronics
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE portable_electronics;
+
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS goods;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS users;
+SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE categories (
+  id VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(120) NOT NULL UNIQUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE products (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  category_id VARCHAR(64) NOT NULL,
+  manufacturer VARCHAR(100) NOT NULL,
+  price DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+  stock INT UNSIGNED NOT NULL DEFAULT 0,
+  is_new TINYINT(1) NOT NULL DEFAULT 0,
+  image VARCHAR(255) NOT NULL DEFAULT 'images/smartphone.jpg',
+  description TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_products_category (category_id),
+  KEY idx_products_manufacturer (manufacturer),
+  KEY idx_products_is_new (is_new),
+  CONSTRAINT fk_products_category
+    FOREIGN KEY (category_id) REFERENCES categories(id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  login VARCHAR(60) NOT NULL UNIQUE,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+INSERT INTO categories (id, name) VALUES
+  ('smartphones', 'Смартфони, планшети та ПК'),
+  ('audio', 'Аудіо, відео та ТБ'),
+  ('power', 'Живлення та мережа'),
+  ('gaming', 'Ігри та гаджети');
+
+INSERT INTO products (id, name, category_id, manufacturer, price, stock, is_new, image, description) VALUES
+  (1, 'Смартфон Galaxy A55 5G', 'smartphones', 'Samsung', 15499.00, 7, 0, 'images/smartphone.jpg', 'Портативний смартфон з яскравим AMOLED-екраном, швидкою зарядкою та захистом від води.'),
+  (2, 'Ноутбук VivoBook Go 15', 'smartphones', 'ASUS', 21900.00, 4, 0, 'images/laptop.jpg', 'Легкий портативний ноутбук для навчання, офісної роботи та поїздок.'),
+  (3, 'Планшет iPad 10.9', 'smartphones', 'Apple', 18500.00, 5, 0, 'images/tablet.jpg', 'Мобільний планшет із великим дисплеєм, підтримкою стилуса та тривалою автономністю.'),
+  (4, 'Бездротові навушники SoundPro ANC', 'audio', 'Sony', 4200.00, 9, 0, 'images/headphones.jpg', 'Компактні бездротові навушники з активним шумозаглушенням та зарядним кейсом.'),
+  (5, 'Портативна колонка Pulse Mini', 'audio', 'JBL', 3650.00, 6, 0, 'images/speaker.jpg', 'Портативна акустика з чистим звучанням та зручним форматом для прогулянок.'),
+  (6, 'Екшн-камера ActionCam 4K', 'audio', 'DJI', 11200.00, 3, 0, 'images/actioncam.jpg', 'Компактна камера для зйомки в русі, подорожей та активного відпочинку.'),
+  (7, 'PowerBank 20000mAh FastCharge', 'power', 'Anker', 1890.00, 12, 0, 'images/powerbank.jpg', 'Ємний портативний акумулятор з підтримкою швидкої зарядки та індикатором заряду.'),
+  (8, 'Сонячна панель SolarGo 30W', 'power', 'EcoFlow', 4950.00, 4, 0, 'images/solar.jpg', 'Складана портативна сонячна панель для підзарядки гаджетів поза домом.'),
+  (9, 'Мобільний роутер 4G/5G PocketWiFi', 'power', 'TP-Link', 2750.00, 8, 0, 'images/router.jpg', 'Кишеньковий Wi-Fi роутер для стабільного інтернету в дорозі чи відрядженні.'),
+  (10, 'Смарт-годинник Watch Fit 3', 'gaming', 'Xiaomi', 3100.00, 10, 0, 'images/smartwatch.jpg', 'Розумний годинник з моніторингом пульсу, сну та спортивних тренувань.'),
+  (11, 'Портативна консоль GamePocket', 'gaming', 'Nintendo', 9800.00, 5, 0, 'images/console.jpg', 'Портативна ігрова консоль для розваг у дорозі та вдома.'),
+  (12, 'Міні-проєктор BeamGo HD', 'gaming', 'Xiaomi', 6400.00, 3, 0, 'images/projector.jpg', 'Компактний портативний проєктор для перегляду фільмів і презентацій.'),
+  (13, 'Портативний телевізор SmartTV Mini 14"', 'audio', 'Samsung', 8900.00, 6, 1, 'images/TV1.jpg', 'Компактний портативний телевізор з чітким екраном, вбудованими динаміками та зручним підключенням.'),
+  (14, 'Портативний телевізор TravelScreen 17"', 'audio', 'LG', 10600.00, 4, 1, 'images/TV2.jpg', 'Мобільний телевізор для кухні, дачі чи поїздок із підтримкою цифрового ТБ та медіаплеєра.'),
+  (15, 'Міні-ПК CompactBox Pro', 'smartphones', 'ASUS', 16800.00, 5, 1, 'images/comp.jpg', 'Надкомпактний комп\'ютер для роботи, навчання та мультимедіа з низьким енергоспоживанням.'),
+  (16, 'Смартфон EdgePhone X1', 'smartphones', 'Xiaomi', 14200.00, 8, 1, 'images/phone.jpg', 'Сучасний смартфон із плавним дисплеєм, швидким процесором та ємною батареєю.'),
+  (17, 'Бездротова миша AirClick M1', 'gaming', 'Logitech', 1350.00, 14, 1, 'images/mouse1.jpg', 'Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш.'),
+  (18, 'Портативна миша GlidePro M2', 'gaming', 'ASUS', 1590.00, 9, 1, 'images/mouse2.jpg', 'Легка компактна миша для роботи з ноутбуком у дорозі та вдома.');
+
+  SELECT id, login, email, role FROM portable_electronics.users;
+  
+  UPDATE portable_electronics.users
+SET role = 'user'
+WHERE id = 1;
+
+ UPDATE portable_electronics.users
+SET role = 'admin'
+WHERE id = 2;
+
+
+SELECT id, login, email, role FROM portable_electronics.users;

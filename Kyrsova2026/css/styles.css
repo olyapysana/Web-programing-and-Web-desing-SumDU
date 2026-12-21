@@ -1,0 +1,15 @@
+@import url("main.css");
+@import url("header.css");
+@import url("about.css");
+@import url("new.css");
+
+
+.btn.auth-submit-btn {
+  padding: 10px 18px;
+}
+
+@media (max-width: 768px) {
+  .main-content .auth-container {
+    padding: 22px 18px;
+  }
+}

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
 
+// Перевірка сесії та ролі адміністратора на рівні API
 requireAdmin();
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -45,6 +46,7 @@ function resolveUploadedProductImage(string $fallbackImage): string
         sendJson(['success' => false, 'message' => 'Некоректний завантажений файл.'], 400);
     }
 
+    // Визначаємо реальний MIME-тип файлу, а не довіряємо назві
     $finfo = new finfo(FILEINFO_MIME_TYPE);
     $mime = (string)$finfo->file($tmpName);
     $allowed = [
@@ -63,6 +65,7 @@ function resolveUploadedProductImage(string $fallbackImage): string
         sendJson(['success' => false, 'message' => 'Не вдалося створити каталог images.'], 500);
     }
 
+    // Випадкове ім'я захищає від перезапису та колізій
     $filename = 'prod_' . bin2hex(random_bytes(6)) . '.' . $allowed[$mime];
     $targetPath = $imagesDir . '/' . $filename;
 
@@ -107,6 +110,7 @@ try {
             sendJson(['success' => false, 'message' => 'Не вказано категорію.'], 422);
         }
 
+        // Заборона видалення категорії, якщо на неї посилаються товари
         $cntStmt = $pdo->prepare('SELECT COUNT(*) AS cnt FROM products WHERE category_id = :id');
         $cntStmt->execute(['id' => $id]);
         if ((int)($cntStmt->fetch()['cnt'] ?? 0) > 0) {

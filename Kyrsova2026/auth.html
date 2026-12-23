@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Вхід / Реєстрація — Портативна електроніка</title>
- <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
 </head>
 <body>
   <div class="page-wrapper">
+    <!-- Шапка сайту та навігаційна панель -->
     <header class="site-header">
       <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
       <div class="header-overlay">
@@ -30,12 +31,14 @@
     </nav>
 
     <main class="main-content">
+      <!-- Контейнер вкладок та форм автентифікації користувача -->
       <div class="auth-container">
         <div class="auth-tabs">
           <button type="button" id="tabLoginBtn" class="auth-tab-btn active">Вхід</button>
           <button type="button" id="tabRegisterBtn" class="auth-tab-btn">Реєстрація</button>
         </div>
 
+        <!-- Форма входу до існуючого облікового запису -->
         <section id="loginSection" class="auth-box">
           <h2>Вхід до облікового запису</h2>
 
@@ -55,6 +58,7 @@
           </form>
         </section>
 
+        <!-- Форма реєстрації нового покупця -->
         <section id="registerSection" class="auth-box hidden">
           <h2>Реєстрація покупця</h2>
 
@@ -86,11 +90,13 @@
       </div>
     </main>
 
+    <!-- Футер сторінки -->
     <footer class="site-footer">
       Писана Ольга &copy; 2026
     </footer>
   </div>
 
+  <!-- Клієнтські сценарії взаємодії з API автентифікації та станом сесії -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="storage.js"></script>
   <script src="auth.js"></script>

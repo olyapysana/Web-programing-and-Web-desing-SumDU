@@ -1,4 +1,4 @@
-function escHtml(value) {
+function escHtml(value) { // Екранування спецсимволів для запобігання XSS-ін'єкціям у DOM
   return String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -6,10 +6,10 @@ function escHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-$(async function () {
+$(async function () { // Ініціалізація клієнтської логіки панелі адміністратора після завантаження DOM
   const user = await getCurrentUser();
 
-  if (!user || user.role !== 'admin') {
+  if (!user || user.role !== 'admin') { // Клієнтське приховування панелі за відсутності прав адміністратора
     $('#deniedBox').removeClass('hidden');
     $('#adminBox').addClass('hidden');
     $('#logoutLink').closest('li').toggleClass('hidden', !user);
@@ -19,14 +19,14 @@ $(async function () {
   $('#deniedBox').addClass('hidden');
   $('#adminBox').removeClass('hidden');
 
-  let categories = [];
-  let products = [];
+  let categories = []; // Локальний кеш довідника категорій
+  let products = []; // Локальний кеш списку товарів каталогу
 
-  function setStatus(text, ok = true) {
+  function setStatus(text, ok = true) { // Відображення статусного повідомлення операції
     $('#adminStatusMessage').text(text).css('color', ok ? '#2e7d32' : '#c62828');
   }
 
-  function setCurrentImageLabel(path, show = false) {
+  function setCurrentImageLabel(path, show = false) { // Оновлення індикатора поточного зображення товару
     const clean = path || '';
     $('#pImg').val(clean);
 
@@ -37,7 +37,7 @@ $(async function () {
     }
   }
 
-  function resetForm() {
+  function resetForm() { // Скидання форми товару у режим створення нового запису
     $('#prodForm')[0].reset();
     $('#editId').val('');
     $('#pImgFile').val('');
@@ -47,7 +47,7 @@ $(async function () {
     $('#cancelBtn').addClass('hidden');
   }
 
-  function renderCategories() {
+  function renderCategories() { // Рендеринг списку категорій у селекті форми та у вигляді чіпів
     $('#pCat').html(
       categories.map((c) => `<option value="${escHtml(c.id)}">${escHtml(c.name)}</option>`).join('')
     );
@@ -62,7 +62,7 @@ $(async function () {
     );
   }
 
-  function renderTable() {
+  function renderTable() { // Рендеринг таблиці товарів із урахуванням пошукового фільтра
     const q = $('#searchTbl').val().trim().toLowerCase();
     const list = products.filter((p) =>
       !q || `${p.name} ${p.manufacturer} ${p.categoryName || ''}`.toLowerCase().includes(q)
@@ -96,7 +96,7 @@ $(async function () {
     );
   }
 
-  async function refresh() {
+  async function refresh() { // Синхронізація локального стану каталогу з серверним API
     const res = await apiRequest('catalog.php');
     categories = res.categories || [];
     products = res.products || [];
@@ -104,7 +104,7 @@ $(async function () {
     renderTable();
   }
 
-  $('#pImgFile').on('change', function () {
+  $('#pImgFile').on('change', function () { // Відображення імені обраного файлу або відновлення поточного шляху
     const file = this.files && this.files[0];
     const isEditing = Boolean($('#editId').val());
 
@@ -118,7 +118,7 @@ $(async function () {
   });
 
   /* ----- Категорії ----- */
-  $('#catForm').on('submit', async function (e) {
+  $('#catForm').on('submit', async function (e) { // Обробка створення нової категорії
     e.preventDefault();
     const name = $('#catInput').val().trim();
     if (name.length < 2) return setStatus('Назва категорії: мінімум 2 символи.', false);
@@ -132,7 +132,7 @@ $(async function () {
     }
   });
 
-  $('#catChips').on('click', '.del-cat', async function () {
+  $('#catChips').on('click', '.del-cat', async function () { // Обробка видалення обраної категорії
     const id = String($(this).data('id'));
     if (!confirm('Видалити категорію?')) return;
     try {
@@ -145,7 +145,7 @@ $(async function () {
   });
 
   /* ----- Товари (з FormData для завантаження фото на сервер) ----- */
-  $('#prodForm').on('submit', async function (e) {
+  $('#prodForm').on('submit', async function (e) { // Валідація та надсилання форми створення/оновлення товару
     e.preventDefault();
 
     const id = Number($('#editId').val() || 0);
@@ -171,7 +171,7 @@ $(async function () {
       return setStatus('Ціна та наявність мають бути невід’ємними числами (наявність — цілим).', false);
     }
 
-    const formData = new FormData();
+    const formData = new FormData(); // Формування multipart-запиту для передачі полів і файлу зображення
     if (id) formData.append('id', String(id));
     formData.append('name', name);
     formData.append('manufacturer', manufacturer);
@@ -205,7 +205,7 @@ $(async function () {
     }
   });
 
-  $('#tblBody').on('click', '.edit-prod', function () {
+  $('#tblBody').on('click', '.edit-prod', function () { // Заповнення форми даними товару для редагування
     const id = Number($(this).data('id'));
     const p = products.find((x) => Number(x.id) === id);
     if (!p) return;
@@ -227,7 +227,7 @@ $(async function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  $('#tblBody').on('click', '.del-prod', async function () {
+  $('#tblBody').on('click', '.del-prod', async function () { // Видалення картки товару після підтвердження
     const id = Number($(this).data('id'));
     if (!confirm('Видалити товар?')) return;
     try {
@@ -242,7 +242,7 @@ $(async function () {
   $('#cancelBtn').on('click', resetForm);
   $('#searchTbl').on('input', renderTable);
 
-  $('#resetDbBtn').on('click', async function () {
+  $('#resetDbBtn').on('click', async function () { // Скидання каталогу до початкового набору даних
     if (!confirm('Скинути каталог до database.json? Усі поточні товари буде видалено.')) return;
     try {
       await apiRequest('admin.php?action=reset_defaults', { method: 'POST' });
@@ -254,7 +254,7 @@ $(async function () {
     }
   });
 
-  try {
+  try { // Початкове завантаження даних панелі адміністрування
     setCurrentImageLabel('', false);
     await refresh();
   } catch (err) {

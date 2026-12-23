@@ -1,4 +1,4 @@
-.auth-container {
+.auth-container { /* Центрований контейнер форм входу та реєстрації */
   max-width: 480px;
   margin: 24px auto;
   background-color: #ffffff;
@@ -8,13 +8,13 @@
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
 }
 
-.auth-tabs {
+.auth-tabs { /* Панель перемикання між вкладками автентифікації */
   display: flex;
   gap: 10px;
   margin-bottom: 22px;
 }
 
-.auth-tab-btn {
+.auth-tab-btn { /* Базове оформлення кнопки вкладки входу або реєстрації */
   flex: 1;
   padding: 9px 14px;
   border: 1px solid #cbd5e1;
@@ -27,20 +27,20 @@
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.auth-tab-btn.active {
+.auth-tab-btn.active { /* Візуальне виділення активної вкладки */
   background-color: #1e2d3d;
   border-color: #1e2d3d;
   color: #ffffff;
 }
 
-.auth-box h2 {
+.auth-box h2 { /* Заголовок форми автентифікації */
   text-align: center;
   font-size: 1.4rem;
   color: #111827;
   margin-bottom: 10px;
 }
 
-.auth-hint {
+.auth-hint { /* Інформаційна підказка щодо вимог до облікових даних */
   font-size: 0.88rem;
   color: #4b5563;
   background-color: #f8fafc;
@@ -50,21 +50,21 @@
   margin-bottom: 18px;
 }
 
-.auth-container .auth-submit-btn {
+.auth-container .auth-submit-btn { /* Повноширинна кнопка підтвердження форми */
   width: 100%;
   margin-top: 6px;
   padding: 11px 18px;
   text-align: center;
 }
 
-.auth-message {
+.auth-message { /* Блок виведення статусу або повідомлення про помилку валідації */
   margin-top: 14px;
   font-size: 0.9rem;
   font-weight: 500;
   text-align: center;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) { /* Зменшення внутрішніх відступів контейнера на мобільних екранах */
   .auth-container {
     padding: 22px 18px;
   }

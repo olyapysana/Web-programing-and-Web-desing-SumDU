@@ -1,45 +1,45 @@
 /* Інформаційні картки («Про нас», вітальний блок, повідомлення) */
-.info-section {
+.info-section { /* Вертикальне компонування інформаційних блоків */
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.info-card {
+.info-card { /* Базовий контейнер картки з легким підняттям над фоном */
   background-color: #ffffff;
   border-radius: 12px;
   padding: 24px 28px;
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
 }
 
-.info-card h2 {
+.info-card h2 { /* Заголовок картки */
   font-size: 1.45rem;
   color: #111827;
   margin-bottom: 12px;
 }
 
-.info-card h3 {
+.info-card h3 { /* Підзаголовок розділу всередині картки */
   font-size: 1.15rem;
   color: #1f2937;
   margin-top: 16px;
   margin-bottom: 8px;
 }
 
-.info-card p {
+.info-card p { /* Основний текстовий абзац картки */
   color: #374151;
   margin-bottom: 12px;
 }
 
-.info-card ul {
+.info-card ul { /* Оформлення маркованих списків */
   padding-left: 20px;
   color: #374151;
 }
 
-.info-card li {
+.info-card li { /* Міжрядковий відступ елементів списку */
   margin-bottom: 6px;
 }
 
-.info-card .access-notice {
+.info-card .access-notice { /* Акцентне сповіщення про обмеження доступу */
   background-color: #eff6ff;
   border-left: 4px solid #2563eb;
   padding: 12px 16px;
@@ -48,7 +48,7 @@
   font-weight: 500;
 }
 
-.info-actions {
+.info-actions { /* Група кнопок дій з адаптивним переносом */
   display: flex;
   flex-wrap: wrap;
   gap: 12px;

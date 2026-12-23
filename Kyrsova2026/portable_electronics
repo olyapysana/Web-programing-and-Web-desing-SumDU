@@ -1,9 +1,11 @@
+-- Створення бази даних каталогу портативної електроніки
 CREATE DATABASE IF NOT EXISTS portable_electronics
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE portable_electronics;
 
+-- Тимчасове вимкнення контролю зовнішніх ключів для коректного перестворення таблиць
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS goods;
 DROP TABLE IF EXISTS products;
@@ -11,12 +13,14 @@ DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS users;
 SET FOREIGN_KEY_CHECKS = 1;
 
+-- Довідник категорій товарів
 CREATE TABLE categories (
   id VARCHAR(64) PRIMARY KEY,
   name VARCHAR(120) NOT NULL UNIQUE,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+-- Таблиця номенклатури товарів з індексами пошуку та зв'язком із категоріями
 CREATE TABLE products (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(200) NOT NULL,
@@ -38,6 +42,7 @@ CREATE TABLE products (
     ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
+-- Таблиця облікових записів користувачів і розмежування ролей доступу
 CREATE TABLE users (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   login VARCHAR(60) NOT NULL UNIQUE,
@@ -47,12 +52,14 @@ CREATE TABLE users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+-- Початкове наповнення довідника категорій
 INSERT INTO categories (id, name) VALUES
   ('smartphones', 'Смартфони, планшети та ПК'),
   ('audio', 'Аудіо, відео та ТБ'),
   ('power', 'Живлення та мережа'),
   ('gaming', 'Ігри та гаджети');
 
+-- Початкове наповнення каталогу товарів (базовий асортимент та нові надходження)
 INSERT INTO products (id, name, category_id, manufacturer, price, stock, is_new, image, description) VALUES
   (1, 'Смартфон Galaxy A55 5G', 'smartphones', 'Samsung', 15499.00, 7, 0, 'images/smartphone.jpg', 'Портативний смартфон з яскравим AMOLED-екраном, швидкою зарядкою та захистом від води.'),
   (2, 'Ноутбук VivoBook Go 15', 'smartphones', 'ASUS', 21900.00, 4, 0, 'images/laptop.jpg', 'Легкий портативний ноутбук для навчання, офісної роботи та поїздок.'),
@@ -73,15 +80,18 @@ INSERT INTO products (id, name, category_id, manufacturer, price, stock, is_new,
   (17, 'Бездротова миша AirClick M1', 'gaming', 'Logitech', 1350.00, 14, 1, 'images/mouse1.jpg', 'Ергономічна бездротова миша з точним сенсором та тихим натисканням клавіш.'),
   (18, 'Портативна миша GlidePro M2', 'gaming', 'ASUS', 1590.00, 9, 1, 'images/mouse2.jpg', 'Легка компактна миша для роботи з ноутбуком у дорозі та вдома.');
 
-  SELECT id, login, email, role FROM portable_electronics.users;
-  
-  UPDATE portable_electronics.users
+-- Контрольний запит списку користувачів до оновлення ролей
+SELECT id, login, email, role FROM portable_electronics.users;
+
+-- Призначення стандартної ролі покупця обліковому запису з ідентифікатором 1
+UPDATE portable_electronics.users
 SET role = 'user'
 WHERE id = 1;
 
- UPDATE portable_electronics.users
+-- Надання прав адміністратора обліковому запису з ідентифікатором 2
+UPDATE portable_electronics.users
 SET role = 'admin'
 WHERE id = 2;
 
-
+-- Контрольна перевірка актуального розподілу ролей користувачів
 SELECT id, login, email, role FROM portable_electronics.users;

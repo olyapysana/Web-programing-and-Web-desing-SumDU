@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Адмін-панель — Портативна електроніка</title>
   <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css">
 </head>
 <body>
   <div class="page-wrapper">
+    <!-- Шапка сайту та навігаційна панель -->
     <header class="site-header">
       <img src="images/header-banner.jpg" alt="Банер" class="header-banner-img">
       <div class="header-overlay">
@@ -24,11 +25,12 @@
         <li><a href="index.html#new">Новинки</a></li>
         <li><a href="catalog.html">Каталог товарів</a></li>
         <li><a href="admin.html" class="active">Адмін-панель</a></li>
-        <li><a href="#" id="logoutLink">Вийти</a></li>
+        <li id="navLogoutItem"><a href="#" id="logoutLink">Вийти</a></li>
       </ul>
     </nav>
 
     <main class="main-content">
+      <!-- Блок обмеження доступу (відображається до підтвердження прав адміністратора) -->
       <section class="info-card" id="deniedBox">
         <h2>Доступ обмежено</h2>
         <p class="access-notice">Сторінка доступна лише адміністратору.</p>
@@ -37,10 +39,12 @@
         </div>
       </section>
 
+      <!-- Основний інтерфейс керування каталогом та категоріями -->
       <section id="adminBox" class="hidden">
         <p id="adminStatusMessage" class="auth-message"></p>
 
         <div class="admin-top">
+          <!-- Форма створення та редагування картки товару -->
           <div class="info-card">
             <h2 id="formTitle">Додати товар</h2>
 
@@ -92,6 +96,7 @@
             </form>
           </div>
 
+          <!-- Блок керування категоріями та скидання початкових даних -->
           <div class="info-card">
             <h2>Категорії</h2>
 
@@ -108,6 +113,7 @@
           </div>
         </div>
 
+        <!-- Таблиця обліку товарів із локальним пошуком -->
         <div class="info-card">
           <div class="list-head">
             <h2 id="listTitle">Товари (0)</h2>
@@ -135,9 +141,11 @@
       </section>
     </main>
 
+    <!-- Футер сторінки -->
     <footer class="site-footer">Писана Ольга &copy; 2026</footer>
   </div>
 
+  <!-- Клієнтські сценарії взаємодії з API та керування станом -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="storage.js"></script>
   <script src="auth.js"></script>

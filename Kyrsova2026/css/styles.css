@@ -1,14 +1,14 @@
-@import url("main.css");
-@import url("header.css");
-@import url("about.css");
-@import url("new.css");
+@import url("main.css"); /* Підключення базових стилів, сіток та компонентів інтерфейсу */
+@import url("header.css"); /* Підключення оформлення шапки, навігації та футера */
+@import url("about.css"); /* Підключення стилів інформаційних карток */
+@import url("new.css"); /* Підключення стилів блоку нових надходжень */
 
 
-.btn.auth-submit-btn {
+.btn.auth-submit-btn { /* Узгодження внутрішніх відступів кнопки підтвердження автентифікації */
   padding: 10px 18px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) { /* Адаптивне зменшення відступів контейнера входу на мобільних екранах */
   .main-content .auth-container {
     padding: 22px 18px;
   }

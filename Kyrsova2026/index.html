@@ -8,6 +8,7 @@
 </head>
 <body>
   <div class="page-wrapper">
+    <!-- Шапка сайту та головне навігаційне меню -->
     <header class="site-header">
       <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
       <div class="header-overlay">
@@ -29,7 +30,9 @@
     </nav>
 
     <main class="main-content">
+      <!-- Головний розділ: банерний слайдер, огляд магазину та інтерактивні вкладки категорій -->
       <section id="homeView">
+        <!-- Слайдер ключових товарних напрямів -->
         <div class="hero-slider" id="heroSlider">
           <div class="slider-track">
             <div class="slide active">
@@ -88,6 +91,7 @@
           </div>
         </div>
 
+        <!-- Інформаційний блок стану сесії та швидкої навігації по категоріях -->
         <div class="info-section">
           <div class="info-card">
             <h2>Ласкаво просимо до магазину «Портативна електроніка»</h2>
@@ -107,6 +111,7 @@
             </div>
           </div>
 
+          <!-- Картки-вкладки основних категорій каталогу -->
           <div class="preview-grid" id="categoryTabsGrid">
             <article class="preview-item active-tab" data-tab="tab1" data-category="smartphones">
               <img src="images/tab1.jpg" alt="Смартфони, планшети та ПК">
@@ -133,6 +138,7 @@
             </article>
           </div>
 
+          <!-- Панель детального опису активної категорії -->
           <div class="tab-detail-panel" id="tabDetailPanel">
             <div>
               <strong id="tabDetailTitle">Смартфони, планшети та ПК</strong>
@@ -143,6 +149,7 @@
         </div>
       </section>
 
+      <!-- Розділ відомостей про магазин, гарантійні умови та контакти -->
       <section id="aboutView" class="info-section hidden">
         <div class="info-card">
           <h2>Про нас</h2>
@@ -178,6 +185,7 @@
         </div>
       </section>
 
+      <!-- Розділ нових надходжень (доступний після автентифікації) -->
       <section id="newView" class="info-section hidden">
         <div class="info-card" id="guestNewNotice">
           <h2>Новинки магазину</h2>
@@ -194,19 +202,4 @@
             <h2>Новинки</h2>
             <p>Останні надходження портативної електроніки: компактні телевізори, міні-ПК, нові смартфони та бездротові миші.</p>
           </div>
-          <div class="products-grid" id="newProductsGrid"></div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      Писана Ольга &copy; 2026
-    </footer>
-  </div>
-
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="storage.js"></script>
-  <script src="auth.js"></script>
-  <script src="main.js"></script>
-</body>
-</html>
+          <div class="products

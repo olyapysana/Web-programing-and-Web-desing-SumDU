@@ -1,17 +1,17 @@
-.admin-top {
+.admin-top { /* Двоколонкова сітка верхнього блоку панелі адміністратора */
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 20px;
   margin-bottom: 20px;
 }
 
-.form-row-2 {
+.form-row-2 { /* Рівномірне розташування полів форми у два стовпці */
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
-.check-label {
+.check-label { /* Вирівнювання прапорця та його текстової підписи */
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -19,24 +19,24 @@
   font-weight: 500;
 }
 
-.cat-row {
+.cat-row { /* Рядок введення та керування категоріями */
   display: flex;
   gap: 8px;
   margin-bottom: 12px;
 }
 
-.cat-row input {
+.cat-row input { /* Поле введення назви категорії */
   flex: 1;
   padding: 9px 12px;
   border: 1px solid #94a3b8;
   border-radius: 7px;
 }
 
-.reset-actions {
+.reset-actions { /* Відступ блоку кнопок скидання даних */
   margin-top: 16px;
 }
 
-.list-head {
+.list-head { /* Шапка списку товарів із полем локального пошуку */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -44,24 +44,24 @@
   margin-bottom: 14px;
 }
 
-.list-head input {
+.list-head input { /* Поле фільтрації записів у таблиці адміністратора */
   padding: 8px 12px;
   border: 1px solid #94a3b8;
   border-radius: 7px;
   min-width: 220px;
 }
 
-.tbl-wrap {
+.tbl-wrap { /* Горизонтальна прокрутка таблиці на вузьких екранах */
   overflow-x: auto;
 }
 
-.adm-tbl {
+.adm-tbl { /* Базове оформлення таблиці обліку товарів */
   width: 100%;
   border-collapse: collapse;
 }
 
 .adm-tbl th,
-.adm-tbl td {
+.adm-tbl td { /* Внутрішні відступи та розділювачі рядків таблиці */
   padding: 10px 12px;
   border-bottom: 1px solid #e5e7eb;
   text-align: left;
@@ -69,17 +69,17 @@
 }
 
 .adm-tbl th:first-child,
-.adm-tbl td:first-child {
+.adm-tbl td:first-child { /* Фіксація ширини першого стовпця */
   width: 44px;
   white-space: nowrap;
 }
 
 .adm-tbl th:last-child,
-.adm-tbl td:last-child {
+.adm-tbl td:last-child { /* Запобігання переносу кнопок дій у останньому стовпці */
   white-space: nowrap;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900px) { /* Адаптивне переведення сіток у один стовпець */
   .admin-top,
   .form-row-2 {
     grid-template-columns: 1fr;

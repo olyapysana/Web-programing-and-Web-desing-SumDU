@@ -1,4 +1,4 @@
-function escHtml(value) { // Екранування спецсимволів для запобігання XSS-ін'єкціям у DOM
+function escHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

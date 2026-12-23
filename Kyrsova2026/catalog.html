@@ -10,6 +10,7 @@
 </head>
 
 
+<!-- Локальні обмеження геометрії мініатюр та контейнера кошика -->
 <style>
   #cartSection,
   #cartItemsBox {
@@ -31,6 +32,7 @@
 
 <body>
   <div class="page-wrapper">
+    <!-- Шапка сайту та головне навігаційне меню -->
     <header class="site-header">
       <img src="images/header-banner.jpg" alt="Портативна електроніка банер" class="header-banner-img">
       <div class="header-overlay">
@@ -53,6 +55,7 @@
     </nav>
 
     <main class="main-content">
+      <!-- Інформаційний блок для неавторизованих відвідувачів -->
       <section class="info-card" id="guestCatalogBox">
         <h2>Каталог товарів</h2>
         <p class="access-notice">
@@ -63,10 +66,12 @@
         </div>
       </section>
 
+      <!-- Основний інтерфейс каталогу, фільтрів та кошика покупця -->
       <section id="catalogContent" class="hidden">
         <div class="info-card">
           <h2>Каталог товарів</h2>
 
+          <!-- Панель пошуку та фільтрації номенклатури -->
           <div class="filters-bar">
             <div class="form-group">
               <label for="searchInput">Пошук за назвою:</label>
@@ -96,11 +101,13 @@
           </div>
         </div>
 
+        <!-- Мета-рядок з кількістю знайдених позицій і швидким переходом до кошика -->
         <div class="catalog-meta-bar">
           <p id="catalogCountText" style="margin: 0; font-weight: 600;"></p>
           <a href="#cartSection" class="catalog-cart-link">Кошик (<span id="barCartCount">0</span>)</a>
         </div>
 
+        <!-- Макет сітки товарів і бічної панелі кошика -->
         <div class="catalog-layout">
           <div class="products-grid" id="catalogGrid"></div>
 
@@ -117,6 +124,7 @@
       </section>
     </main>
 
+    <!-- Модальне вікно детального перегляду картки товару -->
     <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-card">
         <div class="modal-header">
@@ -134,11 +142,13 @@
       </div>
     </div>
 
+    <!-- Футер сторінки -->
     <footer class="site-footer">
       Писана Ольга &copy; 2026
     </footer>
   </div>
 
+  <!-- Клієнтські сценарії роботи з API, сесією, кошиком та каталогом -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="storage.js"></script>
   <script src="auth.js"></script>

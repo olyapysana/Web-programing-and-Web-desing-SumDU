@@ -1,14 +1,14 @@
-const API_BASE = 'api'; // Базовий шлях до серверних кінцевих точок API
-const CART_KEY = 'pe_cart_v1'; // Ключ зберігання стану кошика в localStorage
+const API_BASE = 'api';
+const CART_KEY = 'pe_cart_v1';
 
-async function apiRequest(endpoint, { method = 'GET', data = null } = {}) { // Уніфікований Fetch-клієнт із передачею cookie сесії та обробкою JSON-відповідей
+async function apiRequest(endpoint, { method = 'GET', data = null } = {}) {
   const options = {
     method,
     credentials: 'same-origin',
     headers: {},
   };
 
-  if (data !== null) { // Серіалізація тіла запиту у формат JSON
+  if (data !== null) {
     options.headers['Content-Type'] = 'application/json; charset=utf-8';
     options.body = JSON.stringify(data);
   }
@@ -21,14 +21,14 @@ async function apiRequest(endpoint, { method = 'GET', data = null } = {}) { // �
     throw new Error('Сервер повернув некоректну відповідь.');
   }
 
-  if (!response.ok || payload.success === false) { // Нормалізація HTTP- та прикладних помилок API
+  if (!response.ok || payload.success === false) {
     throw new Error(payload.message || `Помилка запиту (${response.status}).`);
   }
 
   return payload;
 }
 
-function getCart() { // Зчитування поточного стану кошика з локального сховища браузера
+function getCart() {
   try {
     const raw = localStorage.getItem(CART_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
@@ -38,11 +38,11 @@ function getCart() { // Зчитування поточного стану ко�
   }
 }
 
-function saveCart(items) { // Збереження масиву позицій кошика в localStorage
+function saveCart(items) {
   localStorage.setItem(CART_KEY, JSON.stringify(items));
 }
 
-function addToCart(productId, qty = 1) { // Додавання товару до кошика або інкремент його кількості
+function addToCart(productId, qty = 1) {
   const id = Number(productId);
   const delta = Math.max(1, Number(qty) || 1);
   const cart = getCart();
@@ -57,7 +57,7 @@ function addToCart(productId, qty = 1) { // Додавання товару до
   return cart;
 }
 
-function updateCartQty(productId, qty) { // Оновлення кількості позиції з автоматичним видаленням нульових і від'ємних значень
+function updateCartQty(productId, qty) {
   const id = Number(productId);
   const nextQty = Number(qty);
   const cart = getCart()
@@ -67,10 +67,10 @@ function updateCartQty(productId, qty) { // Оновлення кількост�
   return cart;
 }
 
-function clearCart() { // Повне очищення локального стану кошика
+function clearCart() {
   localStorage.removeItem(CART_KEY);
 }
 
-function formatPrice(value) { // Форматування числової вартості у гривнях за локаллю uk-UA
+function formatPrice(value) {
   return `${Number(value || 0).toLocaleString('uk-UA', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} грн`;
 }

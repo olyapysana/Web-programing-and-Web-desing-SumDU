@@ -1,9 +1,8 @@
 <?php
-declare(strict_types=1); // Активація суворої типізації
+declare(strict_types=1);
 
-require_once __DIR__ . '/config.php'; // Підключення конфігурації (PDO, сесії, допоміжні функції)
+require_once __DIR__ . '/config.php';
 
-// Визначення запитуваної дії з GET-параметра або тіла запиту
 $action = $_GET['action'] ?? '';
 $data = getRequestData();
 if ($action === '' && isset($data['action'])) {
@@ -13,14 +12,14 @@ if ($action === '' && isset($data['action'])) {
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 try {
-    $pdo = getPDO(); // Отримання підключення до бази даних
+    $pdo = getPDO();
 
-    if ($action === 'me' && $method === 'GET') { // Повернення даних поточного користувача з сесії
+    if ($action === 'me' && $method === 'GET') {
         $user = currentSessionUser();
         sendJson(['success' => true, 'user' => $user]);
     }
 
-    if ($action === 'logout' && $method === 'POST') { // Завершення сесії та очищення cookie автентифікації
+    if ($action === 'logout' && $method === 'POST') {
         $_SESSION = [];
         if (ini_get('session.use_cookies')) {
             $params = session_get_cookie_params();
@@ -38,25 +37,25 @@ try {
         sendJson(['success' => true, 'message' => 'Вихід виконано.']);
     }
 
-    if ($action === 'login' && $method === 'POST') { // Автентифікація користувача за обліковими даними
+    if ($action === 'login' && $method === 'POST') {
         $email = mb_strtolower(trim((string)($data['email'] ?? '')));
         $password = (string)($data['password'] ?? '');
 
-        if ($email === '' || $password === '') { // Валідація обов'язкових полів входу
+        if ($email === '' || $password === '') {
             sendJson(['success' => false, 'message' => 'Заповніть електронну пошту та пароль.'], 422);
         }
 
-        $stmt = $pdo->prepare( // Параметризований запит для захисту від SQL-ін'єкцій
+        $stmt = $pdo->prepare(
             'SELECT id, login, email, password_hash, role FROM users WHERE LOWER(email) = :email LIMIT 1'
         );
         $stmt->execute(['email' => $email]);
         $user = $stmt->fetch();
 
-        if (!$user || !password_verify($password, (string)$user['password_hash'])) { // Перевірка пароля за хешем
+        if (!$user || !password_verify($password, (string)$user['password_hash'])) {
             sendJson(['success' => false, 'message' => 'Невірна електронна пошта або пароль.'], 401);
         }
 
-        session_regenerate_id(true); // Оновлення ідентифікатора сесії (захист від session fixation)
+        session_regenerate_id(true);
         $sessionUser = [
             'id' => (int)$user['id'],
             'login' => (string)$user['login'],
@@ -68,12 +67,12 @@ try {
         sendJson(['success' => true, 'user' => $sessionUser]);
     }
 
-    if ($action === 'register' && $method === 'POST') { // Реєстрація нового облікового запису
+    if ($action === 'register' && $method === 'POST') {
         $login = trim((string)($data['login'] ?? ''));
         $email = mb_strtolower(trim((string)($data['email'] ?? '')));
         $password = (string)($data['password'] ?? '');
 
-        if (mb_strlen($login) < 4) { // Серверна валідація логіна, email та складності пароля
+        if (mb_strlen($login) < 4) {
             sendJson(['success' => false, 'message' => 'Логін має містити щонайменше 4 символи.'], 422);
         }
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -87,7 +86,7 @@ try {
             sendJson(['success' => false, 'message' => 'Пароль має бути від 6 символів і містити літери та цифри.'], 422);
         }
 
-        $checkStmt = $pdo->prepare('SELECT id, email, login FROM users WHERE LOWER(email) = :email OR LOWER(login) = :login'); // Перевірка унікальності email та логіна
+        $checkStmt = $pdo->prepare('SELECT id, email, login FROM users WHERE LOWER(email) = :email OR LOWER(login) = :login');
         $checkStmt->execute([
             'email' => $email,
             'login' => mb_strtolower($login),
@@ -103,7 +102,7 @@ try {
             }
         }
 
-        $passwordHash = password_hash($password, PASSWORD_DEFAULT); // Одностороннє хешування пароля перед збереженням
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
         $insertStmt = $pdo->prepare(
             'INSERT INTO users (login, email, password_hash, role) VALUES (:login, :email, :password_hash, :role)'
         );
@@ -115,7 +114,7 @@ try {
         ]);
 
         $newId = (int)$pdo->lastInsertId();
-        session_regenerate_id(true); // Ініціалізація захищеної сесії для нового користувача
+        session_regenerate_id(true);
         $sessionUser = [
             'id' => $newId,
             'login' => $login,
@@ -129,6 +128,6 @@ try {
 
     sendJson(['success' => false, 'message' => 'Невідома дія або метод запиту.'], 400);
 } catch (Throwable $e) {
-    error_log('Auth API error: ' . $e->getMessage()); // Журналювання помилки без розкриття деталей клієнту
+    error_log('Auth API error: ' . $e->getMessage());
     sendJson(['success' => false, 'message' => 'Помилка сервера під час авторизації.'], 500);
 }

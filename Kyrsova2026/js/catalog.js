@@ -1,13 +1,13 @@
-const CART_PRODUCTS_CACHE_KEY = 'catalog_products_cache_v1'; // Ключ локального кешу товарів у localStorage
+const CART_PRODUCTS_CACHE_KEY = 'catalog_products_cache_v1';
 
-function normalizeProductsResponse(data) { // Уніфікація формату відповіді API каталогу до масиву товарів
+function normalizeProductsResponse(data) {
   if (Array.isArray(data)) return data;
   if (data && Array.isArray(data.products)) return data.products;
   if (data && Array.isArray(data.items)) return data.items;
   return [];
 }
 
-function readCachedProducts() { // Зчитування кешованого списку товарів із локального сховища
+function readCachedProducts() {
   try {
     const raw = localStorage.getItem(CART_PRODUCTS_CACHE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
@@ -17,7 +17,7 @@ function readCachedProducts() { // Зчитування кешованого с�
   }
 }
 
-function writeCachedProducts(list) { // Оновлення та об'єднання локального кешу товарів за ідентифікатором
+function writeCachedProducts(list) {
   try {
     const map = new Map();
     readCachedProducts().forEach((p) => {
@@ -36,7 +36,7 @@ function writeCachedProducts(list) { // Оновлення та об'єднан�
   }
 }
 
-async function loadCatalogData(filters = {}) { // Запит даних каталогу з урахуванням параметрів фільтрації
+async function loadCatalogData(filters = {}) {
   const params = new URLSearchParams();
   if (filters.q) params.set('q', filters.q);
   if (filters.category && filters.category !== 'all') params.set('category', filters.category);
@@ -47,7 +47,7 @@ async function loadCatalogData(filters = {}) { // Запит даних ката
   return apiRequest(`catalog.php${query ? `?${query}` : ''}`);
 }
 
-function escapeHtml(value) { // Екранування спецсимволів для запобігання XSS-ін'єкціям
+function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -55,7 +55,7 @@ function escapeHtml(value) { // Екранування спецсимволів 
     .replace(/"/g, '&quot;');
 }
 
-function fmtUah(value) { // Форматування грошової суми у гривнях за локаллю uk-UA
+function fmtUah(value) {
   const num = Number(value || 0);
   const hasDecimals = Math.abs(num % 1) > 0.001;
   return `${num.toLocaleString('uk-UA', {
@@ -64,7 +64,7 @@ function fmtUah(value) { // Форматування грошової суми �
   })} грн`;
 }
 
-function renderProductsGrid(products, $container) { // Рендеринг сітки карток товарів каталогу
+function renderProductsGrid(products, $container) {
   if (!$container.length) return;
 
   if (!products.length) {
@@ -101,33 +101,35 @@ function renderProductsGrid(products, $container) { // Рендеринг сіт
   $container.html(cards);
 }
 
-$(async function () { // Ініціалізація каталогу, фільтрів, модального вікна та кошика
+$(async function () {
   const user = await renderAuthHeader();
 
-  const $guestBox =$('#guestCatalogBox');
-  const $catalogContent =$('#catalogContent');
+  const $guestBox = $('#guestCatalogBox');
+  const $catalogContent = $('#catalogContent');
 
-  if (!user) { // Обмеження доступу до каталогу для неавторизованих відвідувачів
-    $guestBox.removeClass('hidden');$catalogContent.addClass('hidden');
+  if (!user) {
+    $guestBox.removeClass('hidden');
+    $catalogContent.addClass('hidden');
     return;
   }
 
-  $guestBox.addClass('hidden');$catalogContent.removeClass('hidden');
+  $guestBox.addClass('hidden');
+  $catalogContent.removeClass('hidden');
 
-  const $grid =$('#catalogGrid');
-  const $categorySelect =$('#categoryFilter');
-  const $manufacturerSelect =$('#manufacturerFilter');
-  const $searchInput =$('#searchInput');
-  const $onlyNewCheckbox =$('#onlyNewCheckbox');
-  const $countText =$('#catalogCountText');
-  const $cartItemsBox =$('#cartItemsBox');
-  const $cartTotalText =$('#cartTotalText');
-  const $modal =$('#productModal');
+  const $grid = $('#catalogGrid');
+  const $categorySelect = $('#categoryFilter');
+  const $manufacturerSelect = $('#manufacturerFilter');
+  const $searchInput = $('#searchInput');
+  const $onlyNewCheckbox = $('#onlyNewCheckbox');
+  const $countText = $('#catalogCountText');
+  const $cartItemsBox = $('#cartItemsBox');
+  const $cartTotalText = $('#cartTotalText');
+  const $modal = $('#productModal');
 
-  let catalogProducts = []; // Поточна вибірка товарів за активними фільтрами
-  let allProductsCache = readCachedProducts(); // Кеш усіх відомих товарів для кошика та модального вікна
+  let catalogProducts = [];
+  let allProductsCache = readCachedProducts();
 
-  function findProductById(id) { // Пошук картки товару в поточній вибірці або локальному кеші
+  function findProductById(id) {
     const numId = Number(id);
     const sources = [catalogProducts, allProductsCache, readCachedProducts()];
     for (const list of sources) {
@@ -137,12 +139,12 @@ $(async function () { // Ініціалізація каталогу, фільт
     return null;
   }
 
-  function updateCartCounters() { // Оновлення числових лічильників позицій у навігації та мета-рядку
+  function updateCartCounters() {
     const totalQty = getCart().reduce((sum, item) => sum + Number(item.qty || 0), 0);
     $('#navCartCount, #barCartCount').text(totalQty);
   }
 
-  function renderCartPanel() { // Рендеринг вмісту кошика та перерахунок підсумкової вартості
+  function renderCartPanel() {
     const cart = getCart();
     updateCartCounters();
 
@@ -184,10 +186,11 @@ $(async function () { // Ініціалізація каталогу, фільт
       `;
     }).join('');
 
-    $cartItemsBox.html(html);$cartTotalText.text(`Разом: ${fmtUah(totalSum)}`);
+    $cartItemsBox.html(html);
+    $cartTotalText.text(`Разом: ${fmtUah(totalSum)}`);
   }
 
-  function openProductDetails(id) { // Відкриття модального вікна з детальною інформацією про товар
+  function openProductDetails(id) {
     const p = findProductById(id);
     if (!p) return;
 
@@ -209,7 +212,7 @@ $(async function () { // Ініціалізація каталогу, фільт
     $modal.removeClass('hidden');
   }
 
-  function tryAddProductToCart(id) { // Додавання товару до кошика з перевіркою складського залишку
+  function tryAddProductToCart(id) {
     const product = findProductById(id);
     const stock = product ? Number(product.stock ?? 0) : 0;
     const currentItem = getCart().find((i) => Number(i.productId ?? i.id) === Number(id));
@@ -228,4 +231,114 @@ $(async function () { // Ініціалізація каталогу, фільт
       allProductsCache = writeCachedProducts([product]);
     }
 
-    addToCart(id
+    addToCart(id, 1);
+    renderCartPanel();
+    $('#cartMessage').text(`Додано до кошика: ${product ? product.name : `Товар #${id}`}`);
+  }
+
+  async function refreshCatalog() {
+    try {
+      const q = String($searchInput.val() || '').trim();
+      const category = $categorySelect.val() || 'all';
+      const manufacturer = $manufacturerSelect.val() || 'all';
+      const onlyNew = Boolean($onlyNewCheckbox.is(':checked'));
+
+      const data = await loadCatalogData({ q, category, manufacturer, onlyNew });
+      catalogProducts = normalizeProductsResponse(data);
+      allProductsCache = writeCachedProducts(catalogProducts);
+
+      if ($categorySelect.length && $categorySelect.children().length <= 1) {
+        (data.categories || []).forEach((c) => {
+          $categorySelect.append(`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`);
+        });
+      }
+
+      if ($manufacturerSelect.length && $manufacturerSelect.children().length <= 1) {
+        (data.manufacturers || []).forEach((m) => {
+          $manufacturerSelect.append(`<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`);
+        });
+      }
+
+      renderProductsGrid(catalogProducts, $grid);
+      $countText.text(`Знайдено товарів: ${catalogProducts.length}`);
+      renderCartPanel();
+    } catch (err) {
+      $grid.html(`<p style="color:#c62828;">${escapeHtml(err.message)}</p>`);
+    }
+  }
+
+  $categorySelect.on('change', refreshCatalog);
+  $manufacturerSelect.on('change', refreshCatalog);
+  $onlyNewCheckbox.on('change', refreshCatalog);
+  $searchInput.on('input', refreshCatalog);
+
+  $('#resetFiltersBtn').on('click', function () {
+    $searchInput.val('');
+    $categorySelect.val('all');
+    $manufacturerSelect.val('all');
+    $onlyNewCheckbox.prop('checked', false);
+    refreshCatalog();
+  });
+
+  $grid.on('click', '.details-btn', function () {
+    openProductDetails(Number($(this).data('id')));
+  });
+
+  $('#closeModalBtn').on('click', function () {
+    $modal.addClass('hidden');
+  });
+
+  $modal.on('click', function (e) {
+    if (e.target === this) $modal.addClass('hidden');
+  });
+
+  $('#modalAddBtn').on('click', function () {
+    tryAddProductToCart(Number($(this).data('id')));
+    $modal.addClass('hidden');
+  });
+
+  $grid.on('click', '.add-to-cart-btn', function () {
+    tryAddProductToCart(Number($(this).data('id')));
+  });
+
+  $cartItemsBox.on('click', '.cart-inc', function () {
+    tryAddProductToCart(Number($(this).closest('.cart-item').data('id')));
+  });
+
+  $cartItemsBox.on('click', '.cart-dec', function () {
+    const id = Number($(this).closest('.cart-item').data('id'));
+    const current = getCart().find((i) => Number(i.productId ?? i.id) === id);
+    if (!current) return;
+    updateCartQty(id, Number(current.qty) - 1);
+    renderCartPanel();
+  });
+
+  $cartItemsBox.on('click', '.cart-remove', function () {
+    const id = Number($(this).closest('.cart-item').data('id'));
+    updateCartQty(id, 0);
+    renderCartPanel();
+    $('#cartMessage').text('Товар видалено з кошика.');
+  });
+
+  $('#clearCartBtn').on('click', function () {
+    clearCart();
+    renderCartPanel();
+    $('#cartMessage').text('Кошик очищено.');
+  });
+
+  updateCartCounters();
+  try {
+    const allData = await loadCatalogData();
+    allProductsCache = writeCachedProducts(normalizeProductsResponse(allData));
+  } catch {
+    allProductsCache = readCachedProducts();
+  }
+
+  await refreshCatalog();
+
+  const catParam = new URLSearchParams(location.search).get('category');
+  if (catParam && $categorySelect.find(`option[value="${catParam}"]`).length) {
+    $categorySelect.val(catParam);
+    await refreshCatalog();
+  }
+});

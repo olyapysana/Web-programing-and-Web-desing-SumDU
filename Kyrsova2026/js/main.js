@@ -1,4 +1,4 @@
-const FALLBACK_CATEGORIES = [ // Резервний довідник категорій для відображення при недоступності API
+const FALLBACK_CATEGORIES = [
   { id: "smartphones", name: "Смартфони, планшети та ПК" },
   { id: "audio", name: "Аудіо, відео та ТБ" },
   { id: "power", name: "Живлення та мережа" },
@@ -75,7 +75,7 @@ const NEW_PRODUCTS = [
   }
 ];
 
-const TAB_INFO = { // Метадані вкладок категорій для інтерактивної панелі на головній сторінці
+const TAB_INFO = {
   tab1: {
     title: "Смартфони, планшети та ПК",
     desc: "Смартфони, планшети, ноутбуки та міні-ПК для щоденної роботи, навчання й подорожей.",
@@ -98,14 +98,14 @@ const TAB_INFO = { // Метадані вкладок категорій для 
   }
 };
 
-let currentUser = null; // Поточний стан сесії користувача на головній сторінці
-let selectTabFn = function () {}; // Делегат активації вкладки категорії
+let currentUser = null;
+let selectTabFn = function () {};
 
-function fmtPrice(value) { // Форматування ціни у гривнях за локаллю uk-UA
+function fmtPrice(value) {
   return `${Number(value || 0).toLocaleString("uk-UA")} грн`;
 }
 
-$(function () { // Ініціалізація маршрутизації, слайдера, вкладок і блоку новинок головної сторінки
+$(function () {
   /* ===== 1. Розділи: Головна / Про нас / Новинки ===== */
   try {
     const $views = {
@@ -119,7 +119,7 @@ $(function () { // Ініціалізація маршрутизації, сла
       new: $("#navNew")
     };
 
-    function applyRoute(routeName) { // Перемикання активного подання та пункту меню за hash-маршрутом
+    function applyRoute(routeName) {
       const hash = (routeName || window.location.hash || "#home").replace("#", "");
       const activeRoute = ["home", "about", "new"].includes(hash) ? hash : "home";
 
@@ -153,7 +153,7 @@ $(function () { // Ініціалізація маршрутизації, сла
     const $indicators = $("#sliderIndicators .indicator");
     let currentSlide = 0;
 
-    function showSlide(index) { // Циклічне перемикання активного слайда та індикатора
+    function showSlide(index) {
       if (!$slides.length) return;
       currentSlide = (index + $slides.length) % $slides.length;
       $slides.removeClass("active").eq(currentSlide).addClass("active");
@@ -177,7 +177,7 @@ $(function () { // Ініціалізація маршрутизації, сла
   try {
     const $tabCards = $("#categoryTabsGrid .preview-item");
 
-    selectTabFn = function (tabKey) { // Оновлення опису обраної категорії та посилання на каталог
+    selectTabFn = function (tabKey) {
       const info = TAB_INFO[tabKey];
       if (!info) return;
       $tabCards.removeClass("active-tab").filter(`[data-tab="${tabKey}"]`).addClass("active-tab");
@@ -197,7 +197,7 @@ $(function () { // Ініціалізація маршрутизації, сла
   }
 
   /* ===== 4. Користувач і новинки (дані із сервера) ===== */
-  function showGuest() { // Відображення гостьового стану інтерфейсу з обмеженою навігацією
+  function showGuest() {
     $("#authStatusText").text("Статус: ви переглядаєте сайт як гість. Частина розділів доступна лише після входу в систему.");
     $("#homeGuestActions").removeClass("hidden");
     $("#homeUserActions").addClass("hidden");
@@ -210,7 +210,7 @@ $(function () { // Ініціалізація маршрутизації, сла
     if (typeof syncNavCartLink === "function") syncNavCartLink(null);
   }
 
-  function showUser(user) { // Адаптація меню та доступних блоків для авторизованого користувача
+  function showUser(user) {
     const displayName = user.login || user.email || "користувач";
     $("#authStatusText").text(`Ви увійшли в систему як ${displayName}. Вам доступні новинки та повний каталог товарів.`);
     $("#homeGuestActions").addClass("hidden");
@@ -224,7 +224,7 @@ $(function () { // Ініціалізація маршрутизації, сла
     if (typeof syncNavCartLink === "function") syncNavCartLink(user);
   }
 
-  function renderNewProducts(items) { // Формування карток нових надходжень у сітці головної сторінки
+  function renderNewProducts(items) {
     const categoryMap = new Map(FALLBACK_CATEGORIES.map((c) => [c.id, c.name]));
     const $grid = $("#newProductsGrid").empty();
 
@@ -264,7 +264,7 @@ $(function () { // Ініціалізація маршрутизації, сла
     });
   }
 
-  async function loadNewProducts() { // Завантаження новинок з API каталогу з fallback на локальний масив
+  async function loadNewProducts() {
     let items = [];
     try {
       const data = await apiRequest("catalog.php?only_new=1");
@@ -278,7 +278,7 @@ $(function () { // Ініціалізація маршрутизації, сла
     renderNewProducts(items);
   }
 
-  (async function initUser() { // Перевірка сесії користувача та первинне заповнення блоків сторінки
+  (async function initUser() {
     try {
       currentUser = typeof getCurrentUser === "function" ? await getCurrentUser() : null;
     } catch (err) {

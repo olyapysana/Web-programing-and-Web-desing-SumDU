@@ -1,4 +1,4 @@
-async function getCurrentUser() { // Запит поточного авторизованого користувача з серверної сесії
+async function getCurrentUser() {
   try {
     const res = await apiRequest('auth.php?action=me');
     return res && res.user ? res.user : null;
@@ -7,7 +7,7 @@ async function getCurrentUser() { // Запит поточного автори�
   }
 }
 
-function redirectByRole(user) { // Перенаправлення користувача відповідно до його ролі в системі
+function redirectByRole(user) {
   if (!user) {
     window.location.href = 'auth.html';
     return;
@@ -15,38 +15,39 @@ function redirectByRole(user) { // Перенаправлення користу
   window.location.href = user.role === 'admin' ? 'admin.html' : 'catalog.html';
 }
 
-function syncNavCartLink(user) { // Синхронізація пункту меню кошика та лічильника товарів у навігації
-  const $navList =$('.main-nav .nav-list');
+function syncNavCartLink(user) {
+  const $navList = $('.main-nav .nav-list');
   if (!$navList.length) return;
 
-  const $cartItems =$navList.find('li').filter(function () { // Виявлення дублікатів пункту кошика в навігації
-    const $a =$(this).children('a');
+  const $cartItems = $navList.find('li').filter(function () {
+    const $a = $(this).children('a');
     const href = String($a.attr('href') || '');
     return $(this).attr('id') === 'navCartItem' || href.includes('cartSection');
   });
 
-  if (!user) { // Видалення посилання на кошик для неавторизованого користувача
+  if (!user) {
     $cartItems.remove();
     return;
   }
 
-  const totalQty = typeof getCart === 'function' // Підрахунок загальної кількості одиниць у кошику
+  const totalQty = typeof getCart === 'function'
     ? getCart().reduce((sum, item) => sum + Number(item.qty || 0), 0)
     : 0;
 
   const onCatalog = /catalog\.html$/i.test(window.location.pathname);
   const href = onCatalog ? '#cartSection' : 'catalog.html#cartSection';
 
-  if ($cartItems.length) { // Оновлення наявного пункту кошика та усунення дублювання
-    const $first =$cartItems.first();
+  if ($cartItems.length) {
+    const $first = $cartItems.first();
     $cartItems.not($first).remove();
-    $first.attr('id', 'navCartItem');$first.children('a')
+    $first.attr('id', 'navCartItem');
+    $first.children('a')
       .attr('id', 'navCartLink')
       .attr('href', href)
       .html(`Кошик (<span id="navCartCount">${totalQty}</span>)`);
-  } else { // Вставка пункту кошика перед пунктом адміністратора або виходу
-    const $anchor =$('#navAdminItem').length ? $('#navAdminItem') : $('#navLogoutItem');
-    const $item =$(`
+  } else {
+    const $anchor = $('#navAdminItem').length ? $('#navAdminItem') : $('#navLogoutItem');
+    const $item = $(`
       <li id="navCartItem">
         <a href="${href}" id="navCartLink">Кошик (<span id="navCartCount">${totalQty}</span>)</a>
       </li>
@@ -60,7 +61,7 @@ function syncNavCartLink(user) { // Синхронізація пункту ме
   }
 }
 
-async function renderAuthHeader() { // Оновлення стану навігаційних пунктів залежно від сесії та ролі
+async function renderAuthHeader() {
   const user = await getCurrentUser();
 
   if (user) {
@@ -80,7 +81,7 @@ async function renderAuthHeader() { // Оновлення стану навіг�
   return user;
 }
 
-$(document).on('click', '#logoutLink', async function (e) { // Завершення сесії та очищення клієнтського кошика
+$(document).on('click', '#logoutLink', async function (e) {
   e.preventDefault();
   try {
     await apiRequest('auth.php?action=logout', { method: 'POST' });
@@ -91,20 +92,68 @@ $(document).on('click', '#logoutLink', async function (e) { // Завершен�
 });
 
 /* ---------- Сторінка входу / реєстрації ---------- */
-function showMsg($el, text, ok) { // Виведення статусного повідомлення форми автентифікації
+function showMsg($el, text, ok) {
   $el.text(text).css('color', ok ? '#2e7d32' : '#c62828');
 }
 
-$(function () { // Ініціалізація обробників вкладок і форм сторінки auth.html
-  if (!$('#loginForm').length) return; // Ініціалізація виконується лише на сторінці автентифікації
+$(function () {
+  if (!$('#loginForm').length) return; 
 
   renderAuthHeader();
 
-  $('#tabLoginBtn').on('click', function () { // Перемикання на форму входу
-    $(this).addClass('active');$('#tabRegisterBtn').removeClass('active');
+  $('#tabLoginBtn').on('click', function () {
+    $(this).addClass('active');
+    $('#tabRegisterBtn').removeClass('active');
     $('#loginSection').removeClass('hidden');
     $('#registerSection').addClass('hidden');
   });
 
-  $('#tabRegisterBtn').on('click', function () { // Перемикання на форму реєстрації
-    $(this).addClass
+  $('#tabRegisterBtn').on('click', function () {
+    $(this).addClass('active');
+    $('#tabLoginBtn').removeClass('active');
+    $('#registerSection').removeClass('hidden');
+    $('#loginSection').addClass('hidden');
+  });
+
+  $('#loginForm').on('submit', async function (e) {
+    e.preventDefault();
+    const email = $('#loginEmail').val().trim();
+    const password = $('#loginPassword').val();
+    const $msg = $('#loginMessage');
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) return showMsg($msg, 'Введіть коректну електронну пошту.', false);
+    if (!password) return showMsg($msg, 'Введіть пароль.', false);
+
+    try {
+      const res = await apiRequest('auth.php?action=login', { method: 'POST', data: { email, password } });
+      showMsg($msg, 'Успішний вхід...', true);
+      redirectByRole(res.user);
+    } catch (err) {
+      showMsg($msg, err.message, false);
+    }
+  });
+
+  $('#registerForm').on('submit', async function (e) {
+    e.preventDefault();
+    const login = $('#regLogin').val().trim();
+    const email = $('#regEmail').val().trim();
+    const password = $('#regPassword').val();
+    const confirm = $('#regConfirmPassword').val();
+    const $msg = $('#registerMessage');
+
+    if (login.length < 4) return showMsg($msg, 'Логін: мінімум 4 символи.', false);
+    if (!/^\S+@\S+\.\S+$/.test(email)) return showMsg($msg, 'Введіть коректну електронну пошту.', false);
+    if (password.length < 6 || !/[A-Za-zА-Яа-яІіЇїЄєҐґ]/.test(password) || !/\d/.test(password)) {
+      return showMsg($msg, 'Пароль має бути від 6 символів і містити літери та цифри', false);
+    }
+    if (password !== confirm) return showMsg($msg, 'Паролі не збігаються.', false);
+
+    try {
+      const res = await apiRequest('auth.php?action=register', { method: 'POST', data: { login, email, password } });
+      showMsg($msg, 'Реєстрація успішна!', true);
+      redirectByRole(res.user);
+    } catch (err) {
+      showMsg($msg, err.message, false);
+    }
+  });
+});

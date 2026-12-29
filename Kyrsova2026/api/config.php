@@ -1,79 +1,102 @@
 <?php
-declare(strict_types=1); // Активація суворої типізації
+declare(strict_types=1);
 
-if (session_status() === PHP_SESSION_NONE) { // Ініціалізація сесії, якщо вона ще не активна
-    session_start([
-        'cookie_httponly' => true, // Захист cookie сесії від доступу через JavaScript (XSS)
-        'cookie_samesite' => 'Lax', // Базовий захист від міжсайтових запитів (CSRF)
-        'cookie_path' => '/',
-    ]);
+require_once __DIR__ . '/config.php';
+requireAuth();
+
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+if ($method !== 'GET') {
+    sendJson(['success' => false, 'message' => 'Дозволено лише GET-запити.'], 405);
 }
 
-header('Content-Type: application/json; charset=utf-8'); // Встановлення формату відповіді API
+try {
+    $pdo = getPDO();
 
-const DB_HOST = '127.0.0.1'; // Параметри підключення до бази даних MySQL
-const DB_NAME = 'portable_electronics';
-const DB_USER = 'root';
-const DB_PASS = '';
-
-function getPDO(): PDO // Singleton-ініціалізація з'єднання з БД через PDO
-{
-    static $pdo = null;
-    if ($pdo instanceof PDO) {
-        return $pdo;
-    }
-
-    $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', DB_HOST, DB_NAME);
-    $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Генерація винятків при помилках SQL
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Повернення рядків у вигляді асоціативних масивів
-        PDO::ATTR_EMULATE_PREPARES => false, // Використання нативних підготовлених запитів СУБД
-    ]);
-
-    return $pdo;
-}
-
-function sendJson(array $payload, int $statusCode = 200): void // Уніфіковане повернення JSON-відповіді та завершення запиту
-{
-    http_response_code($statusCode);
-    echo json_encode($payload, JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-function getRequestData(): array // Зчитування вхідних даних з JSON-тіла запиту або $_POST
-{
-    $raw = file_get_contents('php://input');
-    if ($raw !== false && trim($raw) !== '') {
-        $decoded = json_decode($raw, true);
-        if (is_array($decoded)) {
-            return $decoded;
+    if (isset($_GET['id']) && $_GET['id'] !== '') {
+        $id = (int)$_GET['id'];
+        $stmt = $pdo->prepare(
+            'SELECT p.id, p.name, p.category_id AS categoryId, c.name AS categoryName,
+                    p.manufacturer, p.price, p.stock, p.is_new AS isNew, p.image, p.description
+             FROM products p
+             LEFT JOIN categories c ON c.id = p.category_id
+             WHERE p.id = :id
+             LIMIT 1'
+        );
+        $stmt->execute(['id' => $id]);
+        $product = $stmt->fetch();
+        if (!$product) {
+            sendJson(['success' => false, 'message' => 'Товар не знайдено.'], 404);
         }
+        $product['id'] = (int)$product['id'];
+        $product['price'] = (float)$product['price'];
+        $product['stock'] = (int)$product['stock'];
+        $product['isNew'] = (bool)$product['isNew'];
+        sendJson(['success' => true, 'product' => $product]);
     }
-    return $_POST ?: [];
-}
 
-function currentSessionUser(): ?array // Отримання даних поточного авторизованого користувача з сесії
-{
-    if (empty($_SESSION['user']) || !is_array($_SESSION['user'])) {
-        return null;
-    }
-    return $_SESSION['user'];
-}
+    $catsStmt = $pdo->query('SELECT id, name FROM categories ORDER BY name ASC');
+    $categories = $catsStmt->fetchAll();
 
-function requireAuth(): array // Перевірка факту автентифікації користувача
-{
-    $user = currentSessionUser();
-    if (!$user) {
-        sendJson(['success' => false, 'message' => 'Необхідно увійти в обліковий запис.'], 401);
-    }
-    return $user;
-}
+    $where = [];
+    $params = [];
 
-function requireAdmin(): array // Серверна перевірка прав доступу адміністратора
-{
-    $user = requireAuth();
-    if (($user['role'] ?? 'user') !== 'admin') {
-        sendJson(['success' => false, 'message' => 'Доступ дозволено лише адміністратору.'], 403);
+    $search = trim((string)($_GET['q'] ?? ''));
+    if ($search !== '') {
+        $where[] = '(p.name LIKE :q_name OR p.description LIKE :q_desc)';
+        $params['q_name'] = '%' . $search . '%';
+        $params['q_desc'] = '%' . $search . '%';
     }
-    return $user;
+
+    $category = trim((string)($_GET['category'] ?? 'all'));
+    if ($category !== '' && $category !== 'all') {
+        $where[] = 'p.category_id = :category';
+        $params['category'] = $category;
+    }
+
+    $manufacturer = trim((string)($_GET['manufacturer'] ?? 'all'));
+    if ($manufacturer !== '' && $manufacturer !== 'all') {
+        $where[] = 'p.manufacturer = :manufacturer';
+        $params['manufacturer'] = $manufacturer;
+    }
+
+    $onlyNew = (string)($_GET['only_new'] ?? '0');
+    if ($onlyNew === '1' || $onlyNew === 'true') {
+        $where[] = 'p.is_new = 1';
+    }
+
+    $sql = 'SELECT p.id, p.name, p.category_id AS categoryId, c.name AS categoryName,
+                   p.manufacturer, p.price, p.stock, p.is_new AS isNew, p.image, p.description
+            FROM products p
+            LEFT JOIN categories c ON c.id = p.category_id';
+    if ($where) {
+        $sql .= ' WHERE ' . implode(' AND ', $where);
+    }
+    $sql .= ' ORDER BY p.is_new DESC, p.id ASC';
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $products = $stmt->fetchAll();
+
+    foreach ($products as &$row) {
+        $row['id'] = (int)$row['id'];
+        $row['price'] = (float)$row['price'];
+        $row['stock'] = (int)$row['stock'];
+        $row['isNew'] = (bool)$row['isNew'];
+    }
+    unset($row);
+
+    $manStmt = $pdo->query(
+        "SELECT DISTINCT manufacturer FROM products WHERE manufacturer <> '' ORDER BY manufacturer ASC"
+    );
+    $manufacturers = array_values(array_filter(array_column($manStmt->fetchAll(), 'manufacturer')));
+
+    sendJson([
+        'success' => true,
+        'categories' => $categories,
+        'products' => $products,
+        'manufacturers' => $manufacturers,
+    ]);
+} catch (Throwable $e) {
+    error_log('Catalog API error: ' . $e->getMessage());
+    sendJson(['success' => false, 'message' => 'Помилка завантаження каталогу.'], 500);
 }
